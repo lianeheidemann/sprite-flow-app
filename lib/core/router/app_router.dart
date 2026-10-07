@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,7 +23,46 @@ enum AppRoute {
 
   /// Nome usado em `context.goNamed` / `pushNamed`.
   String get routeName => name;
+
+  /// Tela anterior no fluxo, para onde o botão de voltar leva quando não há
+  /// histórico na pilha (o fluxo navega com `go`, que substitui a pilha).
+  /// `null` na tela inicial.
+  AppRoute? get parent => switch (this) {
+    AppRoute.import => null,
+    AppRoute.grid => AppRoute.import,
+    AppRoute.editor => AppRoute.grid,
+    AppRoute.export => AppRoute.editor,
+    AppRoute.settings => AppRoute.import,
+  };
+
+  /// Rota correspondente a [path], ou `null` se não for uma das telas.
+  static AppRoute? fromPath(String path) {
+    for (final route in values) {
+      if (route.path == path) return route;
+    }
+    return null;
+  }
 }
+
+/// Volta para a tela anterior: desempilha quando algo foi empilhado (como
+/// configurações) e, senão, vai para a etapa anterior do fluxo.
+///
+/// Devolve `false` quando já está na tela inicial e não há para onde voltar.
+bool goBack(BuildContext context) {
+  if (context.canPop()) {
+    context.pop();
+    return true;
+  }
+  final parent = AppRoute.fromPath(GoRouterState.of(context).uri.path)?.parent;
+  if (parent == null) return false;
+  context.goNamed(parent.routeName);
+  return true;
+}
+
+/// `true` quando [goBack] tem para onde levar a partir desta tela.
+bool canGoBack(BuildContext context) =>
+    context.canPop() ||
+    AppRoute.fromPath(GoRouterState.of(context).uri.path)?.parent != null;
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(

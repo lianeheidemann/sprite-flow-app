@@ -12,6 +12,7 @@
   "a11yDownload": "Download",
   "a11yThemeToLight": "Switch to light theme",
   "a11yThemeToDark": "Switch to dark theme",
+  "a11yBack": "Back to previous screen",
   "placeholderHeadline": "Under construction",
   "placeholderBody": "This screen arrives in STAGE {stage}.",
   "importAddImage": "Add image",

@@ -101,4 +101,57 @@ void main() {
     expect(find.byIcon(LucideIcons.share2), findsNothing);
     expect(find.byIcon(LucideIcons.sun), findsNothing);
   });
+
+  testWidgets('a tela inicial não mostra a seta de voltar', (tester) async {
+    await pumpApp(tester);
+
+    expect(find.byIcon(LucideIcons.chevronLeft), findsNothing);
+  });
+
+  testWidgets('a seta de voltar leva à etapa anterior do fluxo', (
+    tester,
+  ) async {
+    final container = await pumpApp(tester);
+    final router = container.read(routerProvider);
+
+    router.go(AppRoute.export.path);
+    await tester.pumpAndSettle();
+
+    for (final esperado in [AppRoute.editor, AppRoute.grid, AppRoute.import]) {
+      await tester.tap(find.byIcon(LucideIcons.chevronLeft));
+      await tester.pumpAndSettle();
+      expect(router.state.uri.path, esperado.path);
+    }
+    expect(find.byIcon(LucideIcons.chevronLeft), findsNothing);
+  });
+
+  testWidgets('voltar de configurações retorna à tela de onde se veio', (
+    tester,
+  ) async {
+    final container = await pumpApp(tester);
+    final router = container.read(routerProvider);
+
+    router.go(AppRoute.editor.path);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(LucideIcons.settings));
+    await tester.pumpAndSettle();
+    expect(router.state.uri.path, AppRoute.settings.path);
+
+    await tester.tap(find.byIcon(LucideIcons.chevronLeft));
+    await tester.pumpAndSettle();
+    expect(router.state.uri.path, AppRoute.editor.path);
+  });
+
+  testWidgets('o voltar do sistema também volta uma etapa', (tester) async {
+    final container = await pumpApp(tester);
+    final router = container.read(routerProvider);
+
+    router.go(AppRoute.editor.path);
+    await tester.pumpAndSettle();
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(router.state.uri.path, AppRoute.grid.path);
+  });
 }
