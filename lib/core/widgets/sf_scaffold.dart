@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
+import '../router/app_router.dart';
 import 'sf_app_bar.dart';
 
 /// Scaffold padrão das telas: fundo do tema, [SfAppBar] no topo e a divisória
 /// fina que o Figma mostra acima da área segura inferior.
+///
+/// O voltar do sistema (botão ou gesto do Android) faz o mesmo que a seta da
+/// AppBar: sem isso, como o fluxo navega com `go`, ele fecharia o app em vez
+/// de voltar uma etapa.
 class SfScaffold extends StatelessWidget {
   const SfScaffold({
     super.key,
@@ -22,14 +28,23 @@ class SfScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final actions = this.actions;
-    return Scaffold(
-      appBar: actions == null ? const SfAppBar() : SfAppBar(actions: actions),
-      body: Column(
-        children: [
-          Expanded(child: body),
-          if (bottomDivider) const Divider(),
-          SizedBox(height: MediaQuery.paddingOf(context).bottom),
-        ],
+    // Só intercepta quando não há nada empilhado: aí o Navigator fecharia o
+    // app, e o certo é ir para a etapa anterior.
+    final interceptBack = !context.canPop() && canGoBack(context);
+    return PopScope(
+      canPop: !interceptBack,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) goBack(context);
+      },
+      child: Scaffold(
+        appBar: actions == null ? const SfAppBar() : SfAppBar(actions: actions),
+        body: Column(
+          children: [
+            Expanded(child: body),
+            if (bottomDivider) const Divider(),
+            SizedBox(height: MediaQuery.paddingOf(context).bottom),
+          ],
+        ),
       ),
     );
   }

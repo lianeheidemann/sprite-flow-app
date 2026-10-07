@@ -33,14 +33,28 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final showBack = canGoBack(context);
     return AppBar(
       automaticallyImplyLeading: false,
       titleSpacing: 0,
       title: Padding(
-        padding: const EdgeInsets.only(left: 18),
+        // Com a seta, ela ocupa o recuo da borda e o logo fica logo depois.
+        padding: EdgeInsets.only(left: showBack ? 4 : 18),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (showBack) ...[
+              IconButton(
+                onPressed: () => goBack(context),
+                tooltip: AppL10n.of(context).a11yBack,
+                icon: const Icon(
+                  LucideIcons.chevronLeft,
+                  size: AppDimens.appBarIconSize,
+                ),
+                style: _actionStyle,
+              ),
+              const SizedBox(width: 2),
+            ],
             Image.asset(
               'assets/images/spriteflow_logo.png',
               width: AppDimens.logoWidth,
@@ -76,7 +90,8 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
   void _run(BuildContext context, WidgetRef ref, SfAppBarAction action) {
     switch (action) {
       case SfAppBarAction.settings:
-        context.goNamed(AppRoute.settings.routeName);
+        // Empilhada, para que voltar devolva à tela de onde se veio.
+        context.pushNamed(AppRoute.settings.routeName);
       case SfAppBarAction.language:
         ref.read(localeControllerProvider.notifier).next();
       case SfAppBarAction.theme:
@@ -92,6 +107,18 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
 const _actionSize = Size(
   AppDimens.appBarActionSize,
   AppDimens.appBarActionSize,
+);
+
+// No Material 3 o IconButton ignora `constraints` e o tamanho final sai de
+// `max(minimumSize, fixedSize)` — o default de minimumSize é 40 x 40, o que
+// abriria o passo entre os ícones para 40 px. O Figma usa 34, então os três
+// eixos precisam ser fixados.
+final _actionStyle = IconButton.styleFrom(
+  minimumSize: _actionSize,
+  fixedSize: _actionSize,
+  maximumSize: _actionSize,
+  padding: EdgeInsets.zero,
+  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
 );
 
 class _SfAppBarButton extends ConsumerWidget {
@@ -123,17 +150,7 @@ class _SfAppBarButton extends ConsumerWidget {
       onPressed: onPressed,
       tooltip: tooltip,
       icon: Icon(icon, size: AppDimens.appBarIconSize),
-      // No Material 3 o IconButton ignora `constraints` e o tamanho final sai
-      // de `max(minimumSize, fixedSize)` — o default de minimumSize é 40 x 40,
-      // o que abriria o passo entre os ícones para 40 px. O Figma usa 34, então
-      // os três eixos precisam ser fixados.
-      style: IconButton.styleFrom(
-        minimumSize: _actionSize,
-        fixedSize: _actionSize,
-        maximumSize: _actionSize,
-        padding: EdgeInsets.zero,
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-      ),
+      style: _actionStyle,
     );
   }
 }

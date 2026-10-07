@@ -46,6 +46,9 @@ class AppL10nPt extends AppL10n {
   String get a11yThemeToDark => 'Mudar para o tema escuro';
 
   @override
+  String get a11yBack => 'Voltar para a tela anterior';
+
+  @override
   String get placeholderHeadline => 'Em construção';
 
   @override

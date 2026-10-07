@@ -15,6 +15,7 @@
   "a11yDownload": "Baixar",
   "a11yThemeToLight": "Mudar para o tema claro",
   "a11yThemeToDark": "Mudar para o tema escuro",
+  "a11yBack": "Voltar para a tela anterior",
   "placeholderHeadline": "Em construção",
   "placeholderBody": "Esta tela chega na ETAPA {stage}.",
   "@placeholderBody": {

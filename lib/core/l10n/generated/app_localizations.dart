@@ -169,6 +169,12 @@ abstract class AppL10n {
   /// **'Mudar para o tema escuro'**
   String get a11yThemeToDark;
 
+  /// No description provided for @a11yBack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar para a tela anterior'**
+  String get a11yBack;
+
   /// No description provided for @placeholderHeadline.
   ///
   /// In pt, this message translates to:
