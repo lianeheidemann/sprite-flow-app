@@ -26,7 +26,8 @@ void main() {
     final container = await pumpApp(tester);
 
     expect(find.text('SpriteFlow'), findsOneWidget);
-    expect(find.text('Em construção'), findsOneWidget);
+    // /import já é a tela da ETAPA 1, não um placeholder.
+    expect(find.text('Adicionar imagem'), findsOneWidget);
     expect(container.read(routerProvider).state.uri.path, AppRoute.import.path);
   });
 
@@ -46,9 +47,11 @@ void main() {
         reason: 'esperava estar em ${route.path}',
       );
       expect(
-        find.text('Em construção'),
+        find.text(
+          route == AppRoute.import ? 'Adicionar imagem' : 'Em construção',
+        ),
         findsOneWidget,
-        reason: '${route.name} deveria montar o placeholder',
+        reason: '${route.name} deveria montar seu conteúdo',
       );
       expect(find.text('SpriteFlow'), findsOneWidget);
     }
@@ -73,13 +76,13 @@ void main() {
     final container = await pumpApp(tester);
 
     expect(container.read(localeControllerProvider), defaultLocale);
-    expect(find.text('Em construção'), findsOneWidget);
+    expect(find.text('Adicionar imagem'), findsOneWidget);
 
     await tester.tap(find.byIcon(LucideIcons.globe));
     await tester.pumpAndSettle();
 
     expect(container.read(localeControllerProvider), const Locale('en'));
-    expect(find.text('Under construction'), findsOneWidget);
+    expect(find.text('Add image'), findsOneWidget);
   });
 
   testWidgets('o editor mostra só configurações e download na AppBar', (

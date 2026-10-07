@@ -180,6 +180,60 @@ abstract class AppL10n {
   /// In pt, this message translates to:
   /// **'Esta tela chega na ETAPA {stage}.'**
   String placeholderBody(int stage);
+
+  /// Alvo da tela vazia de importação
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar imagem'**
+  String get importAddImage;
+
+  /// No description provided for @importAddImageHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'PNG de sprite sheet'**
+  String get importAddImageHint;
+
+  /// Legenda do preview: nome do arquivo e dimensões
+  ///
+  /// In pt, this message translates to:
+  /// **'{name} · {width} × {height} px'**
+  String importSheetLabel(String name, int width, int height);
+
+  /// No description provided for @importChooseAnother.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher outro arquivo'**
+  String get importChooseAnother;
+
+  /// No description provided for @importContinue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get importContinue;
+
+  /// No description provided for @importErrorNotAnImage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível ler esse PNG'**
+  String get importErrorNotAnImage;
+
+  /// No description provided for @importErrorUnreadable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir o arquivo'**
+  String get importErrorUnreadable;
+
+  /// No description provided for @importErrorUnknown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Algo deu errado na importação'**
+  String get importErrorUnknown;
+
+  /// No description provided for @importRetry.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar de novo'**
+  String get importRetry;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

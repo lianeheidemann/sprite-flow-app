@@ -1,21 +1,26 @@
 {
   "@@locale": "en",
-
   "appTitle": "SpriteFlow",
-
   "navImport": "Import",
   "navGrid": "Grid",
   "navEditor": "Editor",
   "navExport": "Export",
   "navSettings": "Settings",
-
   "a11ySettings": "Settings",
   "a11yLanguage": "Language",
   "a11yShare": "Share",
   "a11yDownload": "Download",
   "a11yThemeToLight": "Switch to light theme",
   "a11yThemeToDark": "Switch to dark theme",
-
   "placeholderHeadline": "Under construction",
-  "placeholderBody": "This screen arrives in STAGE {stage}."
+  "placeholderBody": "This screen arrives in STAGE {stage}.",
+  "importAddImage": "Add image",
+  "importAddImageHint": "Sprite sheet PNG",
+  "importSheetLabel": "{name} · {width} × {height} px",
+  "importChooseAnother": "Choose another file",
+  "importContinue": "Continue",
+  "importErrorNotAnImage": "Couldn't read that PNG",
+  "importErrorUnreadable": "Couldn't open the file",
+  "importErrorUnknown": "Something went wrong while importing",
+  "importRetry": "Try again"
 }
