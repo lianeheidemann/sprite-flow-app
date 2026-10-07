@@ -52,4 +52,33 @@ class AppL10nPt extends AppL10n {
   String placeholderBody(int stage) {
     return 'Esta tela chega na ETAPA $stage.';
   }
+
+  @override
+  String get importAddImage => 'Adicionar imagem';
+
+  @override
+  String get importAddImageHint => 'PNG de sprite sheet';
+
+  @override
+  String importSheetLabel(String name, int width, int height) {
+    return '$name · $width × $height px';
+  }
+
+  @override
+  String get importChooseAnother => 'Escolher outro arquivo';
+
+  @override
+  String get importContinue => 'Continuar';
+
+  @override
+  String get importErrorNotAnImage => 'Não foi possível ler esse PNG';
+
+  @override
+  String get importErrorUnreadable => 'Não foi possível abrir o arquivo';
+
+  @override
+  String get importErrorUnknown => 'Algo deu errado na importação';
+
+  @override
+  String get importRetry => 'Tentar de novo';
 }

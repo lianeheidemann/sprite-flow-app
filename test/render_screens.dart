@@ -1,7 +1,8 @@
-// Teste temporário de ETAPA 0: renderiza cada tela no tamanho do frame do
-// Figma (425 x 871) para conferência visual contra o design.
-// Nao tem sufixo `_test` de proposito: goldens dependem da rasterizacao da
-// plataforma, entao ficam fora do `flutter test` padrao. Rode sob demanda:
+// Renderiza cada tela no tamanho do frame do Figma (425 x 871) para
+// conferência visual contra o design.
+//
+// Não tem sufixo `_test` de propósito: goldens dependem da rasterização da
+// plataforma, então ficam fora do `flutter test` padrão. Rode sob demanda:
 //   flutter test test/render_screens.dart                 (verifica)
 //   flutter test test/render_screens.dart --update-goldens (regera)
 import 'dart:async';
@@ -12,6 +13,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spriteflow/app.dart';
 import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/features/import/data/file_picker_sprite_sheet_source.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
+import 'package:spriteflow/features/import/presentation/import_controller.dart';
+
+const _logo = 'assets/images/spriteflow_logo.png';
 
 /// Carrega as fontes reais — sem isso o flutter_test desenha todo texto como
 /// retângulos e a comparação visual com o Figma não vale nada.
@@ -36,10 +43,9 @@ Future<void> loadFonts() async {
   ]);
 }
 
-/// Resolve o logo fora do relógio falso do teste, para que ele já esteja no
+/// Resolve uma imagem fora do relógio falso do teste, para que ela já esteja no
 /// cache quando o frame for capturado.
-Future<void> warmLogo() async {
-  const provider = AssetImage('assets/images/spriteflow_logo.png');
+Future<void> warmImage(ImageProvider provider) async {
   final done = Completer<void>();
   final stream = provider.resolve(ImageConfiguration.empty);
   late final ImageStreamListener listener;
@@ -57,6 +63,31 @@ Future<void> warmLogo() async {
   await done.future;
 }
 
+/// Fonte de teste: entrega o próprio logo do app como se fosse a sprite sheet,
+/// só para ter uma imagem real no preview.
+class _FonteDoLogo implements SpriteSheetSource {
+  const _FonteDoLogo(this.folha);
+
+  final SpriteSheet folha;
+
+  @override
+  Future<SpriteSheet?> pick() async => folha;
+}
+
+Future<void> _pump(WidgetTester tester, ProviderContainer container) async {
+  await tester.binding.setSurfaceSize(const Size(425, 871));
+  addTearDown(() => tester.binding.setSurfaceSize(null));
+  addTearDown(container.dispose);
+
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: const SpriteFlowApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
 void main() {
   setUpAll(() async {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -65,26 +96,13 @@ void main() {
 
   for (final route in AppRoute.values) {
     testWidgets('render ${route.name}', (tester) async {
-      await tester.binding.setSurfaceSize(const Size(425, 871));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
-
       final container = ProviderContainer();
-      addTearDown(container.dispose);
-
-      await tester.pumpWidget(
-        UncontrolledProviderScope(
-          container: container,
-          child: const SpriteFlowApp(),
-        ),
-      );
-      await tester.pumpAndSettle();
+      await _pump(tester, container);
 
       container.read(routerProvider).go(route.path);
       await tester.pumpAndSettle();
 
-      // Aquece o cache de imagens: sem isso o Image.asset do logo ainda não
-      // resolveu quando o golden é capturado.
-      await tester.runAsync(warmLogo);
+      await tester.runAsync(() => warmImage(const AssetImage(_logo)));
       await tester.pumpAndSettle();
 
       await expectLater(
@@ -93,4 +111,41 @@ void main() {
       );
     });
   }
+
+  testWidgets('render import_preview', (tester) async {
+    late final SpriteSheet folha;
+    await (TestWidgetsFlutterBinding.instance).runAsync(() async {
+      final data = await rootBundle.load(_logo);
+      final bytes = data.buffer.asUint8List();
+      // Dimensões reais do PNG, para a legenda não mentir.
+      final (largura, altura) = await decodePngSize(bytes);
+      folha = SpriteSheet(
+        name: 'spriteflow_logo.png',
+        bytes: bytes,
+        width: largura,
+        height: altura,
+      );
+    });
+
+    final container = ProviderContainer(
+      overrides: [
+        spriteSheetSourceProvider.overrideWithValue(_FonteDoLogo(folha)),
+      ],
+    );
+    await _pump(tester, container);
+
+    await container.read(importControllerProvider.notifier).pick();
+    await tester.pumpAndSettle();
+
+    await tester.runAsync(() async {
+      await warmImage(const AssetImage(_logo));
+      await warmImage(MemoryImage(folha.bytes));
+    });
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/import_preview.png'),
+    );
+  });
 }

@@ -52,4 +52,33 @@ class AppL10nEn extends AppL10n {
   String placeholderBody(int stage) {
     return 'This screen arrives in STAGE $stage.';
   }
+
+  @override
+  String get importAddImage => 'Add image';
+
+  @override
+  String get importAddImageHint => 'Sprite sheet PNG';
+
+  @override
+  String importSheetLabel(String name, int width, int height) {
+    return '$name · $width × $height px';
+  }
+
+  @override
+  String get importChooseAnother => 'Choose another file';
+
+  @override
+  String get importContinue => 'Continue';
+
+  @override
+  String get importErrorNotAnImage => 'Couldn\'t read that PNG';
+
+  @override
+  String get importErrorUnreadable => 'Couldn\'t open the file';
+
+  @override
+  String get importErrorUnknown => 'Something went wrong while importing';
+
+  @override
+  String get importRetry => 'Try again';
 }
