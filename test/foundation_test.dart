@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:spriteflow/app.dart';
+import 'package:spriteflow/core/l10n/locale_controller.dart';
+import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/theme/theme_controller.dart';
+
+/// Monta o app com um container próprio, para poder ler o estado depois.
+Future<ProviderContainer> pumpApp(WidgetTester tester) async {
+  final container = ProviderContainer();
+  addTearDown(container.dispose);
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: const SpriteFlowApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return container;
+}
+
+void main() {
+  testWidgets('abre em /import com a AppBar montada', (tester) async {
+    final container = await pumpApp(tester);
+
+    expect(find.text('SpriteFlow'), findsOneWidget);
+    expect(find.text('Em construção'), findsOneWidget);
+    expect(container.read(routerProvider).state.uri.path, AppRoute.import.path);
+  });
+
+  testWidgets('cada rota monta e mostra o placeholder da sua etapa', (
+    tester,
+  ) async {
+    final container = await pumpApp(tester);
+    final router = container.read(routerProvider);
+
+    for (final route in AppRoute.values) {
+      router.go(route.path);
+      await tester.pumpAndSettle();
+
+      expect(
+        router.state.uri.path,
+        route.path,
+        reason: 'esperava estar em ${route.path}',
+      );
+      expect(
+        find.text('Em construção'),
+        findsOneWidget,
+        reason: '${route.name} deveria montar o placeholder',
+      );
+      expect(find.text('SpriteFlow'), findsOneWidget);
+    }
+  });
+
+  testWidgets('o ícone de sol alterna o tema', (tester) async {
+    final container = await pumpApp(tester);
+
+    expect(container.read(themeControllerProvider), ThemeMode.dark);
+
+    await tester.tap(find.byIcon(LucideIcons.sun));
+    await tester.pumpAndSettle();
+
+    expect(container.read(themeControllerProvider), ThemeMode.light);
+    // No tema claro o ícone vira lua, para voltar ao escuro.
+    expect(find.byIcon(LucideIcons.moon), findsOneWidget);
+  });
+
+  testWidgets('o ícone de globo troca o idioma e os textos acompanham', (
+    tester,
+  ) async {
+    final container = await pumpApp(tester);
+
+    expect(container.read(localeControllerProvider), defaultLocale);
+    expect(find.text('Em construção'), findsOneWidget);
+
+    await tester.tap(find.byIcon(LucideIcons.globe));
+    await tester.pumpAndSettle();
+
+    expect(container.read(localeControllerProvider), const Locale('en'));
+    expect(find.text('Under construction'), findsOneWidget);
+  });
+
+  testWidgets('o editor mostra só configurações e download na AppBar', (
+    tester,
+  ) async {
+    final container = await pumpApp(tester);
+
+    container.read(routerProvider).go(AppRoute.editor.path);
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(LucideIcons.settings), findsOneWidget);
+    expect(find.byIcon(LucideIcons.arrowDownToLine), findsOneWidget);
+    expect(find.byIcon(LucideIcons.share2), findsNothing);
+    expect(find.byIcon(LucideIcons.sun), findsNothing);
+  });
+}

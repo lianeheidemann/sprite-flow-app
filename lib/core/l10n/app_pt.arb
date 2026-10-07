@@ -1,0 +1,26 @@
+{
+  "@@locale": "pt",
+
+  "appTitle": "SpriteFlow",
+  "@appTitle": { "description": "Nome do app, exibido na AppBar" },
+
+  "navImport": "Importar",
+  "navGrid": "Grade",
+  "navEditor": "Editor",
+  "navExport": "Exportar",
+  "navSettings": "Configurações",
+
+  "a11ySettings": "Configurações",
+  "a11yLanguage": "Idioma",
+  "a11yShare": "Compartilhar",
+  "a11yDownload": "Baixar",
+  "a11yThemeToLight": "Mudar para o tema claro",
+  "a11yThemeToDark": "Mudar para o tema escuro",
+
+  "placeholderHeadline": "Em construção",
+  "placeholderBody": "Esta tela chega na ETAPA {stage}.",
+  "@placeholderBody": {
+    "description": "Texto das telas ainda vazias da ETAPA 0",
+    "placeholders": { "stage": { "type": "int" } }
+  }
+}

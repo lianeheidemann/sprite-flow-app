@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "SpriteFlow",
+
+  "navImport": "Import",
+  "navGrid": "Grid",
+  "navEditor": "Editor",
+  "navExport": "Export",
+  "navSettings": "Settings",
+
+  "a11ySettings": "Settings",
+  "a11yLanguage": "Language",
+  "a11yShare": "Share",
+  "a11yDownload": "Download",
+  "a11yThemeToLight": "Switch to light theme",
+  "a11yThemeToDark": "Switch to dark theme",
+
+  "placeholderHeadline": "Under construction",
+  "placeholderBody": "This screen arrives in STAGE {stage}."
+}

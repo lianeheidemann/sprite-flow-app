@@ -1,0 +1,25 @@
+# Fim de linha normalizado em LF no repositório e na cópia de trabalho.
+# Sem isto, um checkout no Windows vira CRLF e passos de CI que comparam
+# arquivos gerados (como lib/core/l10n/generated) acusam diferença falsa.
+* text=auto eol=lf
+
+# Scripts que o Windows precisa ler com CRLF.
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+
+# Binários: nunca converter.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.ttf   binary
+*.otf   binary
+*.jar   binary
+*.keystore binary
+*.jks   binary
+
+# Os goldens são imagens de referência; diff textual não ajuda.
+test/goldens/*.png binary
