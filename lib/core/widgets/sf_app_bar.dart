@@ -89,6 +89,8 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
   }
 }
 
+const _actionSize = Size(AppDimens.appBarActionSize, AppDimens.appBarActionSize);
+
 class _SfAppBarButton extends ConsumerWidget {
   const _SfAppBarButton({required this.action, required this.onPressed});
 
@@ -114,11 +116,17 @@ class _SfAppBarButton extends ConsumerWidget {
       onPressed: onPressed,
       tooltip: tooltip,
       icon: Icon(icon, size: AppDimens.appBarIconSize),
-      padding: EdgeInsets.zero,
-      visualDensity: VisualDensity.compact,
-      // Caixa de 34 px: com as ações encostadas, o passo entre ícones fica
-      // igual ao do Figma sem encolher a área de toque.
-      constraints: const BoxConstraints.tightFor(width: 34, height: 34),
+      // No Material 3 o IconButton ignora `constraints` e o tamanho final sai
+      // de `max(minimumSize, fixedSize)` — o default de minimumSize é 40 x 40,
+      // o que abriria o passo entre os ícones para 40 px. O Figma usa 34, então
+      // os três eixos precisam ser fixados.
+      style: IconButton.styleFrom(
+        minimumSize: _actionSize,
+        fixedSize: _actionSize,
+        maximumSize: _actionSize,
+        padding: EdgeInsets.zero,
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+      ),
     );
   }
 }

@@ -27,6 +27,10 @@ abstract final class AppDimens {
 
   // Tamanhos fixos
   static const appBarIconSize = 20.5;
+
+  /// Caixa de toque de cada ação da AppBar. Igual ao passo entre os ícones no
+  /// Figma (279, 312, 347, 381 -> 34 px).
+  static const appBarActionSize = 34.0;
   static const logoWidth = 36.0;
   static const logoHeight = 34.0;
 
