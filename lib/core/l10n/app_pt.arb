@@ -50,5 +50,53 @@
   "importErrorNotAnImage": "Não foi possível ler esse PNG",
   "importErrorUnreadable": "Não foi possível abrir o arquivo",
   "importErrorUnknown": "Algo deu errado na importação",
-  "importRetry": "Tentar de novo"
+  "importRetry": "Tentar de novo",
+  "gridAutoFit": "Ajuste automático",
+  "@gridAutoFit": {
+    "description": "Toggle que deriva colunas e linhas da imagem"
+  },
+  "gridColumns": "Colunas",
+  "gridRows": "Linhas",
+  "gridFramesChip": "{count} quadros · {width} × {height} px cada",
+  "@gridFramesChip": {
+    "description": "Chip com a contagem de quadros e o tamanho de cada um",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "gridAdjust": "Ajustar",
+  "gridMargin": "Margem",
+  "gridSpacing": "Espaçamento",
+  "gridRight": "Direita",
+  "gridLeft": "Esquerda",
+  "gridTop": "Superior",
+  "gridBottom": "Inferior",
+  "gridEditFrames": "Editar frames",
+  "gridNoSheet": "Importe uma sprite sheet primeiro",
+  "gridGoToImport": "Ir para a importação",
+  "gridDetecting": "Procurando a grade...",
+  "a11yGridIncrease": "Aumentar {side}",
+  "@a11yGridIncrease": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "a11yGridDecrease": "Diminuir {side}",
+  "@a11yGridDecrease": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  }
 }

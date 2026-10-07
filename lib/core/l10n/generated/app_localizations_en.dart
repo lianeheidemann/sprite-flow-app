@@ -81,4 +81,61 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get importRetry => 'Try again';
+
+  @override
+  String get gridAutoFit => 'Auto fit';
+
+  @override
+  String get gridColumns => 'Columns';
+
+  @override
+  String get gridRows => 'Rows';
+
+  @override
+  String gridFramesChip(int count, int width, int height) {
+    return '$count frames · $width × $height px each';
+  }
+
+  @override
+  String get gridAdjust => 'Adjust';
+
+  @override
+  String get gridMargin => 'Margin';
+
+  @override
+  String get gridSpacing => 'Spacing';
+
+  @override
+  String get gridRight => 'Right';
+
+  @override
+  String get gridLeft => 'Left';
+
+  @override
+  String get gridTop => 'Top';
+
+  @override
+  String get gridBottom => 'Bottom';
+
+  @override
+  String get gridEditFrames => 'Edit frames';
+
+  @override
+  String get gridNoSheet => 'Import a sprite sheet first';
+
+  @override
+  String get gridGoToImport => 'Go to import';
+
+  @override
+  String get gridDetecting => 'Looking for the grid...';
+
+  @override
+  String a11yGridIncrease(String side) {
+    return 'Increase $side';
+  }
+
+  @override
+  String a11yGridDecrease(String side) {
+    return 'Decrease $side';
+  }
 }

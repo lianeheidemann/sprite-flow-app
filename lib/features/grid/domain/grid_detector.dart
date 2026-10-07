@@ -29,7 +29,9 @@ Future<GridGuess?> detectGrid(SheetPixels sheet) =>
 @visibleForTesting
 GridGuess? detectGridSync(SheetPixels sheet) {
   final (:rgba, :width, :height) = sheet;
-  if (width <= 0 || height <= 0 || rgba.length < width * height * 4) return null;
+  if (width <= 0 || height <= 0 || rgba.length < width * height * 4) {
+    return null;
+  }
 
   final fundo = _descobrirFundo(rgba, width, height);
   if (fundo == null) return null;

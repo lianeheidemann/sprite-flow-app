@@ -234,6 +234,108 @@ abstract class AppL10n {
   /// In pt, this message translates to:
   /// **'Tentar de novo'**
   String get importRetry;
+
+  /// Toggle que deriva colunas e linhas da imagem
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajuste automático'**
+  String get gridAutoFit;
+
+  /// No description provided for @gridColumns.
+  ///
+  /// In pt, this message translates to:
+  /// **'Colunas'**
+  String get gridColumns;
+
+  /// No description provided for @gridRows.
+  ///
+  /// In pt, this message translates to:
+  /// **'Linhas'**
+  String get gridRows;
+
+  /// Chip com a contagem de quadros e o tamanho de cada um
+  ///
+  /// In pt, this message translates to:
+  /// **'{count} quadros · {width} × {height} px cada'**
+  String gridFramesChip(int count, int width, int height);
+
+  /// No description provided for @gridAdjust.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajustar'**
+  String get gridAdjust;
+
+  /// No description provided for @gridMargin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Margem'**
+  String get gridMargin;
+
+  /// No description provided for @gridSpacing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Espaçamento'**
+  String get gridSpacing;
+
+  /// No description provided for @gridRight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Direita'**
+  String get gridRight;
+
+  /// No description provided for @gridLeft.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esquerda'**
+  String get gridLeft;
+
+  /// No description provided for @gridTop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Superior'**
+  String get gridTop;
+
+  /// No description provided for @gridBottom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Inferior'**
+  String get gridBottom;
+
+  /// No description provided for @gridEditFrames.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar frames'**
+  String get gridEditFrames;
+
+  /// No description provided for @gridNoSheet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importe uma sprite sheet primeiro'**
+  String get gridNoSheet;
+
+  /// No description provided for @gridGoToImport.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ir para a importação'**
+  String get gridGoToImport;
+
+  /// No description provided for @gridDetecting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Procurando a grade...'**
+  String get gridDetecting;
+
+  /// No description provided for @a11yGridIncrease.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aumentar {side}'**
+  String a11yGridIncrease(String side);
+
+  /// No description provided for @a11yGridDecrease.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diminuir {side}'**
+  String a11yGridDecrease(String side);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
