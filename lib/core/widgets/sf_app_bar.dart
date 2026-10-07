@@ -1,0 +1,109 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../l10n/generated/app_localizations.dart';
+import '../l10n/locale_controller.dart';
+import '../router/app_router.dart';
+import '../theme/app_dimens.dart';
+import '../theme/theme_controller.dart';
+
+/// Ações da AppBar. O Figma varia o conjunto por tela: importar e grade mostram
+/// as quatro primeiras; o editor mostra configurações e download; exportar e
+/// pré-visualização mostram só configurações.
+enum SfAppBarAction { settings, language, share, theme, download }
+
+/// AppBar do SpriteFlow: logo + "SpriteFlow" à esquerda, ações à direita.
+class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
+  const SfAppBar({
+    super.key,
+    this.actions = const [
+      SfAppBarAction.settings,
+      SfAppBarAction.language,
+      SfAppBarAction.share,
+      SfAppBarAction.theme,
+    ],
+  });
+
+  final List<SfAppBarAction> actions;
+
+  @override
+  Size get preferredSize => const Size.fromHeight(AppDimens.appBarHeight);
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return AppBar(
+      automaticallyImplyLeading: false,
+      titleSpacing: 0,
+      title: Padding(
+        padding: const EdgeInsets.only(left: 17),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset(
+              'assets/images/spriteflow_logo.png',
+              width: AppDimens.logoWidth,
+              height: AppDimens.logoHeight,
+              fit: BoxFit.contain,
+            ),
+            const SizedBox(width: 6),
+            Text(AppL10n.of(context).appTitle),
+          ],
+        ),
+      ),
+      actions: [
+        for (final action in actions)
+          _SfAppBarButton(action: action, onPressed: () => _run(context, ref, action)),
+        const SizedBox(width: 18),
+      ],
+    );
+  }
+
+  void _run(BuildContext context, WidgetRef ref, SfAppBarAction action) {
+    switch (action) {
+      case SfAppBarAction.settings:
+        context.goNamed(AppRoute.settings.routeName);
+      case SfAppBarAction.language:
+        ref.read(localeControllerProvider.notifier).next();
+      case SfAppBarAction.theme:
+        ref.read(themeControllerProvider.notifier).toggle();
+      case SfAppBarAction.share:
+      case SfAppBarAction.download:
+        // Ligadas nas ETAPAS 5 e 6.
+        break;
+    }
+  }
+}
+
+class _SfAppBarButton extends ConsumerWidget {
+  const _SfAppBarButton({required this.action, required this.onPressed});
+
+  final SfAppBarAction action;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppL10n.of(context);
+    final isDark = ref.watch(themeControllerProvider) == ThemeMode.dark;
+
+    final (IconData icon, String tooltip) = switch (action) {
+      SfAppBarAction.settings => (LucideIcons.settings, l10n.a11ySettings),
+      SfAppBarAction.language => (LucideIcons.globe, l10n.a11yLanguage),
+      SfAppBarAction.share => (LucideIcons.share2, l10n.a11yShare),
+      SfAppBarAction.download => (LucideIcons.arrowDownToLine, l10n.a11yDownload),
+      SfAppBarAction.theme => isDark
+          ? (LucideIcons.sun, l10n.a11yThemeToLight)
+          : (LucideIcons.moon, l10n.a11yThemeToDark),
+    };
+
+    return IconButton(
+      onPressed: onPressed,
+      tooltip: tooltip,
+      icon: Icon(icon, size: AppDimens.appBarIconSize),
+      padding: EdgeInsets.zero,
+      visualDensity: VisualDensity.compact,
+      constraints: const BoxConstraints.tightFor(width: 34, height: 34),
+    );
+  }
+}
