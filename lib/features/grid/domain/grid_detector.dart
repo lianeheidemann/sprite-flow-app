@@ -1,26 +1,33 @@
 import 'package:flutter/foundation.dart';
 
-import 'slice_spec.dart';
-
 /// Pixels crus da folha, em RGBA, prontos para cruzar a fronteira do isolate.
 typedef SheetPixels = ({Uint8List rgba, int width, int height});
 
-/// Detecta a grade pelas calhas entre os quadros.
+/// Quantas colunas e linhas a folha aparenta ter.
+typedef GridGuess = ({int columns, int rows});
+
+/// Descobre quantas colunas e linhas a folha tem, pelas calhas entre os
+/// quadros.
 ///
-/// Projeta a folha nos dois eixos e procura faixas inteiramente de fundo. O
-/// "fundo" é a transparência quando a imagem tem canal alfa util, ou a cor
-/// amostrada dos cantos quando ela é opaca — sprite sheets costumam vir das
-/// duas formas.
+/// Projeta a folha nos dois eixos e conta as faixas de conteúdo separadas por
+/// faixas inteiramente de fundo. O "fundo" é a transparência quando a imagem
+/// tem canal alfa útil, ou a cor amostrada dos cantos quando ela é opaca —
+/// sprite sheets vêm das duas formas.
 ///
-/// Devolve `null` quando não dá para confiar no resultado: aí a tela mantém o
-/// que o usuário já tinha posto nos contadores.
-Future<SliceSpec?> detectGrid(SheetPixels sheet) =>
+/// Só colunas e linhas saem daqui, de propósito: margem, espaçamento e as
+/// bordas continuam com o que o usuário pôs nos sliders da seção "Ajustar".
+/// É o que o Figma sugere, e é o que faz uma folha de 296 x 200 em 4 x 4 dar
+/// os 74 x 50 por quadro que o chip anuncia.
+///
+/// Devolve `null` quando não dá para confiar no resultado; aí a tela mantém os
+/// contadores como estavam.
+Future<GridGuess?> detectGrid(SheetPixels sheet) =>
     compute(detectGridSync, sheet);
 
-/// Versão síncrona, exposta para os testes. Em produção use [detectGrid], que
-/// manda isto para fora da thread da UI.
+/// Versão síncrona, para os testes. Em produção use [detectGrid], que manda
+/// isto para fora da thread da UI.
 @visibleForTesting
-SliceSpec? detectGridSync(SheetPixels sheet) {
+GridGuess? detectGridSync(SheetPixels sheet) {
   final (:rgba, :width, :height) = sheet;
   if (width <= 0 || height <= 0 || rgba.length < width * height * 4) return null;
 
@@ -39,36 +46,11 @@ SliceSpec? detectGridSync(SheetPixels sheet) {
     }
   }
 
-  final eixoX = _analisarEixo(colunaVazia);
-  final eixoY = _analisarEixo(linhaVazia);
-  if (eixoX == null || eixoY == null) return null;
+  final columns = _contarFaixas(colunaVazia);
+  final rows = _contarFaixas(linhaVazia);
+  if (columns == null || rows == null) return null;
 
-  // A margem é o que as quatro bordas têm em comum; o resto vira ajuste do
-  // lado correspondente.
-  final margem = [
-    eixoX.inicio,
-    eixoX.fim,
-    eixoY.inicio,
-    eixoY.fim,
-  ].reduce((a, b) => a < b ? a : b);
-
-  final espacamentos = [...eixoX.calhasInternas, ...eixoY.calhasInternas];
-  final espacamento = espacamentos.isEmpty
-      ? 0
-      : espacamentos.reduce((a, b) => a < b ? a : b);
-
-  final spec = SliceSpec(
-    columns: eixoX.faixas,
-    rows: eixoY.faixas,
-    margin: margem,
-    spacing: espacamento,
-    insetLeft: eixoX.inicio - margem,
-    insetRight: eixoX.fim - margem,
-    insetTop: eixoY.inicio - margem,
-    insetBottom: eixoY.fim - margem,
-  );
-
-  return spec.fitsIn(width, height) ? spec : null;
+  return (columns: columns, rows: rows);
 }
 
 /// Como reconhecer um pixel de fundo.
@@ -84,16 +66,16 @@ class _Fundo {
 
   bool ehFundo(Uint8List rgba, int i) {
     final cor = this.cor;
-    if (cor == null) return rgba[i + 3] < _toleranciaAlfa;
-    if (rgba[i + 3] < _toleranciaAlfa) return true; // transparente também é fundo
+    if (rgba[i + 3] < _toleranciaAlfa) return true;
+    if (cor == null) return false;
     return (rgba[i] - cor.$1).abs() <= _toleranciaCor &&
         (rgba[i + 1] - cor.$2).abs() <= _toleranciaCor &&
         (rgba[i + 2] - cor.$3).abs() <= _toleranciaCor;
   }
 }
 
-/// Decide o que é fundo: transparência, ou a cor que os quatro cantos
-/// concordam em ter.
+/// Decide o que é fundo: transparência, ou a cor com que os quatro cantos
+/// concordam.
 _Fundo? _descobrirFundo(Uint8List rgba, int width, int height) {
   int indice(int x, int y) => (y * width + x) * 4;
 
@@ -119,41 +101,18 @@ _Fundo? _descobrirFundo(Uint8List rgba, int width, int height) {
   return _Fundo.cor(primeiro);
 }
 
-/// O que um eixo revela: quantas faixas de conteúdo, as calhas da borda e as
-/// calhas entre faixas.
-typedef _Eixo = ({int faixas, int inicio, int fim, List<int> calhasInternas});
-
-_Eixo? _analisarEixo(List<bool> vazio) {
-  final n = vazio.length;
-
-  var inicio = 0;
-  while (inicio < n && vazio[inicio]) {
-    inicio++;
-  }
-  if (inicio == n) return null; // tudo fundo: não há o que recortar
-
-  var fim = 0;
-  while (fim < n && vazio[n - 1 - fim]) {
-    fim++;
-  }
-
+/// Conta faixas de conteúdo separadas por calhas de fundo.
+/// `null` quando o eixo é todo fundo — não há o que recortar.
+int? _contarFaixas(List<bool> vazio) {
   var faixas = 0;
-  final calhasInternas = <int>[];
-  var i = inicio;
-  while (i < n - fim) {
-    // faixa de conteúdo
-    while (i < n - fim && !vazio[i]) {
-      i++;
+  var dentro = false;
+  for (final ehFundo in vazio) {
+    if (ehFundo) {
+      dentro = false;
+    } else if (!dentro) {
+      dentro = true;
+      faixas++;
     }
-    faixas++;
-    // calha que a segue, se ainda estiver dentro da área útil
-    var calha = 0;
-    while (i < n - fim && vazio[i]) {
-      i++;
-      calha++;
-    }
-    if (calha > 0) calhasInternas.add(calha);
   }
-
-  return (faixas: faixas, inicio: inicio, fim: fim, calhasInternas: calhasInternas);
+  return faixas == 0 ? null : faixas;
 }
