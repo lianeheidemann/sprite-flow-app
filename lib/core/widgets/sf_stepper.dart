@@ -72,7 +72,9 @@ class _StepperButton extends StatelessWidget {
         child: SizedBox(
           width: AppDimens.stepperButtonWidth,
           height: AppDimens.controlHeight,
-          child: Center(child: Text(symbol, style: theme.textTheme.labelMedium)),
+          child: Center(
+            child: Text(symbol, style: theme.textTheme.labelMedium),
+          ),
         ),
       ),
     );

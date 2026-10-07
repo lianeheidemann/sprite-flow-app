@@ -28,8 +28,9 @@ class SfStagePlaceholder extends StatelessWidget {
             const SizedBox(height: AppDimens.gapSm),
             Text(
               l10n.placeholderBody(stage),
-              style: theme.textTheme.bodyMedium
-                  ?.copyWith(color: context.sf.onSurfaceMuted),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: context.sf.onSurfaceMuted,
+              ),
               textAlign: TextAlign.center,
             ),
           ],

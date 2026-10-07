@@ -81,8 +81,10 @@ abstract final class AppTheme {
     required Color background,
     required SfColors extension,
   }) {
-    final textTheme =
-        AppTypography.textTheme(scheme.onSurface, extension.onSurfaceMuted);
+    final textTheme = AppTypography.textTheme(
+      scheme.onSurface,
+      extension.onSurfaceMuted,
+    );
 
     return ThemeData(
       useMaterial3: true,

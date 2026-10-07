@@ -89,7 +89,10 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
   }
 }
 
-const _actionSize = Size(AppDimens.appBarActionSize, AppDimens.appBarActionSize);
+const _actionSize = Size(
+  AppDimens.appBarActionSize,
+  AppDimens.appBarActionSize,
+);
 
 class _SfAppBarButton extends ConsumerWidget {
   const _SfAppBarButton({required this.action, required this.onPressed});
@@ -106,10 +109,14 @@ class _SfAppBarButton extends ConsumerWidget {
       SfAppBarAction.settings => (LucideIcons.settings, l10n.a11ySettings),
       SfAppBarAction.language => (LucideIcons.globe, l10n.a11yLanguage),
       SfAppBarAction.share => (LucideIcons.share2, l10n.a11yShare),
-      SfAppBarAction.download => (LucideIcons.arrowDownToLine, l10n.a11yDownload),
-      SfAppBarAction.theme => isDark
-          ? (LucideIcons.sun, l10n.a11yThemeToLight)
-          : (LucideIcons.moon, l10n.a11yThemeToDark),
+      SfAppBarAction.download => (
+        LucideIcons.arrowDownToLine,
+        l10n.a11yDownload,
+      ),
+      SfAppBarAction.theme =>
+        isDark
+            ? (LucideIcons.sun, l10n.a11yThemeToLight)
+            : (LucideIcons.moon, l10n.a11yThemeToDark),
     };
 
     return IconButton(

@@ -27,14 +27,12 @@ void main() {
 
     expect(find.text('SpriteFlow'), findsOneWidget);
     expect(find.text('Em construção'), findsOneWidget);
-    expect(
-      container.read(routerProvider).state.uri.path,
-      AppRoute.import.path,
-    );
+    expect(container.read(routerProvider).state.uri.path, AppRoute.import.path);
   });
 
-  testWidgets('cada rota monta e mostra o placeholder da sua etapa',
-      (tester) async {
+  testWidgets('cada rota monta e mostra o placeholder da sua etapa', (
+    tester,
+  ) async {
     final container = await pumpApp(tester);
     final router = container.read(routerProvider);
 
@@ -69,8 +67,9 @@ void main() {
     expect(find.byIcon(LucideIcons.moon), findsOneWidget);
   });
 
-  testWidgets('o ícone de globo troca o idioma e os textos acompanham',
-      (tester) async {
+  testWidgets('o ícone de globo troca o idioma e os textos acompanham', (
+    tester,
+  ) async {
     final container = await pumpApp(tester);
 
     expect(container.read(localeControllerProvider), defaultLocale);
@@ -83,8 +82,9 @@ void main() {
     expect(find.text('Under construction'), findsOneWidget);
   });
 
-  testWidgets('o editor mostra só configurações e download na AppBar',
-      (tester) async {
+  testWidgets('o editor mostra só configurações e download na AppBar', (
+    tester,
+  ) async {
     final container = await pumpApp(tester);
 
     container.read(routerProvider).go(AppRoute.editor.path);

@@ -37,11 +37,13 @@ class SfTextField extends StatelessWidget {
         filled: true,
         fillColor: sf.surfaceField,
         hintText: hintText,
-        hintStyle:
-            theme.textTheme.labelMedium?.copyWith(color: sf.onSurfaceMuted),
+        hintStyle: theme.textTheme.labelMedium?.copyWith(
+          color: sf.onSurfaceMuted,
+        ),
         suffixText: suffixText,
-        suffixStyle:
-            theme.textTheme.labelMedium?.copyWith(color: sf.onSurfaceMuted),
+        suffixStyle: theme.textTheme.labelMedium?.copyWith(
+          color: sf.onSurfaceMuted,
+        ),
         isDense: true,
         contentPadding: const EdgeInsets.symmetric(
           horizontal: AppDimens.gapMd,

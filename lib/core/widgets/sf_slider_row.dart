@@ -99,7 +99,9 @@ class _RoundStep extends StatelessWidget {
         child: SizedBox(
           width: 21,
           height: 21,
-          child: Center(child: Text(symbol, style: theme.textTheme.labelMedium)),
+          child: Center(
+            child: Text(symbol, style: theme.textTheme.labelMedium),
+          ),
         ),
       ),
     );

@@ -1,0 +1,88 @@
+name: APK de teste
+
+# Gera um APK para instalar no celular e anexa como artefato da execução.
+# Use o botão "Run workflow" e escolha a branch que quer testar.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: Modo de build
+        type: choice
+        options:
+          - release
+          - debug
+        default: release
+  push:
+    branches: [main]
+
+concurrency:
+  group: apk-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: 3.47.6
+
+jobs:
+  apk:
+    name: Build do APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Dependências
+        run: flutter pub get
+
+      - name: Resolver nome do artefato
+        id: meta
+        run: |
+          modo="${{ inputs.modo || 'release' }}"
+          slug="$(echo "${{ github.ref_name }}" | tr '/' '-')"
+          {
+            echo "modo=$modo"
+            echo "arquivo=spriteflow-$slug-${GITHUB_SHA::7}-$modo.apk"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Build
+        # build-number vem do número da execução, para que dois APKs da mesma
+        # versão do pubspec não colidam ao instalar.
+        run: flutter build apk --${{ steps.meta.outputs.modo }} --build-number=${{ github.run_number }}
+
+      - name: Renomear
+        run: mv "build/app/outputs/flutter-apk/app-${{ steps.meta.outputs.modo }}.apk" "${{ steps.meta.outputs.arquivo }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.arquivo }}
+          path: ${{ steps.meta.outputs.arquivo }}
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Resumo
+        run: |
+          {
+            echo "### APK de teste"
+            echo
+            echo "- Arquivo: \`${{ steps.meta.outputs.arquivo }}\`"
+            echo "- Modo: \`${{ steps.meta.outputs.modo }}\`"
+            echo "- Branch: \`${{ github.ref_name }}\`"
+            echo
+            echo "Baixe em **Artifacts**, no topo desta página."
+            echo
+            echo "> Assinado com a chave de debug. Serve para sideload; para a Play Store, use o workflow **Release**."
+          } >> "$GITHUB_STEP_SUMMARY"

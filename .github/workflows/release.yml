@@ -1,0 +1,155 @@
+name: Release
+
+# Publica APK + AAB numa GitHub Release.
+# Dispare empurrando uma tag `v1.2.3`, ou pelo botão "Run workflow" informando
+# a versão (a tag é criada no commit selecionado).
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      versao:
+        description: 'Versão sem o "v" (ex.: 1.0.0)'
+        required: true
+        type: string
+      rascunho:
+        description: Publicar como rascunho
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: 3.47.6
+
+jobs:
+  release:
+    name: Build e publicação
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # histórico completo para as notas automáticas
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Resolver versão
+        id: versao
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            tag="${GITHUB_REF_NAME}"
+          else
+            tag="v${{ inputs.versao }}"
+          fi
+          nome="${tag#v}"
+          if ! echo "$nome" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+'; then
+            echo "::error::Versão '$nome' não está no formato x.y.z."
+            exit 1
+          fi
+          {
+            echo "tag=$tag"
+            echo "nome=$nome"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Preparar assinatura
+        id: assinatura
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "tipo=debug" >> "$GITHUB_OUTPUT"
+            echo "::warning::Sem ANDROID_KEYSTORE_BASE64 nos secrets - os artefatos vão sair assinados com a chave de debug."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
+          cat > android/key.properties <<PROPS
+          storeFile=upload-keystore.jks
+          storePassword=$STORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          PROPS
+          echo "tipo=release" >> "$GITHUB_OUTPUT"
+
+      - name: Dependências
+        run: flutter pub get
+
+      - name: Análise estática
+        run: flutter analyze
+
+      - name: Testes
+        run: flutter test --reporter expanded
+
+      - name: Build APK
+        run: flutter build apk --release --build-name=${{ steps.versao.outputs.nome }} --build-number=${{ github.run_number }}
+
+      - name: Build AAB
+        run: flutter build appbundle --release --build-name=${{ steps.versao.outputs.nome }} --build-number=${{ github.run_number }}
+
+      - name: Reunir artefatos
+        run: |
+          mkdir -p dist
+          cp build/app/outputs/flutter-apk/app-release.apk "dist/spriteflow-${{ steps.versao.outputs.nome }}.apk"
+          cp build/app/outputs/bundle/release/app-release.aab "dist/spriteflow-${{ steps.versao.outputs.nome }}.aab"
+          ls -la dist
+
+      - name: Montar notas
+        id: notas
+        run: |
+          {
+            echo "SpriteFlow ${{ steps.versao.outputs.nome }} para Android."
+            echo
+            echo "| Arquivo | Para quê |"
+            echo "| --- | --- |"
+            echo "| \`spriteflow-${{ steps.versao.outputs.nome }}.apk\` | instalar direto no aparelho |"
+            echo "| \`spriteflow-${{ steps.versao.outputs.nome }}.aab\` | enviar à Play Console |"
+            if [ "${{ steps.assinatura.outputs.tipo }}" != "release" ]; then
+              echo
+              echo "> [!WARNING]"
+              echo "> Assinado com a **chave de debug** - os secrets de keystore não estão configurados."
+              echo "> Serve para sideload e teste, **não** para publicar na Play Store."
+            fi
+          } > notas.md
+          cat notas.md
+
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RASCUNHO: ${{ inputs.rascunho }}
+        run: |
+          # `--notes` + `--generate-notes`: o texto abaixo vai no topo e o
+          # changelog gerado pelo GitHub é anexado depois.
+          args=(
+            "${{ steps.versao.outputs.tag }}"
+            --target "${{ github.sha }}"
+            --title "SpriteFlow ${{ steps.versao.outputs.nome }}"
+            --notes "$(cat notas.md)"
+            --generate-notes
+          )
+          if [ "$RASCUNHO" = "true" ]; then
+            args+=(--draft)
+          fi
+          gh release create "${args[@]}" dist/*
+
+      - name: Resumo
+        run: |
+          {
+            echo "### Release ${{ steps.versao.outputs.tag }}"
+            echo
+            echo "- Assinatura: \`${{ steps.assinatura.outputs.tipo }}\`"
+            echo "- [Abrir release](${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ steps.versao.outputs.tag }})"
+          } >> "$GITHUB_STEP_SUMMARY"

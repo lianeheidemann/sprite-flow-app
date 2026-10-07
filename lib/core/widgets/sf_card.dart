@@ -42,7 +42,9 @@ class SfCard extends StatelessWidget {
             if (title != null) ...[
               Row(
                 children: [
-                  Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
+                  Expanded(
+                    child: Text(title, style: theme.textTheme.titleMedium),
+                  ),
                   ?trailing,
                 ],
               ),

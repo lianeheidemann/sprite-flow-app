@@ -59,12 +59,12 @@ abstract final class AppTypography {
   );
 
   static TextTheme textTheme(Color onSurface, Color muted) => TextTheme(
-        titleLarge: appBarTitle.copyWith(color: onSurface),
-        titleMedium: cardTitle.copyWith(color: onSurface),
-        bodyMedium: body.copyWith(color: muted),
-        bodySmall: caption.copyWith(color: muted),
-        labelLarge: buttonLabel.copyWith(color: onSurface),
-        labelMedium: controlLabel.copyWith(color: onSurface),
-        labelSmall: chipLabel.copyWith(color: onSurface),
-      );
+    titleLarge: appBarTitle.copyWith(color: onSurface),
+    titleMedium: cardTitle.copyWith(color: onSurface),
+    bodyMedium: body.copyWith(color: muted),
+    bodySmall: caption.copyWith(color: muted),
+    labelLarge: buttonLabel.copyWith(color: onSurface),
+    labelMedium: controlLabel.copyWith(color: onSurface),
+    labelSmall: chipLabel.copyWith(color: onSurface),
+  );
 }
