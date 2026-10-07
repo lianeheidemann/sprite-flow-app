@@ -57,7 +57,10 @@ class SliceSpec {
     final area = areaIn(sheetWidth, sheetHeight);
     final width = (area.width - spacing * (columns - 1)) ~/ columns;
     final height = (area.height - spacing * (rows - 1)) ~/ rows;
-    return (width: width.clamp(0, sheetWidth), height: height.clamp(0, sheetHeight));
+    return (
+      width: width.clamp(0, sheetWidth),
+      height: height.clamp(0, sheetHeight),
+    );
   }
 
   /// `true` quando a grade cabe na folha e todo quadro tem área.
@@ -88,7 +91,8 @@ class SliceSpec {
     final size = frameSizeIn(sheetWidth, sheetHeight);
     final area = areaIn(sheetWidth, sheetHeight);
     return [
-      for (var c = 1; c < columns; c++) area.left + c * (size.width + spacing) - (spacing ~/ 2),
+      for (var c = 1; c < columns; c++)
+        area.left + c * (size.width + spacing) - (spacing ~/ 2),
     ];
   }
 
@@ -96,7 +100,8 @@ class SliceSpec {
     final size = frameSizeIn(sheetWidth, sheetHeight);
     final area = areaIn(sheetWidth, sheetHeight);
     return [
-      for (var r = 1; r < rows; r++) area.top + r * (size.height + spacing) - (spacing ~/ 2),
+      for (var r = 1; r < rows; r++)
+        area.top + r * (size.height + spacing) - (spacing ~/ 2),
     ];
   }
 

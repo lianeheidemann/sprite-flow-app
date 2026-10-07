@@ -22,5 +22,22 @@
   "importErrorNotAnImage": "Couldn't read that PNG",
   "importErrorUnreadable": "Couldn't open the file",
   "importErrorUnknown": "Something went wrong while importing",
-  "importRetry": "Try again"
+  "importRetry": "Try again",
+  "gridAutoFit": "Auto fit",
+  "gridColumns": "Columns",
+  "gridRows": "Rows",
+  "gridFramesChip": "{count} frames · {width} × {height} px each",
+  "gridAdjust": "Adjust",
+  "gridMargin": "Margin",
+  "gridSpacing": "Spacing",
+  "gridRight": "Right",
+  "gridLeft": "Left",
+  "gridTop": "Top",
+  "gridBottom": "Bottom",
+  "gridEditFrames": "Edit frames",
+  "gridNoSheet": "Import a sprite sheet first",
+  "gridGoToImport": "Go to import",
+  "gridDetecting": "Looking for the grid...",
+  "a11yGridIncrease": "Increase {side}",
+  "a11yGridDecrease": "Decrease {side}"
 }

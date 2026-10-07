@@ -16,6 +16,7 @@ import 'package:spriteflow/core/router/app_router.dart';
 import 'package:spriteflow/features/import/data/file_picker_sprite_sheet_source.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
+import 'package:spriteflow/features/grid/presentation/grid_controller.dart';
 import 'package:spriteflow/features/import/presentation/import_controller.dart';
 
 const _logo = 'assets/images/spriteflow_logo.png';
@@ -113,19 +114,7 @@ void main() {
   }
 
   testWidgets('render import_preview', (tester) async {
-    late final SpriteSheet folha;
-    await (TestWidgetsFlutterBinding.instance).runAsync(() async {
-      final data = await rootBundle.load(_logo);
-      final bytes = data.buffer.asUint8List();
-      // Dimensões reais do PNG, para a legenda não mentir.
-      final (largura, altura) = await decodePngSize(bytes);
-      folha = SpriteSheet(
-        name: 'spriteflow_logo.png',
-        bytes: bytes,
-        width: largura,
-        height: altura,
-      );
-    });
+    final folha = await _folhaDoLogo();
 
     final container = ProviderContainer(
       overrides: [
@@ -148,4 +137,56 @@ void main() {
       matchesGoldenFile('goldens/import_preview.png'),
     );
   });
+
+  testWidgets('render grid_preview', (tester) async {
+    final folha = await _folhaDoLogo();
+
+    final container = ProviderContainer(
+      overrides: [
+        spriteSheetSourceProvider.overrideWithValue(_FonteDoLogo(folha)),
+        // A detecção real roda num isolate, que o relógio falso do teste não
+        // espera; aqui só interessa o desenho da grade.
+        sheetPixelsReaderProvider.overrideWithValue(
+          (_) async => (rgba: Uint8List(4), width: 1, height: 1),
+        ),
+        gridDetectorProvider.overrideWithValue(
+          (_) async => (columns: 4, rows: 4),
+        ),
+      ],
+    );
+    await _pump(tester, container);
+
+    await container.read(importControllerProvider.notifier).pick();
+    await tester.pumpAndSettle();
+    container.read(routerProvider).go(AppRoute.grid.path);
+    await tester.pumpAndSettle();
+
+    await tester.runAsync(() async {
+      await warmImage(const AssetImage(_logo));
+      await warmImage(MemoryImage(folha.bytes));
+    });
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/grid_preview.png'),
+    );
+  });
+}
+
+/// Monta uma folha a partir do logo do app, com as dimensões reais do PNG.
+Future<SpriteSheet> _folhaDoLogo() async {
+  late final SpriteSheet folha;
+  await TestWidgetsFlutterBinding.instance.runAsync(() async {
+    final data = await rootBundle.load(_logo);
+    final bytes = data.buffer.asUint8List();
+    final (largura, altura) = await decodePngSize(bytes);
+    folha = SpriteSheet(
+      name: 'spriteflow_logo.png',
+      bytes: bytes,
+      width: largura,
+      height: altura,
+    );
+  });
+  return folha;
 }

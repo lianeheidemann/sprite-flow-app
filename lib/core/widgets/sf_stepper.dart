@@ -13,6 +13,7 @@ class SfStepper extends StatelessWidget {
     this.onDecrement,
     this.onIncrement,
     this.valueWidth = AppDimens.stepperValueWidth,
+    this.expandValue = false,
   });
 
   /// Texto já formatado ("4", "0 px").
@@ -23,7 +24,13 @@ class SfStepper extends StatelessWidget {
 
   final VoidCallback? onDecrement;
   final VoidCallback? onIncrement;
+
+  /// Largura do campo do valor. Ignorada quando [expandValue] é verdadeiro.
   final double valueWidth;
+
+  /// Faz o campo do valor ocupar o espaço que sobra. Use quando o contador
+  /// está dentro de um `Expanded` e deve acompanhar a largura disponível.
+  final bool expandValue;
 
   @override
   Widget build(BuildContext context) {
@@ -39,11 +46,14 @@ class SfStepper extends StatelessWidget {
           const SizedBox(height: AppDimens.gapSm),
         ],
         Row(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: expandValue ? MainAxisSize.max : MainAxisSize.min,
           children: [
             _StepperButton(symbol: SfGlyphs.minus, onPressed: onDecrement),
             const SizedBox(width: AppDimens.gapSm),
-            _StepperValue(value: value, width: valueWidth),
+            if (expandValue)
+              Expanded(child: _StepperValue(value: value))
+            else
+              _StepperValue(value: value, width: valueWidth),
             const SizedBox(width: AppDimens.gapSm),
             _StepperButton(symbol: SfGlyphs.plus, onPressed: onIncrement),
           ],
@@ -82,10 +92,12 @@ class _StepperButton extends StatelessWidget {
 }
 
 class _StepperValue extends StatelessWidget {
-  const _StepperValue({required this.value, required this.width});
+  const _StepperValue({required this.value, this.width});
 
   final String value;
-  final double width;
+
+  /// `null` quando o campo é esticado por um `Expanded`.
+  final double? width;
 
   @override
   Widget build(BuildContext context) {

@@ -132,7 +132,9 @@ void main() {
     await tester.tap(find.text('Adicionar imagem'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Continuar'));
-    await tester.pumpAndSettle();
+    // Só `pump`: a grade dispara a detecção num isolate, que o relógio falso
+    // do `pumpAndSettle` não consegue aguardar.
+    await tester.pump();
 
     expect(container.read(routerProvider).state.uri.path, AppRoute.grid.path);
   });

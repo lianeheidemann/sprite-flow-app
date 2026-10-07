@@ -113,11 +113,7 @@ void main() {
 
     test('desiste quando a folha é toda fundo', () {
       expect(
-        detectGridSync((
-          rgba: Uint8List(40 * 40 * 4),
-          width: 40,
-          height: 40,
-        )),
+        detectGridSync((rgba: Uint8List(40 * 40 * 4), width: 40, height: 40)),
         isNull,
       );
     });
@@ -170,12 +166,7 @@ void main() {
     });
 
     test('margem e espaçamento encolhem o quadro', () {
-      const comAjuste = SliceSpec(
-        columns: 4,
-        rows: 4,
-        margin: 2,
-        spacing: 4,
-      );
+      const comAjuste = SliceSpec(columns: 4, rows: 4, margin: 2, spacing: 4);
       // 296 - 2*2 = 292 de área; menos 3 calhas de 4 = 280; / 4 = 70.
       expect(comAjuste.frameSizeIn(296, 200).width, 70);
       expect(comAjuste.frameRect(0, 296, 200).left, 2);
@@ -189,7 +180,10 @@ void main() {
 
     test('fitsIn reprova um ajuste que zera o quadro', () {
       expect(const SliceSpec(columns: 4, rows: 4).fitsIn(296, 200), isTrue);
-      expect(const SliceSpec(columns: 4, rows: 4, margin: 150).fitsIn(296, 200), isFalse);
+      expect(
+        const SliceSpec(columns: 4, rows: 4, margin: 150).fitsIn(296, 200),
+        isFalse,
+      );
     });
 
     test('as guias caem entre os quadros', () {

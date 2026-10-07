@@ -47,9 +47,12 @@ void main() {
         reason: 'esperava estar em ${route.path}',
       );
       expect(
-        find.text(
-          route == AppRoute.import ? 'Adicionar imagem' : 'Em construção',
-        ),
+        find.text(switch (route) {
+          AppRoute.import => 'Adicionar imagem',
+          // Sem folha importada, a grade pede a importação antes.
+          AppRoute.grid => 'Importe uma sprite sheet primeiro',
+          _ => 'Em construção',
+        }),
         findsOneWidget,
         reason: '${route.name} deveria montar seu conteúdo',
       );

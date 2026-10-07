@@ -64,10 +64,7 @@ class GridController extends AsyncNotifier<GridState> {
     final pixels = await ref.read(sheetPixelsReaderProvider)(folha.bytes);
     final chute = await ref.read(gridDetectorProvider)(pixels);
     if (chute == null) return base;
-    final candidato = base.copyWith(
-      columns: chute.columns,
-      rows: chute.rows,
-    );
+    final candidato = base.copyWith(columns: chute.columns, rows: chute.rows);
     // Uma detecção que não cabe na folha é pior que nenhuma.
     return candidato.fitsIn(folha.width, folha.height) ? candidato : base;
   }
@@ -95,11 +92,13 @@ class GridController extends AsyncNotifier<GridState> {
     _atualizar((s) => s.copyWith(rows: rows), autoFit: false);
   }
 
-  void setMargin(int value) => _atualizar((s) => s.copyWith(margin: _nn(value)));
+  void setMargin(int value) =>
+      _atualizar((s) => s.copyWith(margin: _nn(value)));
   void setSpacing(int value) =>
       _atualizar((s) => s.copyWith(spacing: _nn(value)));
   void setInsetLeft(int v) => _atualizar((s) => s.copyWith(insetLeft: _nn(v)));
-  void setInsetRight(int v) => _atualizar((s) => s.copyWith(insetRight: _nn(v)));
+  void setInsetRight(int v) =>
+      _atualizar((s) => s.copyWith(insetRight: _nn(v)));
   void setInsetTop(int v) => _atualizar((s) => s.copyWith(insetTop: _nn(v)));
   void setInsetBottom(int v) =>
       _atualizar((s) => s.copyWith(insetBottom: _nn(v)));
