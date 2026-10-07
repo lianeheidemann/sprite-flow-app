@@ -37,7 +37,7 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
       automaticallyImplyLeading: false,
       titleSpacing: 0,
       title: Padding(
-        padding: const EdgeInsets.only(left: 17),
+        padding: const EdgeInsets.only(left: 18),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -52,10 +52,23 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
           ],
         ),
       ),
+      // As ações vão em um único widget: se forem itens separados de `actions`,
+      // a AppBar insere espaço entre eles e o passo deixa de ser os 34 px do
+      // Figma.
       actions: [
-        for (final action in actions)
-          _SfAppBarButton(action: action, onPressed: () => _run(context, ref, action)),
-        const SizedBox(width: 18),
+        Padding(
+          padding: const EdgeInsets.only(right: 18),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final action in actions)
+                _SfAppBarButton(
+                  action: action,
+                  onPressed: () => _run(context, ref, action),
+                ),
+            ],
+          ),
+        ),
       ],
     );
   }
@@ -103,6 +116,8 @@ class _SfAppBarButton extends ConsumerWidget {
       icon: Icon(icon, size: AppDimens.appBarIconSize),
       padding: EdgeInsets.zero,
       visualDensity: VisualDensity.compact,
+      // Caixa de 34 px: com as ações encostadas, o passo entre ícones fica
+      // igual ao do Figma sem encolher a área de toque.
       constraints: const BoxConstraints.tightFor(width: 34, height: 34),
     );
   }
