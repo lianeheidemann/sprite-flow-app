@@ -34,9 +34,6 @@ class AppL10nPt extends AppL10n {
   String get a11yLanguage => 'Idioma';
 
   @override
-  String get a11yShare => 'Compartilhar';
-
-  @override
   String get a11yDownload => 'Baixar';
 
   @override

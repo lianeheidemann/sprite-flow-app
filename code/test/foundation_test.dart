@@ -60,6 +60,16 @@ void main() {
     }
   });
 
+  testWidgets('nenhuma tela mostra o ícone de compartilhar', (tester) async {
+    final container = await pumpApp(tester);
+
+    for (final rota in AppRoute.values) {
+      container.read(routerProvider).go(rota.path);
+      await tester.pumpAndSettle();
+      expect(find.byIcon(LucideIcons.share2), findsNothing, reason: rota.name);
+    }
+  });
+
   testWidgets('o ícone de sol alterna o tema', (tester) async {
     final container = await pumpApp(tester);
 

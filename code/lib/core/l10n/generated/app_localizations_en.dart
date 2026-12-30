@@ -34,9 +34,6 @@ class AppL10nEn extends AppL10n {
   String get a11yLanguage => 'Language';
 
   @override
-  String get a11yShare => 'Share';
-
-  @override
   String get a11yDownload => 'Download';
 
   @override

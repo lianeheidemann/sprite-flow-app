@@ -145,12 +145,6 @@ abstract class AppL10n {
   /// **'Idioma'**
   String get a11yLanguage;
 
-  /// No description provided for @a11yShare.
-  ///
-  /// In pt, this message translates to:
-  /// **'Compartilhar'**
-  String get a11yShare;
-
   /// No description provided for @a11yDownload.
   ///
   /// In pt, this message translates to:

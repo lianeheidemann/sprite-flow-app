@@ -10,9 +10,9 @@ import '../theme/app_dimens.dart';
 import '../theme/theme_controller.dart';
 
 /// Ações da AppBar. O Figma varia o conjunto por tela: importar e grade mostram
-/// as quatro primeiras; o editor mostra configurações e download; exportar e
+/// as três primeiras; o editor mostra configurações e download; exportar e
 /// pré-visualização mostram só configurações.
-enum SfAppBarAction { settings, language, share, theme, download }
+enum SfAppBarAction { settings, language, theme, download }
 
 /// AppBar do SpriteFlow: logo + "SpriteFlow" à esquerda; à direita, as ações e,
 /// no canto, as setas de voltar e avançar no fluxo.
@@ -24,7 +24,6 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
     this.actions = const [
       SfAppBarAction.settings,
       SfAppBarAction.language,
-      SfAppBarAction.share,
       SfAppBarAction.theme,
     ],
     this.showForward = false,
@@ -118,9 +117,8 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
         ref.read(localeControllerProvider.notifier).next();
       case SfAppBarAction.theme:
         ref.read(themeControllerProvider.notifier).toggle();
-      case SfAppBarAction.share:
       case SfAppBarAction.download:
-        // Ligadas nas ETAPAS 5 e 6.
+        // Ligada na ETAPA 5.
         break;
     }
   }
@@ -157,7 +155,6 @@ class _SfAppBarButton extends ConsumerWidget {
     final (IconData icon, String tooltip) = switch (action) {
       SfAppBarAction.settings => (LucideIcons.settings, l10n.a11ySettings),
       SfAppBarAction.language => (LucideIcons.globe, l10n.a11yLanguage),
-      SfAppBarAction.share => (LucideIcons.share2, l10n.a11yShare),
       SfAppBarAction.download => (
         LucideIcons.arrowDownToLine,
         l10n.a11yDownload,
