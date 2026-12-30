@@ -10,6 +10,7 @@ class SfCard extends StatelessWidget {
     this.title,
     this.trailing,
     this.padding = const EdgeInsets.all(AppDimens.cardPadding),
+    this.expand = false,
   });
 
   final Widget child;
@@ -21,6 +22,9 @@ class SfCard extends StatelessWidget {
   final Widget? trailing;
 
   final EdgeInsetsGeometry padding;
+
+  /// O conteúdo ocupa toda a altura disponível, em vez de só a dele.
+  final bool expand;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +54,7 @@ class SfCard extends StatelessWidget {
               ),
               const SizedBox(height: AppDimens.gapMd),
             ],
-            child,
+            if (expand) Expanded(child: child) else child,
           ],
         ),
       ),

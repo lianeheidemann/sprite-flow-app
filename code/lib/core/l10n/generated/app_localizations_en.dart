@@ -162,6 +162,23 @@ class AppL10nEn extends AppL10n {
   String get importErrorUnknown => 'Something went wrong while importing';
 
   @override
+  String get cropOpen => 'Crop image';
+
+  @override
+  String get cropApply => 'Crop';
+
+  @override
+  String get cropReset => 'Whole image';
+
+  @override
+  String cropSize(int width, int height) {
+    return '$width × $height px';
+  }
+
+  @override
+  String get cropFailed => 'Could not crop';
+
+  @override
   String get gridAutoFit => 'Auto fit';
 
   @override

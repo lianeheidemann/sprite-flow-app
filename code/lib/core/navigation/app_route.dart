@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 /// Rotas do app. O fluxo principal é import → grid → editor → export → preview;
-/// settings é acessível de qualquer tela pela AppBar.
+/// settings é acessível de qualquer tela pela AppBar, e crop, das duas primeiras.
 ///
 /// Só os endereços ficam aqui. Quem liga cada um à sua tela é
 /// `app/app_router.dart`, para o `core` não depender das telas.
@@ -12,7 +12,8 @@ enum AppRoute {
   editor('/editor'),
   export('/export'),
   preview('/preview'),
-  settings('/settings');
+  settings('/settings'),
+  crop('/crop');
 
   const AppRoute(this.path);
 
@@ -31,6 +32,7 @@ enum AppRoute {
     AppRoute.export => AppRoute.editor,
     AppRoute.preview => AppRoute.export,
     AppRoute.settings => AppRoute.import,
+    AppRoute.crop => AppRoute.import,
   };
 
   /// Rota correspondente a [path], ou `null` se não for uma das telas.

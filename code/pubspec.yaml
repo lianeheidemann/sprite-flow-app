@@ -4,7 +4,7 @@ publish_to: 'none'
 
 # Versão do app. Suba junto com o CHANGELOG.md; as regras estão no AGENTS.md.
 # O número de build vem da contagem de commits, nos workflows.
-version: 2.2.1
+version: 2.3.0
 
 environment:
   sdk: ^3.13.5

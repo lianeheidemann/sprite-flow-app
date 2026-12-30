@@ -27,6 +27,7 @@ class GridPage extends ConsumerWidget {
     // tempo.
     final canSlice =
         !slicing &&
+        !grid.isLoading &&
         sheet != null &&
         (grid.value?.spec.fitsIn(sheet.width, sheet.height) ?? false);
     final editFrames = canSlice ? () => _editFrames(context, ref) : null;
@@ -40,7 +41,8 @@ class GridPage extends ConsumerWidget {
           action: l10n.commonGoToImport,
           onPressed: () => context.goToRoute(AppRoute.import),
         ),
-        (_, AsyncValue(isLoading: true, hasValue: false)) => const _Detecting(),
+        // Também ao trocar ou recortar a folha: a grade anterior não serve.
+        (_, AsyncValue(isLoading: true)) => const _Detecting(),
         (final SpriteSheet sheet, AsyncValue(value: final GridState grid?)) =>
           _Content(sheet: sheet, grid: grid, onEditFrames: editFrames),
         _ => const SizedBox.shrink(),

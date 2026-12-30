@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/theme/app_dimens.dart';
 import 'package:spriteflow/core/theme/sf_colors.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
@@ -87,12 +88,26 @@ class _SheetCard extends StatelessWidget {
             child: SizedBox(
               height: AppDimens.importPreviewHeight,
               width: double.infinity,
-              child: Image.memory(
-                sheet.bytes,
-                fit: BoxFit.contain,
-                // Sprite sheets são pixel art: ampliar com interpolação
-                // borraria os quadros.
-                filterQuality: FilterQuality.none,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.memory(
+                    sheet.bytes,
+                    fit: BoxFit.contain,
+                    // Sprite sheets são pixel art: ampliar com interpolação
+                    // borraria os quadros.
+                    filterQuality: FilterQuality.none,
+                  ),
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: SfIconButton(
+                      icon: LucideIcons.crop,
+                      size: AppDimens.colorButtonSize,
+                      tooltip: AppL10n.of(context).cropOpen,
+                      onPressed: () => context.pushRoute(AppRoute.crop),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),

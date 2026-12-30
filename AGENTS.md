@@ -54,7 +54,7 @@ As imagens são anteriores a estas decisões, que valem sobre elas:
 - não existem os ícones de compartilhar e de tema;
 - as setas de voltar e ir ficam no canto superior direito;
 - a grade não mostra o nome do arquivo nem os botões `−` e `+` nas bordas da prévia;
-- a prévia da grade tem cantos retos e, abaixo dela, à direita, os ícones que trocam a cor do fundo (padrão, branco e preto; só em folhas com transparência) e a das linhas (branco, preto e vermelho);
+- a prévia da grade tem cantos retos e, abaixo dela, à direita, o ícone de recorte e os que trocam a cor do fundo (padrão, branco e preto; só em folhas com transparência) e a das linhas (branco, preto e vermelho);
 - "Espaçamento" altera o vão entre os quadros.
 
 ## Fonte
@@ -142,6 +142,7 @@ Toda borda tem **1 px**. Não use sombra: a separação vem da cor de fundo e da
 | Campo só com números | 92 de largura; 72 para `%` | `numberFieldWidth`, `percentFieldWidth` |
 | Miniatura do resumo, em Exportar | 64 × 64 | `exportThumbSize` |
 | Área da imagem, em Pré-visualizar | 230 de altura | `previewHeight` |
+| Recorte: canto, e distância em que o dedo pega a borda | raio de 6; 20 | `cropHandleRadius`, `cropHandleReach` |
 | Chave | 48 × 23 | em `SfToggle` |
 | Controle deslizante | trilho de 3, botão de 16 | em `SfSliderRow` |
 
@@ -215,6 +216,13 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 - As duas usam a velocidade e a repetição escolhidas no editor, sem repetir esses controles.
 - O arquivo só é salvo em "Aprovar pré-visualização", que pergunta o nome em uma janela do app (`SfDialog`). O nome não aparece em Exportar, e a página de arquivos do Android só abre quando não há outro jeito.
 
+### Recortar a imagem
+
+- O ícone de recorte fica no alto da prévia, em Importar, e abaixo dela, na grade. Os dois abrem a mesma tela.
+- A tela mostra sempre a imagem original, com a área atual marcada. Bordas e cantos mudam o tamanho; o meio move a área.
+- "Recortar" aplica e volta. A seta de voltar sai sem recortar. O ícone ao lado do tamanho seleciona a imagem inteira.
+- Recortar procura a grade de novo e descarta os quadros já editados. Repetir o mesmo recorte não muda nada.
+
 ### Tamanho da interface
 
 Em Configurações, vai de 50% a 120% e amplia ou reduz o app inteiro (`InterfaceScale`). Nenhuma tela precisa tratar isso, mas todas devem caber em 320 de largura a 120%.
@@ -251,6 +259,7 @@ A asa de `assets/icon/spriteflow-app-icon-v2-night.png`, **transparente e vazada
 | Editor | configurações e baixar |
 | Exportar e pré-visualizar | configurações |
 | Configurações | idioma |
+| Recortar | nenhuma |
 
 ## A ajustar
 
@@ -258,4 +267,4 @@ Diferenças conhecidas entre o app e as imagens. Remova da lista ao corrigir.
 
 - [ ] O chip da grade ocupa a linha inteira; deveria ter a largura do texto (≈ 170).
 - [ ] O chip usa `accentChip` sem borda e raio 6; nas imagens, usa as cores de item selecionado e pontas redondas.
-- [ ] Faltam, abaixo da prévia da grade, os ícones de girar, fundo e recorte.
+- [ ] Falta, abaixo da prévia da grade, o ícone de girar.

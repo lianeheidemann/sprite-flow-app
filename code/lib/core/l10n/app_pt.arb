@@ -96,6 +96,21 @@
   "importErrorNotAnImage": "Não foi possível ler essa imagem",
   "importErrorUnreadable": "Não foi possível abrir o arquivo",
   "importErrorUnknown": "Algo deu errado na importação",
+  "cropOpen": "Recortar imagem",
+  "cropApply": "Recortar",
+  "cropReset": "Imagem inteira",
+  "cropSize": "{width} × {height} px",
+  "@cropSize": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "cropFailed": "Não foi possível recortar",
   "gridAutoFit": "Ajuste automático",
   "@gridAutoFit": {
     "description": "Toggle que deriva colunas e linhas da imagem"

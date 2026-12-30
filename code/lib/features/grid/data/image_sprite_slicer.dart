@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
 import 'package:spriteflow/core/imaging/pixels.dart';
+import 'package:spriteflow/core/imaging/sheet_decoder.dart';
 import 'package:spriteflow/features/grid/domain/content_reader.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 import 'package:spriteflow/features/grid/domain/sprite_cut.dart';
@@ -30,7 +31,10 @@ List<SpriteFrame> _sliceSheet(
   ({Uint8List bytes, SliceSpec spec, int cutPadding}) request,
 ) {
   final (:bytes, :spec, :cutPadding) = request;
-  final sheet = _decode(bytes);
+  final sheet = decodeSheet(bytes);
+  if (sheet == null) {
+    throw const SliceException('a folha não pôde ser decodificada');
+  }
 
   final reader = _Sheet(sheet);
 
@@ -86,24 +90,6 @@ class _Sheet {
       numChannels: 4,
     );
   }
-}
-
-img.Image _decode(Uint8List bytes) {
-  img.Image? sheet;
-  try {
-    // Pela assinatura, não pela extensão, que pode estar errada.
-    // No PNG, só o primeiro quadro: num APNG, os demais não são da folha.
-    sheet = img.JpegDecoder().isValidFile(bytes)
-        ? img.decodeJpg(bytes)
-        : img.decodePng(bytes, frame: 0);
-  } on Object {
-    // Arquivo corrompido: o decoder pode lançar em vez de devolver null.
-    sheet = null;
-  }
-  if (sheet == null) {
-    throw const SliceException('a folha não pôde ser decodificada');
-  }
-  return sheet;
 }
 
 class SliceException implements Exception {

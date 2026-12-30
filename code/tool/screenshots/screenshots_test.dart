@@ -198,6 +198,11 @@ void main() {
   );
 
   testWidgets(
+    'recortar',
+    (tester) => _capture(tester, 'crop', import: true, route: AppRoute.crop),
+  );
+
+  testWidgets(
     'grade',
     (tester) => _capture(tester, 'grid', import: true, route: AppRoute.grid),
   );

@@ -63,6 +63,10 @@ abstract final class AppDimens {
   static const importActionsGutter = 24.0;
   static const importContinueHeight = 51.0;
 
+  /// Recorte: raio de cada canto e a distância em que o dedo pega uma borda.
+  static const cropHandleRadius = 6.0;
+  static const cropHandleReach = 20.0;
+
   // Grade
   /// Folhas altas param aqui; as largas usam só a altura de que precisam.
   static const gridPreviewMaxHeight = 220.0;

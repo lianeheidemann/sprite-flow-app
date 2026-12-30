@@ -20,7 +20,7 @@ flutter run
 
 ## Como funciona
 
-1. **Importar:** o usuário escolhe um PNG ou JPG, guardado sem alterações. O JPG não tem transparência, então a cor do canto superior esquerdo conta como fundo.
+1. **Importar:** o usuário escolhe um PNG ou JPG, guardado sem alterações. O JPG não tem transparência, então a cor do canto superior esquerdo conta como fundo. O ícone de recorte, aqui e na grade, deixa só uma parte da imagem; a original fica guardada, para refazer ou desfazer.
 2. **Grade:** o app detecta colunas, linhas, margens e espaçamentos pelos vãos entre os sprites. Quando eles se invadem, usa o formato de cada um. O usuário pode ajustar tudo à mão e escolher a cor das linhas e a do fundo da prévia, que não vai para os quadros.
 3. **Recorte:** ao tocar em "Editar frames", cada quadro vira um PNG com a transparência preservada. Se algum sprite passa da sua célula, o quadro ganha uma folga e leva só o sprite dela, sem pedaços dos vizinhos.
 4. **Editar:** o usuário reproduz a animação, muda a ordem dos quadros, move cada um e alinha todos pelos pixels visíveis. Os ajustes ficam separados do recorte, que nunca muda.

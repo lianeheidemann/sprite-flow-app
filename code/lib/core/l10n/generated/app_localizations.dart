@@ -385,6 +385,36 @@ abstract class AppL10n {
   /// **'Algo deu errado na importação'**
   String get importErrorUnknown;
 
+  /// No description provided for @cropOpen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recortar imagem'**
+  String get cropOpen;
+
+  /// No description provided for @cropApply.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recortar'**
+  String get cropApply;
+
+  /// No description provided for @cropReset.
+  ///
+  /// In pt, this message translates to:
+  /// **'Imagem inteira'**
+  String get cropReset;
+
+  /// No description provided for @cropSize.
+  ///
+  /// In pt, this message translates to:
+  /// **'{width} × {height} px'**
+  String cropSize(int width, int height);
+
+  /// No description provided for @cropFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível recortar'**
+  String get cropFailed;
+
   /// Toggle que deriva colunas e linhas da imagem
   ///
   /// In pt, this message translates to:

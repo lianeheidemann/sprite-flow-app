@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/theme/app_dimens.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/grid/presentation/controllers/grid_colors.dart';
@@ -9,7 +10,8 @@ import 'package:spriteflow/features/grid/presentation/controllers/grid_controlle
 import 'package:spriteflow/features/grid/presentation/widgets/grid_preview.dart';
 import 'package:spriteflow/features/import/import.dart';
 
-/// A folha com a grade por cima e, abaixo, os ícones que trocam as cores.
+/// A folha com a grade por cima e, abaixo, os ícones de recortar e de
+/// trocar as cores.
 class PreviewCard extends ConsumerWidget {
   const PreviewCard({super.key, required this.sheet, required this.grid});
 
@@ -36,6 +38,12 @@ class PreviewCard extends ConsumerWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             spacing: AppDimens.gapSm,
             children: [
+              SfIconButton(
+                icon: LucideIcons.crop,
+                size: AppDimens.colorButtonSize,
+                tooltip: l10n.cropOpen,
+                onPressed: () => context.pushRoute(AppRoute.crop),
+              ),
               // Em uma folha opaca, o fundo não aparece.
               if (grid.transparent)
                 SfColorButton(
