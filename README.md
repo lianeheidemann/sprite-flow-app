@@ -34,6 +34,10 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 
 ## Interface
 
+<p align="center">
+  <img src="assets/interface/interface-animation-v1.webp" alt="Demonstração animada da interface do SpriteFlow">
+</p>
+
 | Importar | Prévia da sprite sheet | Grade |
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/import.png" width="240" alt="Tela Importar, com o botão Adicionar imagem"> | <img src="docs/screenshots/import_preview.png" width="240" alt="Tela Importar com a prévia da sprite sheet escolhida"> | <img src="docs/screenshots/grid.png" width="240" alt="Tela da grade, com a sprite sheet dividida em 12 quadros"> |
