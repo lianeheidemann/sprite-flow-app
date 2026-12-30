@@ -27,28 +27,91 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 
 </div>
 
-## O que o app faz
+<h2 align="center">O que o app faz</h2>
 
-| Etapa | Estado |
-| --- | --- |
-| Importar PNG ou JPG | pronto |
-| Dividir em quadros, com grade automática ou manual | pronto |
-| Editar: reproduzir, reordenar, mover e alinhar | pronto |
-| Exportar em GIF, APNG, WebP, sprite sheet ou PNG (ZIP) | pronto |
-| Pré-visualizar antes de salvar | pronto |
-| Configurações: tamanho da interface | pronto |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Etapa</th>
+      <th align="center">Estado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">Importar PNG ou JPG</td>
+      <td align="center">pronto</td>
+    </tr>
+    <tr>
+      <td align="center">Dividir em quadros, com grade automática ou manual</td>
+      <td align="center">pronto</td>
+    </tr>
+    <tr>
+      <td align="center">Editar: reproduzir, reordenar, mover e alinhar</td>
+      <td align="center">pronto</td>
+    </tr>
+    <tr>
+      <td align="center">Exportar em GIF, APNG, WebP, sprite sheet ou PNG (ZIP)</td>
+      <td align="center">pronto</td>
+    </tr>
+    <tr>
+      <td align="center">Pré-visualizar antes de salvar</td>
+      <td align="center">pronto</td>
+    </tr>
+    <tr>
+      <td align="center">Configurações: tamanho da interface</td>
+      <td align="center">pronto</td>
+    </tr>
+  </tbody>
+</table>
 
-## Interface
+<h2 align="center">Interface</h2>
 
-| Importar | Prévia da sprite sheet | Grade |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/import.png" width="240" alt="Tela Importar, com o botão Adicionar imagem"> | <img src="docs/screenshots/import_preview.png" width="240" alt="Tela Importar com a prévia da sprite sheet escolhida"> | <img src="docs/screenshots/grid.png" width="240" alt="Tela da grade, com a sprite sheet dividida em 12 quadros"> |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Importar</th>
+      <th align="center">Prévia da sprite sheet</th>
+      <th align="center">Grade</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="docs/screenshots/import.png" width="240" alt="Tela Importar, com o botão Adicionar imagem"></td>
+      <td align="center"><img src="docs/screenshots/import_preview.png" width="240" alt="Tela Importar com a prévia da sprite sheet escolhida"></td>
+      <td align="center"><img src="docs/screenshots/grid.png" width="240" alt="Tela da grade, com a sprite sheet dividida em 12 quadros"></td>
+    </tr>
+  </tbody>
+</table>
 
-| Editor: mover | Editor: alinhar |
-| :---: | :---: |
-| <img src="docs/screenshots/editor_move.png" width="240" alt="Editor com a prévia, as miniaturas e o painel Mover"> | <img src="docs/screenshots/editor_align.png" width="240" alt="Editor com o painel Alinhar"> |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Editor: mover</th>
+      <th align="center">Editor: alinhar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="docs/screenshots/editor_move.png" width="240" alt="Editor com a prévia, as miniaturas e o painel Mover"></td>
+      <td align="center"><img src="docs/screenshots/editor_align.png" width="240" alt="Editor com o painel Alinhar"></td>
+    </tr>
+  </tbody>
+</table>
 
-| Exportar | Pré-visualizar | Configurações |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/export.png" width="240" alt="Tela Exportar, com formato, escala e nome do arquivo"> | <img src="docs/screenshots/preview.png" width="240" alt="Pré-visualização com os 12 quadros, antes de salvar"> | <img src="docs/screenshots/settings.png" width="240" alt="Configurações, com a barra do tamanho da interface"> |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Exportar</th>
+      <th align="center">Pré-visualizar</th>
+      <th align="center">Configurações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="docs/screenshots/export.png" width="240" alt="Tela Exportar, com formato, escala e nome do arquivo"></td>
+      <td align="center"><img src="docs/screenshots/preview.png" width="240" alt="Pré-visualização com os 12 quadros, antes de salvar"></td>
+      <td align="center"><img src="docs/screenshots/settings.png" width="240" alt="Configurações, com a barra do tamanho da interface"></td>
+    </tr>
+  </tbody>
+</table>
 
