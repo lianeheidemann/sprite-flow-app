@@ -86,6 +86,7 @@ O app tem **só o tema escuro**. Tokens em `app_colors.dart`; na tela, use `colo
 | Botão principal e borda de item selecionado | `primary` | `#4188F7` |
 | Botão secundário | `secondary` | `#214F97` |
 | Fundo de item selecionado | `selected` | `#173F7A` |
+| Fundo de ferramenta em uso, com opção própria | `toolSelected` | `#0A4AB0` |
 | Fundo de chip informativo | `accentChip` | `#2A538F` |
 | Chave ligada | `toggleOn` | `#4C91FF` |
 | Texto e ícone principais | `onSurface` | `#E9F1FF` |
@@ -123,7 +124,7 @@ Tokens em `app_dimens.dart`.
 
 A prévia da grade tem **cantos retos**, para mostrar o contorno inteiro.
 
-Toda borda tem **1 px**, menos a do círculo escolhido na paleta. Não use sombra: a separação vem da cor de fundo e da borda.
+Toda borda tem **1 px**, menos a do círculo escolhido na paleta e a da ferramenta em uso. Não use sombra: a separação vem da cor de fundo e da borda. A única exceção é o brilho da ferramenta em uso (`SfToolButton`).
 
 ## Tamanhos
 
@@ -140,6 +141,8 @@ Toda borda tem **1 px**, menos a do círculo escolhido na paleta. Não use sombr
 | Chip informativo e pílula | 17 de altura | `chipHeight` |
 | Chip de escolha | 34 de altura | `buttonHeight` |
 | Ícone que troca de cor | 18, em botão de 34 × 34 | `colorButtonIconSize`, `colorButtonSize` |
+| Ferramenta em uso | 64 × 40; borda de 2; raio 14 | `toolWidth`, `toolHeight`, `toolBorder`, `radiusTool` |
+| Cor dentro da ferramenta | 28 × 22, em área de toque de 40 × 34 | `compactColorChipWidth`, `compactColorChipHeight`, `compactColorWidth` |
 | Círculo de paleta | 38; borda de 3 no escolhido | `swatchSize`, `swatchSelectedBorder` |
 | Área de cor: retângulo, faixa e seus botões | 140 e 10 de altura; 18 e 24 | `colorAreaHeight`, `hueBarHeight`, `colorCursorSize`, `hueThumbSize` |
 | Campo só com números | 92 de largura; 72 para `%` | `numberFieldWidth`, `percentFieldWidth` |
@@ -177,6 +180,7 @@ Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Contin
 | Pílula | `SfPill` | quais quadros serão alterados: "Todos" ou "Quadro 4" |
 | Chip de escolha | `SfChoiceChip` | uma opção entre várias; ✓ na escolhida |
 | Ícone que troca de cor | `SfColorButton` | mostra a cor em uso, no ícone ou no fundo; cada toque passa para a próxima |
+| Ferramenta com opção própria | `SfToolButton` | em uso, cresce, com fundo `toolSelected` e brilho; a opção sai de trás dela |
 | Abas | `SfSegmentedTabs` | seções da mesma tela |
 | Linha do tempo | `SfScrubBar` | arrastar troca de quadro |
 | Painel inferior | `SfBottomPanel` | preso ao rodapé; a alça recolhe e abre |
@@ -232,7 +236,7 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 ### Borracha
 
 - Um dedo desenha; dois aproximam e movem a imagem. Aparece só a parte recortada.
-- Abaixo da imagem: borracha (transparente) ou pincel (cor), e desfazer à direita. A cor só aparece com o pincel.
+- Abaixo da imagem: borracha (transparente) ou pincel (cor), e desfazer à direita. O pincel em uso cresce, e a cor sai de trás dele, para mostrar que é uma opção dele. Com a borracha, a cor não aparece.
 - A cor começa na do canto da imagem e é trocada em um painel que sobe do rodapé: dez cores prontas, o círculo colorido, o conta-gotas e o código com OK.
 - O círculo colorido abre, abaixo do código, a área de cor e a faixa de matizes. Uma cor pronta as fecha.
 - Escolher uma cor vale na hora; o código digitado, só no OK. Fechar o painel mantém a cor.

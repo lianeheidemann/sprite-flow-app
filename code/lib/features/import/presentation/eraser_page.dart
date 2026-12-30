@@ -153,43 +153,46 @@ class _EraserBodyState extends ConsumerState<_EraserBody> {
                       enabled: !_busy,
                     ),
                   ),
-                  Row(
-                    spacing: AppDimens.gapSm,
-                    children: [
-                      SfIconButton(
-                        icon: LucideIcons.eraser,
-                        size: AppDimens.colorButtonSize,
-                        selected: !_painting,
-                        tooltip: l10n.eraserTransparent,
-                        onPressed: () => _setPainting(false),
-                      ),
-                      SfIconButton(
-                        icon: LucideIcons.paintbrush,
-                        size: AppDimens.colorButtonSize,
-                        selected: _painting,
-                        tooltip: l10n.eraserPaint,
-                        onPressed: () => _setPainting(true),
-                      ),
-                      if (_painting)
-                        SfColorButton(
-                          // Com o conta-gotas, o próximo toque pega a cor.
-                          icon: _picking
-                              ? LucideIcons.pipette
-                              : LucideIcons.palette,
-                          background: Color(0xFF000000 | _color),
-                          tooltip: l10n.colorTitle,
-                          onPressed: _chooseColor,
+                  // A altura não muda quando o pincel cresce.
+                  SizedBox(
+                    height: AppDimens.toolHeight,
+                    child: Row(
+                      spacing: AppDimens.gapSm,
+                      children: [
+                        SfIconButton(
+                          icon: LucideIcons.eraser,
+                          size: AppDimens.colorButtonSize,
+                          selected: !_painting,
+                          tooltip: l10n.eraserTransparent,
+                          onPressed: () => _setPainting(false),
                         ),
-                      const Spacer(),
-                      SfIconButton(
-                        icon: LucideIcons.undo2,
-                        size: AppDimens.colorButtonSize,
-                        tooltip: l10n.commonUndo,
-                        onPressed: _busy || _strokes.isEmpty
-                            ? null
-                            : () => setState(_strokes.removeLast),
-                      ),
-                    ],
+                        SfToolButton(
+                          icon: LucideIcons.paintbrush,
+                          selected: _painting,
+                          tooltip: l10n.eraserPaint,
+                          onPressed: () => _setPainting(true),
+                          option: SfColorButton(
+                            compact: true,
+                            // Com o conta-gotas, o próximo toque pega a cor.
+                            icon: _picking
+                                ? LucideIcons.pipette
+                                : LucideIcons.palette,
+                            background: Color(0xFF000000 | _color),
+                            tooltip: l10n.colorTitle,
+                            onPressed: _chooseColor,
+                          ),
+                        ),
+                        const Spacer(),
+                        SfIconButton(
+                          icon: LucideIcons.undo2,
+                          size: AppDimens.colorButtonSize,
+                          tooltip: l10n.commonUndo,
+                          onPressed: _busy || _strokes.isEmpty
+                              ? null
+                              : () => setState(_strokes.removeLast),
+                        ),
+                      ],
+                    ),
                   ),
                   SfSliderRow(
                     label: l10n.eraserSize,

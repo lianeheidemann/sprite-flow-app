@@ -108,6 +108,19 @@ abstract final class AppDimens {
   static const colorButtonSize = 34.0;
   static const colorButtonIconSize = 18.0;
 
+  /// O mesmo botão dentro de uma ferramenta: área de toque e a cor.
+  static const compactColorWidth = 40.0;
+  static const compactColorChipWidth = 28.0;
+  static const compactColorChipHeight = 22.0;
+  static const compactColorIconSize = 14.0;
+
+  /// Ferramenta em uso que mostra uma opção própria.
+  static const toolWidth = 64.0;
+  static const toolHeight = 40.0;
+  static const toolIconSize = 23.0;
+  static const toolBorder = 2.0;
+  static const radiusTool = 14.0;
+
   /// Círculo da paleta de cores.
   static const swatchSize = 38.0;
   static const swatchSelectedBorder = 3.0;

@@ -28,6 +28,9 @@ abstract final class AppColors {
   /// Estado selecionado de chips, tiles e abas.
   static const selected = Color(0xFF173F7A);
 
+  /// Ferramenta em uso que mostra uma opção própria, como o pincel.
+  static const toolSelected = Color(0xFF0A4AB0);
+
   /// Chips de destaque ("N quadros · L × A px cada", "Todos").
   static const accentChip = Color(0xFF2A538F);
 

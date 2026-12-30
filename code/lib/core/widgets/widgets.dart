@@ -25,4 +25,5 @@ export 'sf_stepper.dart';
 export 'sf_swatch.dart';
 export 'sf_text_field.dart';
 export 'sf_toggle.dart';
+export 'sf_tool_button.dart';
 export 'sf_watermark.dart';

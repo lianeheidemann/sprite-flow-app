@@ -2,6 +2,12 @@
 
 O que muda para quem usa o app, da versão mais nova para a mais antiga. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e os números, o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [2.3.2] - Não publicada
+
+### Alterado
+
+- Na borracha, o pincel em uso fica maior, e a cor aparece ligada a ele.
+
 ## [2.3.1] - 2026-12-30
 
 ### Corrigido
@@ -106,7 +112,8 @@ O que muda para quem usa o app, da versão mais nova para a mais antiga. O forma
 
 - Primeira versão: importar a sprite sheet, detectar a grade e recortar os quadros.
 
-[2.3.1]: https://github.com/lianeheidemann/sprite-flow-app/compare/v2.3.0...develop
+[2.3.2]: https://github.com/lianeheidemann/sprite-flow-app/compare/v2.3.1...develop
+[2.3.1]: https://github.com/lianeheidemann/sprite-flow-app/compare/v2.3.0...v2.3.1
 [2.3.0]: https://github.com/lianeheidemann/sprite-flow-app/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/lianeheidemann/sprite-flow-app/releases/tag/v2.2.0
 [2.1.0]: https://github.com/lianeheidemann/sprite-flow-app/releases/tag/v2.1.0

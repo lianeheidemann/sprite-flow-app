@@ -181,6 +181,30 @@ void main() {
     expect(_view(tester).strokes, hasLength(1));
   });
 
+  testWidgets('o pincel em uso é maior e a cor sai de trás dele', (
+    tester,
+  ) async {
+    await _pump(tester);
+    await _open(tester);
+    final eraser = find.byTooltip('Deixar transparente');
+    final brush = find.byTooltip('Pintar com uma cor');
+    final view = tester.getRect(find.byType(EraserView));
+    expect(tester.getSize(brush), tester.getSize(eraser));
+
+    await _tapTip(tester, 'Pintar com uma cor');
+    final color = tester.getRect(find.byTooltip('Cor do pincel'));
+    final tool = tester.getRect(brush);
+    expect(tool.height, greaterThan(tester.getSize(eraser).height));
+    expect(tool.width, greaterThan(color.width));
+    expect(color.left, closeTo(tool.right, 2));
+    expect(color.center.dy, closeTo(tool.center.dy, 0.5));
+    // A imagem não muda de lugar.
+    expect(tester.getRect(find.byType(EraserView)), view);
+
+    await _tapTip(tester, 'Deixar transparente');
+    expect(find.byTooltip('Cor do pincel'), findsNothing);
+  });
+
   testWidgets('um toque na paleta ou na área de cor já vale', (tester) async {
     await _pump(tester);
     await _open(tester);
