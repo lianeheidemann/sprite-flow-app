@@ -6,6 +6,7 @@ import 'package:spriteflow/features/grid/domain/axis_layout.dart';
 import 'package:spriteflow/features/grid/domain/content_reader.dart';
 import 'package:spriteflow/features/grid/domain/grid_detector.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
+import 'package:spriteflow/features/grid/domain/sprite_cut.dart';
 import 'package:spriteflow/features/grid/domain/sprite_islands.dart';
 
 import '../../../helpers/test_sheets.dart';
@@ -198,6 +199,62 @@ void main() {
 
       // A projeção vê dois blocos (A+B e C), como antes.
       expect(result?.spec.columns, 2);
+    });
+
+    group('12 sprites in a width that 12 does not divide', () {
+      // Medidas de uma folha real, de 800 × 109: um sprite a cada 67 px, com
+      // vãos de 2 a 26 px, e um deles bem no meio da imagem.
+      const sprites = [
+        (2, 67),
+        (69, 134),
+        (141, 202),
+        (208, 269),
+        (280, 328),
+        (346, 395),
+        (418, 462),
+        (485, 529),
+        (555, 596),
+        (622, 664),
+        (678, 738),
+        (746, 800),
+      ];
+      final sheet = img.Image(width: 800, height: 109);
+      img.fill(sheet, color: img.ColorRgb8(249, 249, 249));
+      for (final (start, end) in sprites) {
+        img.fillRect(
+          sheet,
+          x1: start,
+          y1: 15,
+          x2: end - 1,
+          y2: 104,
+          color: img.ColorRgb8(30, 60, 90),
+        );
+      }
+      final pixels = pixelsOf(sheet);
+
+      test('each sprite is a frame', () {
+        final result = detectGridSync(pixels);
+
+        expect(result?.spec.columns, 12);
+        expect(result?.spec.rows, 1);
+      });
+
+      test('the cut keeps every sprite whole', () {
+        final result = detectGridSync(pixels)!;
+        final padding = spriteCutPadding(
+          result.spec,
+          result.islands,
+          sheetWidth: 800,
+          sheetHeight: 109,
+        );
+        final reader = ContentReader(pixels);
+        for (final (i, (start, end)) in sprites.indexed) {
+          final cell = result.spec.frameRect(i, 800, 109);
+          final frame = cutSprite(pixels, reader, cell, padding);
+          final content = reader.maskOf(frame.rgba).where((p) => p == 1);
+          expect(content, hasLength((end - start) * 90), reason: 'quadro $i');
+        }
+      });
     });
 
     test('an empty image has nothing to detect', () {

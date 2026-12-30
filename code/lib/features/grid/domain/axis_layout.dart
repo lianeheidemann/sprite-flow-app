@@ -13,15 +13,18 @@ const _maxCellCount = 256;
 /// (`1` = linha/coluna com conteúdo).
 AxisLayout detectAxisLayout(Uint8List occupied) {
   final length = occupied.length;
-  final blocks = mergeSpriteBlocks(contentRuns(occupied));
+  final runs = contentRuns(occupied);
+  final regular = _isRegular(runs);
+  final blocks = regular ? runs : mergeSpriteBlocks(runs);
   if (blocks.isEmpty) {
     return (count: 1, margin: 0, spacing: 0, certain: false);
   }
 
   // 1. Grade uniforme sem margem nem espaçamento: o maior número de células
-  //    em que cada bloco cabe inteiro numa célula e nenhuma fica vazia.
+  //    em que cada bloco cabe inteiro numa célula e nenhuma fica vazia. Numa
+  //    sequência regular, cada bloco é um sprite: não vale juntar vários.
   final uniform = _uniformCount(blocks, length);
-  if (uniform != null) {
+  if (uniform != null && (!regular || uniform == blocks.length)) {
     return (count: uniform, margin: 0, spacing: 0, certain: true);
   }
 
@@ -73,6 +76,28 @@ List<ContentRun> contentRuns(Uint8List occupied) {
     }
   }
   return runs;
+}
+
+/// `true` quando os trechos já parecem um sprite cada: tamanhos parecidos e
+/// centros a distâncias quase iguais. Partes de um mesmo sprite (ex.: asas)
+/// ficam mais perto umas das outras do que do sprite vizinho.
+bool _isRegular(List<ContentRun> runs) {
+  if (runs.length < 3) {
+    return false;
+  }
+  final sizes = [for (final run in runs) run.end - run.start]..sort();
+  if (sizes.first < sizes[sizes.length ~/ 2] / 2) {
+    return false;
+  }
+  double center(ContentRun run) => (run.start + run.end) / 2;
+  final first = center(runs.first);
+  final pitch = (center(runs.last) - first) / (runs.length - 1);
+  for (var i = 0; i < runs.length; i++) {
+    if ((center(runs[i]) - (first + i * pitch)).abs() > pitch / 8) {
+      return false;
+    }
+  }
+  return true;
 }
 
 /// Junta partes de um mesmo sprite (ex.: asa solta do corpo).
