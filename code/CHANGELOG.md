@@ -2,7 +2,7 @@
 
 O que muda para quem usa o app, da versão mais nova para a mais antiga. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e os números, o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
-## [2.4.0] - Não publicada
+## [2.4.0] - 2026-12-30
 
 ### Adicionado
 
