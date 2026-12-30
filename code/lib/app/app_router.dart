@@ -17,6 +17,7 @@ Widget _pageOf(AppRoute route) => switch (route) {
   AppRoute.preview => const PreviewPage(),
   AppRoute.settings => const SettingsPage(),
   AppRoute.crop => const CropPage(),
+  AppRoute.eraser => const EraserPage(),
 };
 
 final routerProvider = Provider<GoRouter>(

@@ -257,6 +257,43 @@ void main() {
       });
     });
 
+    test('holes erased in a solid background keep the grid', () {
+      // Fundo branco com um leve ruído, como num JPG.
+      final sheet = buildSheet(
+        columns: 4,
+        rows: 2,
+        cell: 40,
+        sprite: 24,
+        background: img.ColorRgba8(250, 250, 250, 255),
+      );
+      for (final p in sheet) {
+        if (p.r == 250) p.r = 250 - (p.x * 7 + p.y * 3) % 6;
+      }
+      final whole = detectSpriteGrid(sheet);
+      expect(whole?.spec, const SliceSpec(columns: 4, rows: 2));
+
+      // Um canto, um vão entre sprites e um pedaço de um sprite.
+      for (final (x, y) in [(0, 0), (38, 10), (55, 15)]) {
+        img.fillRect(
+          sheet,
+          x1: x,
+          y1: y,
+          x2: x + 6,
+          y2: y + 6,
+          color: img.ColorRgba8(0, 0, 0, 0),
+          alphaBlend: false,
+        );
+      }
+      final result = detectSpriteGrid(sheet);
+      expect(result?.spec, whole!.spec);
+      expect(result?.confidence, DetectionConfidence.high);
+      final reader = ContentReader(pixelsOf(sheet));
+      expect(reader.usesAlpha, isFalse);
+      expect(reader.at(2, 2), isFalse);
+      expect(reader.at(57, 17), isFalse);
+      expect(reader.at(50, 22), isTrue);
+    });
+
     test('an empty image has nothing to detect', () {
       expect(
         detectSpriteGrid(img.Image(width: 64, height: 64, numChannels: 4)),

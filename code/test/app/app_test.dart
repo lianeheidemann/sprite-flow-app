@@ -48,7 +48,8 @@ void main() {
           AppRoute.editor ||
           AppRoute.export ||
           AppRoute.preview ||
-          AppRoute.crop => 'Importe uma sprite sheet primeiro',
+          AppRoute.crop ||
+          AppRoute.eraser => 'Importe uma sprite sheet primeiro',
           AppRoute.settings => 'Tamanho da interface',
         }),
         findsOneWidget,

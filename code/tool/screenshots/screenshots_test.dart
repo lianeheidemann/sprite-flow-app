@@ -26,7 +26,9 @@ import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
 import 'package:spriteflow/features/grid/presentation/controllers/frames_controller.dart';
 import 'package:spriteflow/features/grid/presentation/controllers/grid_controller.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
+import 'package:spriteflow/features/import/presentation/controllers/eraser_image.dart';
 import 'package:spriteflow/features/import/presentation/controllers/import_controller.dart';
+import 'package:spriteflow/features/import/presentation/widgets/eraser_view.dart';
 
 import '../../test/helpers/pump_app.dart';
 
@@ -108,21 +110,31 @@ Future<void> _capture(
 
   // Folha, pixels e grade são calculados de verdade, mas fora do relógio falso
   // do teste, que não espera o codec nem outro isolate.
-  final (sheet, pixels, grid, frames, images) = (await tester.runAsync(
-    () async {
-      final bytes = await File(_testSheet).readAsBytes();
-      final pixels = await readSheetPixels(bytes);
-      final sheet = SpriteSheet(
-        name: 'sprite-1-svg-motion-gallery-v1.png',
-        bytes: bytes,
-        width: pixels.width,
-        height: pixels.height,
-      );
-      final grid = (await detectGrid(pixels))!;
-      final frames = await const ImageSpriteSlicer().slice(bytes, grid.spec);
-      return (sheet, pixels, grid, frames, await decodeFrames(frames));
-    },
-  ))!;
+  final (sheet, pixels, grid, frames, images, eraserImage) = (await tester
+      .runAsync(() async {
+        final bytes = await File(_testSheet).readAsBytes();
+        final pixels = await readSheetPixels(bytes);
+        final sheet = SpriteSheet(
+          name: 'sprite-1-svg-motion-gallery-v1.png',
+          bytes: bytes,
+          width: pixels.width,
+          height: pixels.height,
+        );
+        final grid = (await detectGrid(pixels))!;
+        final frames = await const ImageSpriteSlicer().slice(bytes, grid.spec);
+        final codec = await ui.instantiateImageCodec(bytes);
+        final image = (await codec.getNextFrame()).image;
+        codec.dispose();
+        final images = await decodeFrames(frames);
+        return (
+          sheet,
+          pixels,
+          grid,
+          frames,
+          images,
+          (image: image, rgba: pixels.rgba),
+        );
+      }))!;
 
   final container = ProviderContainer(
     overrides: [
@@ -131,6 +143,7 @@ Future<void> _capture(
       ),
       sheetPixelsReaderProvider.overrideWithValue((_) async => pixels),
       gridDetectorProvider.overrideWithValue((_) async => grid),
+      eraserImageProvider.overrideWith((_) async => eraserImage),
       frameImagesProvider.overrideWith((_) async => images),
       spriteSlicerProvider.overrideWithValue(_FixedSlicer(frames)),
       animationExporterProvider.overrideWithValue((_) async => sheet.bytes),
@@ -200,6 +213,29 @@ void main() {
   testWidgets(
     'recortar',
     (tester) => _capture(tester, 'crop', import: true, route: AppRoute.crop),
+  );
+
+  testWidgets(
+    'borracha',
+    (tester) => _capture(
+      tester,
+      'eraser',
+      import: true,
+      route: AppRoute.eraser,
+      prepare: () async {
+        final sheet = tester.getRect(find.byType(EraserView));
+        await tester.dragFrom(
+          sheet.center + const Offset(-150, -30),
+          const Offset(70, 0),
+        );
+        await tester.tap(find.byTooltip('Pintar com uma cor'));
+        await tester.pumpAndSettle();
+        await tester.dragFrom(
+          sheet.center + const Offset(30, 30),
+          const Offset(90, 0),
+        );
+      },
+    ),
   );
 
   testWidgets(

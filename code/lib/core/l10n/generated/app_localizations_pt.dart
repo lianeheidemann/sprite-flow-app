@@ -24,6 +24,14 @@ class AppL10nPt extends AppL10n {
   String get commonRetry => 'Tentar de novo';
 
   @override
+  String get commonUndo => 'Desfazer';
+
+  @override
+  String commonPixels(int value) {
+    return '$value px';
+  }
+
+  @override
   String commonFramesChip(int count, int width, int height) {
     return '$count quadros · $width × $height px cada';
   }
@@ -179,6 +187,45 @@ class AppL10nPt extends AppL10n {
   String get cropFailed => 'Não foi possível recortar';
 
   @override
+  String get eraserOpen => 'Apagar partes da imagem';
+
+  @override
+  String get eraserTransparent => 'Deixar transparente';
+
+  @override
+  String get eraserPaint => 'Pintar com uma cor';
+
+  @override
+  String get eraserPick => 'Pegar cor da imagem';
+
+  @override
+  String get eraserSize => 'Tamanho';
+
+  @override
+  String get eraserApply => 'Aplicar';
+
+  @override
+  String get eraserFailed => 'Não foi possível apagar';
+
+  @override
+  String get colorTitle => 'Cor';
+
+  @override
+  String get colorCode => 'Código da cor';
+
+  @override
+  String get colorHue => 'Matiz';
+
+  @override
+  String get colorSaturation => 'Saturação';
+
+  @override
+  String get colorBrightness => 'Brilho';
+
+  @override
+  String get colorUse => 'Usar';
+
+  @override
   String get gridAutoFit => 'Ajuste automático';
 
   @override
@@ -262,9 +309,6 @@ class AppL10nPt extends AppL10n {
 
   @override
   String get editorFrameDeleted => 'Quadro excluído';
-
-  @override
-  String get editorUndo => 'Desfazer';
 
   @override
   String get editorNoFrames => 'Defina a grade primeiro';

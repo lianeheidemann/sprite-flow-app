@@ -54,7 +54,7 @@ As imagens são anteriores a estas decisões, que valem sobre elas:
 - não existem os ícones de compartilhar e de tema;
 - as setas de voltar e ir ficam no canto superior direito;
 - a grade não mostra o nome do arquivo nem os botões `−` e `+` nas bordas da prévia;
-- a prévia da grade tem cantos retos e, abaixo dela, à direita, o ícone de recorte e os que trocam a cor do fundo (padrão, branco e preto; só em folhas com transparência) e a das linhas (branco, preto e vermelho);
+- a prévia da grade tem cantos retos e, abaixo dela, à direita, os ícones de recorte e de borracha e os que trocam a cor do fundo (padrão, branco e preto; só em folhas com transparência) e a das linhas (branco, preto e vermelho);
 - "Espaçamento" altera o vão entre os quadros.
 
 ## Fonte
@@ -218,10 +218,18 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 
 ### Recortar a imagem
 
-- O ícone de recorte fica no alto da prévia, em Importar, e abaixo dela, na grade. Os dois abrem a mesma tela.
+- Os ícones de recorte e de borracha ficam lado a lado: no alto da prévia, em Importar, e abaixo dela, na grade. Cada um abre a sua tela, a mesma nos dois lugares.
 - A tela mostra sempre a imagem original, com a área atual marcada. Bordas e cantos mudam o tamanho; o meio move a área.
 - "Recortar" aplica e volta. A seta de voltar sai sem recortar. O ícone ao lado do tamanho seleciona a imagem inteira.
 - Recortar procura a grade de novo e descarta os quadros já editados. Repetir o mesmo recorte não muda nada.
+
+### Borracha
+
+- Um dedo desenha; dois aproximam e movem a imagem. Aparece só a parte recortada.
+- Abaixo da imagem: borracha (transparente) ou pincel (cor), e desfazer à direita. A cor e o conta-gotas só aparecem com o pincel.
+- A cor começa na do canto da imagem e é trocada em uma janela, com três barras e o código.
+- "Aplicar" salva e volta; a seta de voltar sai sem salvar. Os traços aplicados ainda podem ser desfeitos ao abrir de novo.
+- Apagar não muda a grade ajustada à mão, mas descarta os quadros já editados.
 
 ### Tamanho da interface
 
@@ -259,7 +267,7 @@ A asa de `assets/icon/spriteflow-app-icon-v2-night.png`, **transparente e vazada
 | Editor | configurações e baixar |
 | Exportar e pré-visualizar | configurações |
 | Configurações | idioma |
-| Recortar | nenhuma |
+| Recortar e borracha | nenhuma |
 
 ## A ajustar
 

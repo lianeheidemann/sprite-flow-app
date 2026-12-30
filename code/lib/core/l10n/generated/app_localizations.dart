@@ -121,6 +121,18 @@ abstract class AppL10n {
   /// **'Tentar de novo'**
   String get commonRetry;
 
+  /// No description provided for @commonUndo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer'**
+  String get commonUndo;
+
+  /// No description provided for @commonPixels.
+  ///
+  /// In pt, this message translates to:
+  /// **'{value} px'**
+  String commonPixels(int value);
+
   /// Chip com a contagem de quadros e o tamanho de cada um
   ///
   /// In pt, this message translates to:
@@ -415,6 +427,84 @@ abstract class AppL10n {
   /// **'Não foi possível recortar'**
   String get cropFailed;
 
+  /// No description provided for @eraserOpen.
+  ///
+  /// In pt, this message translates to:
+  /// **'Apagar partes da imagem'**
+  String get eraserOpen;
+
+  /// No description provided for @eraserTransparent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deixar transparente'**
+  String get eraserTransparent;
+
+  /// No description provided for @eraserPaint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pintar com uma cor'**
+  String get eraserPaint;
+
+  /// No description provided for @eraserPick.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pegar cor da imagem'**
+  String get eraserPick;
+
+  /// No description provided for @eraserSize.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tamanho'**
+  String get eraserSize;
+
+  /// No description provided for @eraserApply.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aplicar'**
+  String get eraserApply;
+
+  /// No description provided for @eraserFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível apagar'**
+  String get eraserFailed;
+
+  /// No description provided for @colorTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cor'**
+  String get colorTitle;
+
+  /// No description provided for @colorCode.
+  ///
+  /// In pt, this message translates to:
+  /// **'Código da cor'**
+  String get colorCode;
+
+  /// No description provided for @colorHue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Matiz'**
+  String get colorHue;
+
+  /// No description provided for @colorSaturation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Saturação'**
+  String get colorSaturation;
+
+  /// No description provided for @colorBrightness.
+  ///
+  /// In pt, this message translates to:
+  /// **'Brilho'**
+  String get colorBrightness;
+
+  /// No description provided for @colorUse.
+  ///
+  /// In pt, this message translates to:
+  /// **'Usar'**
+  String get colorUse;
+
   /// Toggle que deriva colunas e linhas da imagem
   ///
   /// In pt, this message translates to:
@@ -570,12 +660,6 @@ abstract class AppL10n {
   /// In pt, this message translates to:
   /// **'Quadro excluído'**
   String get editorFrameDeleted;
-
-  /// No description provided for @editorUndo.
-  ///
-  /// In pt, this message translates to:
-  /// **'Desfazer'**
-  String get editorUndo;
 
   /// No description provided for @editorNoFrames.
   ///

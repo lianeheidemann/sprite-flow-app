@@ -86,16 +86,31 @@ class GridState {
 
 /// Controla a grade: detecta ao receber a folha e aplica os ajustes manuais.
 class GridController extends AsyncNotifier<GridState> {
+  /// A folha da grade atual.
+  SpriteSheet? _sheet;
+
   @override
   Future<GridState> build() async {
     final sheet = ref.watch(importControllerProvider).value;
+    // A borracha não muda o tamanho: o que a pessoa ajustou continua valendo.
+    final before = _sheet;
+    final kept =
+        sheet != null &&
+            before != null &&
+            identical(sheet.imported, before.imported) &&
+            sheet.cropArea == before.cropArea
+        ? state.value
+        : null;
+    _sheet = sheet;
     if (sheet == null) return GridState.empty;
     final pixels = await _readPixels(sheet);
     final detection = pixels == null ? null : await _detect(sheet, pixels);
+    final manual = kept != null && !kept.autoFit ? kept.spec : null;
     return GridState(
-      spec: detection?.spec ?? GridState.empty.spec,
-      autoFit: detection != null,
+      spec: manual ?? detection?.spec ?? GridState.empty.spec,
+      autoFit: manual == null && detection != null,
       detection: detection,
+      spriteCut: kept?.spriteCut ?? true,
       transparent: pixels != null && hasTransparency(pixels.rgba),
     );
   }

@@ -12,7 +12,7 @@ import 'package:spriteflow/features/import/presentation/widgets/crop_view.dart';
 
 /// Recorta a folha importada, antes de dividir em quadros.
 ///
-/// Parte sempre da imagem original: abrir de novo mostra o recorte atual, que
+/// Parte sempre da imagem inteira: abrir de novo mostra o recorte atual, que
 /// dá para aumentar ou desfazer.
 class CropPage extends ConsumerWidget {
   const CropPage({super.key});
@@ -44,7 +44,7 @@ class _CropBody extends ConsumerStatefulWidget {
 }
 
 class _CropBodyState extends ConsumerState<_CropBody> {
-  late final _original = widget.sheet.original;
+  late final _whole = widget.sheet.uncropped;
   late PixelRect _area = widget.sheet.cropArea;
   var _busy = false;
 
@@ -64,7 +64,7 @@ class _CropBodyState extends ConsumerState<_CropBody> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
-    final whole = _original.fullArea;
+    final all = _whole.fullArea;
     return Padding(
       padding: const EdgeInsets.fromLTRB(
         AppDimens.gutter,
@@ -83,7 +83,7 @@ class _CropBodyState extends ConsumerState<_CropBody> {
                 children: [
                   Expanded(
                     child: CropView(
-                      sheet: _original,
+                      sheet: _whole,
                       area: _area,
                       onChanged: _busy
                           ? null
@@ -102,9 +102,9 @@ class _CropBodyState extends ConsumerState<_CropBody> {
                         icon: LucideIcons.rotateCcw,
                         size: AppDimens.colorButtonSize,
                         tooltip: l10n.cropReset,
-                        onPressed: _busy || _area == whole
+                        onPressed: _busy || _area == all
                             ? null
-                            : () => setState(() => _area = whole),
+                            : () => setState(() => _area = all),
                       ),
                     ],
                   ),

@@ -21,6 +21,15 @@
   },
   "commonCancel": "Cancelar",
   "commonRetry": "Tentar de novo",
+  "commonUndo": "Desfazer",
+  "commonPixels": "{value} px",
+  "@commonPixels": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "commonFramesChip": "{count} quadros · {width} × {height} px cada",
   "@commonFramesChip": {
     "description": "Chip com a contagem de quadros e o tamanho de cada um",
@@ -111,6 +120,19 @@
     }
   },
   "cropFailed": "Não foi possível recortar",
+  "eraserOpen": "Apagar partes da imagem",
+  "eraserTransparent": "Deixar transparente",
+  "eraserPaint": "Pintar com uma cor",
+  "eraserPick": "Pegar cor da imagem",
+  "eraserSize": "Tamanho",
+  "eraserApply": "Aplicar",
+  "eraserFailed": "Não foi possível apagar",
+  "colorTitle": "Cor",
+  "colorCode": "Código da cor",
+  "colorHue": "Matiz",
+  "colorSaturation": "Saturação",
+  "colorBrightness": "Brilho",
+  "colorUse": "Usar",
   "gridAutoFit": "Ajuste automático",
   "@gridAutoFit": {
     "description": "Toggle que deriva colunas e linhas da imagem"
@@ -157,7 +179,6 @@
   },
   "editorAll": "Todos",
   "editorFrameDeleted": "Quadro excluído",
-  "editorUndo": "Desfazer",
   "editorNoFrames": "Defina a grade primeiro",
   "editorGoToGrid": "Ir para a grade",
   "exportCanvas": "Canvas",

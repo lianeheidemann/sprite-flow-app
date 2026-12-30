@@ -1,10 +1,11 @@
-import 'dart:typed_data';
-
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:spriteflow/core/imaging/pixels.dart';
 import 'package:spriteflow/features/import/data/file_picker_sprite_sheet_source.dart';
 import 'package:spriteflow/features/import/data/sheet_cropper.dart';
+import 'package:spriteflow/features/import/data/sheet_eraser.dart';
+import 'package:spriteflow/features/import/domain/eraser_stroke.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
 
@@ -20,6 +21,14 @@ typedef SheetCropper = Future<Uint8List> Function(
 );
 
 final sheetCropperProvider = Provider<SheetCropper>((ref) => cropSheet);
+
+/// Aplica os traços da borracha. Trocável nos testes.
+typedef SheetEraser = Future<Uint8List> Function(
+  Uint8List bytes,
+  List<EraserStroke> strokes,
+);
+
+final sheetEraserProvider = Provider<SheetEraser>((ref) => eraseSheet);
 
 /// A sprite sheet importada, se já houver uma.
 ///
@@ -40,22 +49,41 @@ class ImportController extends AsyncNotifier<SpriteSheet?> {
     });
   }
 
-  /// Deixa só [area] da folha original. A área inteira desfaz o recorte.
+  /// Deixa só [area] da folha inteira. A área toda desfaz o recorte.
   ///
   /// Um erro passa para quem chamou, e a folha continua como estava.
   Future<void> crop(PixelRect area) async {
     final sheet = state.value;
     // O mesmo recorte mantém a folha e, com ela, a grade e as edições.
     if (sheet == null || area == sheet.cropArea) return;
-    final original = sheet.original;
-    if (area == original.fullArea) {
-      state = AsyncValue.data(original);
-      return;
-    }
-    final bytes = await ref.read(sheetCropperProvider)(original.bytes, area);
-    state = AsyncValue.data(
-      SpriteSheet.cropped(original, area: area, bytes: bytes),
-    );
+    _replace(sheet, await _cropped(sheet.uncropped, area));
+  }
+
+  /// Deixa a folha importada só com [strokes] da borracha, e mantém o recorte.
+  /// Sem nenhum, desfaz tudo o que foi apagado. Os erros são como em [crop].
+  Future<void> erase(List<EraserStroke> strokes) async {
+    final sheet = state.value;
+    if (sheet == null || listEquals(strokes, sheet.strokes)) return;
+    final imported = sheet.imported;
+    final whole = strokes.isEmpty
+        ? imported
+        : SpriteSheet.erased(
+            imported,
+            strokes: List.unmodifiable(strokes),
+            bytes: await ref.read(sheetEraserProvider)(imported.bytes, strokes),
+          );
+    _replace(sheet, await _cropped(whole, sheet.cropArea));
+  }
+
+  Future<SpriteSheet> _cropped(SpriteSheet whole, PixelRect area) async {
+    if (area == whole.fullArea) return whole;
+    final bytes = await ref.read(sheetCropperProvider)(whole.bytes, area);
+    return SpriteSheet.cropped(whole, area: area, bytes: bytes);
+  }
+
+  /// Se a folha mudou enquanto a edição era gerada, vale a mais nova.
+  void _replace(SpriteSheet before, SpriteSheet after) {
+    if (identical(state.value, before)) state = AsyncValue.data(after);
   }
 
   void clear() => state = const AsyncValue<SpriteSheet?>.data(null);

@@ -26,6 +26,7 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 | Etapa | Estado |
 | --- | --- |
 | Importar PNG ou JPG | pronto |
+| Recortar, apagar e pintar a imagem original | pronto |
 | Dividir em quadros, com grade automática ou manual | pronto |
 | Editar: reproduzir, reordenar, mover e alinhar | pronto |
 | Exportar em GIF, APNG, WebP, sprite sheet ou PNG (ZIP) | pronto |
@@ -41,6 +42,10 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 | Importar | Prévia da sprite sheet | Grade |
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/import.png" width="240" alt="Tela Importar, com o botão Adicionar imagem"> | <img src="docs/screenshots/import_preview.png" width="240" alt="Tela Importar com a prévia da sprite sheet escolhida"> | <img src="docs/screenshots/grid.png" width="240" alt="Tela da grade, com a sprite sheet dividida em 12 quadros"> |
+
+| Recortar | Borracha |
+| :---: | :---: |
+| <img src="docs/screenshots/crop.png" width="240" alt="Tela de recorte, com a área marcada sobre a sprite sheet"> | <img src="docs/screenshots/eraser.png" width="240" alt="Borracha, com um traço transparente e outro pintado"> |
 
 | Editor: mover | Editor: alinhar |
 | :---: | :---: |

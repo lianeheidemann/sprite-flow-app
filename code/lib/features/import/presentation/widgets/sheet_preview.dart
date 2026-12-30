@@ -100,11 +100,23 @@ class _SheetCard extends StatelessWidget {
                   ),
                   Align(
                     alignment: Alignment.topRight,
-                    child: SfIconButton(
-                      icon: LucideIcons.crop,
-                      size: AppDimens.colorButtonSize,
-                      tooltip: AppL10n.of(context).cropOpen,
-                      onPressed: () => context.pushRoute(AppRoute.crop),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: AppDimens.gapSm,
+                      children: [
+                        SfIconButton(
+                          icon: LucideIcons.crop,
+                          size: AppDimens.colorButtonSize,
+                          tooltip: AppL10n.of(context).cropOpen,
+                          onPressed: () => context.pushRoute(AppRoute.crop),
+                        ),
+                        SfIconButton(
+                          icon: LucideIcons.eraser,
+                          size: AppDimens.colorButtonSize,
+                          tooltip: AppL10n.of(context).eraserOpen,
+                          onPressed: () => context.pushRoute(AppRoute.eraser),
+                        ),
+                      ],
                     ),
                   ),
                 ],

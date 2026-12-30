@@ -1,0 +1,397 @@
+import 'dart:async';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:spriteflow/app/app_router.dart';
+import 'package:spriteflow/core/navigation/app_route.dart';
+import 'package:spriteflow/core/theme/interface_scale.dart';
+import 'package:spriteflow/core/widgets/widgets.dart';
+import 'package:spriteflow/features/grid/domain/grid_detector.dart';
+import 'package:spriteflow/features/grid/domain/slice_spec.dart';
+import 'package:spriteflow/features/grid/presentation/controllers/grid_controller.dart';
+import 'package:spriteflow/features/import/data/sheet_eraser.dart';
+import 'package:spriteflow/features/import/domain/eraser_stroke.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
+import 'package:spriteflow/features/import/presentation/controllers/eraser_image.dart';
+import 'package:spriteflow/features/import/presentation/controllers/import_controller.dart';
+import 'package:spriteflow/features/import/presentation/widgets/eraser_view.dart';
+
+import '../../../helpers/pump_app.dart';
+
+const _red = 0xC81E28;
+
+/// Uma folha toda vermelha, com a coluna da direita transparente.
+Future<EraserImage> _redImage(int width, int height) {
+  final rgba = Uint8List(width * height * 4);
+  for (var i = 0; i < width * height; i++) {
+    if (i % width == width - 1) continue;
+    rgba.setAll(i * 4, [0xC8, 0x1E, 0x28, 255]);
+  }
+  final done = Completer<EraserImage>();
+  ui.decodeImageFromPixels(
+    rgba,
+    width,
+    height,
+    ui.PixelFormat.rgba8888,
+    (image) => done.complete((image: image, rgba: rgba)),
+  );
+  return done.future;
+}
+
+typedef _App = ({ProviderContainer container, List<List<EraserStroke>> erased});
+
+Future<_App> _pump(
+  WidgetTester tester, {
+  AppRoute route = AppRoute.import,
+  Size size = phoneSize,
+  bool fail = false,
+}) async {
+  final image = (await tester.runAsync(
+    () => _redImage(sampleSheet.width, sampleSheet.height),
+  ))!;
+  addTearDown(image.image.dispose);
+  final erased = <List<EraserStroke>>[];
+  var detections = 0;
+  final container = ProviderContainer(
+    overrides: [
+      spriteSheetSourceProvider.overrideWithValue(
+        FakeSheetSource(sheet: sampleSheet),
+      ),
+      sheetCropperProvider.overrideWithValue((_, _) async => tinyPng),
+      sheetEraserProvider.overrideWithValue((_, strokes) async {
+        if (fail) throw StateError('sem memória');
+        erased.add([...strokes]);
+        return tinyPng;
+      }),
+      eraserImageProvider.overrideWith((_) async => image),
+      sheetPixelsReaderProvider.overrideWithValue(
+        (_) async => (rgba: Uint8List(4), width: 1, height: 1),
+      ),
+      gridDetectorProvider.overrideWithValue(
+        (_) async => GridDetection(
+          spec: SliceSpec(columns: ++detections, rows: 1),
+          confidence: DetectionConfidence.high,
+        ),
+      ),
+    ],
+  );
+  await pumpApp(tester, container, size: size);
+  await container.read(importControllerProvider.notifier).pick();
+  container.read(routerProvider).go(route.path);
+  await tester.pumpAndSettle();
+  return (container: container, erased: erased);
+}
+
+Future<void> _tapTip(WidgetTester tester, String tooltip) async {
+  await tester.tap(find.byTooltip(tooltip));
+  await tester.pumpAndSettle();
+}
+
+Future<void> _tapText(WidgetTester tester, String text) async {
+  await tester.tap(find.text(text));
+  await tester.pumpAndSettle();
+}
+
+Future<void> _open(WidgetTester tester) =>
+    _tapTip(tester, 'Apagar partes da imagem');
+
+EraserView _view(WidgetTester tester) => tester.widget(find.byType(EraserView));
+
+SpriteSheet _sheet(_App app) =>
+    app.container.read(importControllerProvider).value!;
+
+/// Um toque no meio da folha, que é o meio da área da borracha.
+Future<void> _dab(WidgetTester tester, [Offset by = Offset.zero]) async {
+  await tester.tapAt(tester.getCenter(find.byType(EraserView)) + by);
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  for (final route in [AppRoute.import, AppRoute.grid]) {
+    testWidgets('em ${route.name}, apagar e aplicar volta para a tela', (
+      tester,
+    ) async {
+      final app = await _pump(tester, route: route);
+      await _open(tester);
+      await tester.dragFrom(
+        tester.getCenter(find.byType(EraserView)),
+        const Offset(40, 0),
+      );
+      await tester.pumpAndSettle();
+      await _tapText(tester, 'Aplicar');
+
+      expect(pathOf(app.container), route.path);
+      final stroke = app.erased.single.single;
+      expect(stroke.color, isNull);
+      expect(stroke.points.first, (x: 148, y: 100));
+      expect(stroke.points.last.x, greaterThan(160));
+      expect(stroke.points.last.y, 100);
+      final sheet = _sheet(app);
+      expect((sheet.width, sheet.height), (296, 200));
+      expect(sheet.imported, sampleSheet);
+      expect(sheet.strokes, [stroke]);
+    });
+  }
+
+  testWidgets('pintar usa a cor do fundo, a escolhida ou a da imagem', (
+    tester,
+  ) async {
+    await _pump(tester);
+    await _open(tester);
+    // Sem o pincel, não há cor para escolher.
+    expect(find.byTooltip('Cor'), findsNothing);
+    await _tapTip(tester, 'Pintar com uma cor');
+    expect(_view(tester).color, _red);
+
+    await _tapTip(tester, 'Cor');
+    expect(find.text('C81E28'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '00ff7f');
+    await tester.pumpAndSettle();
+    await _tapText(tester, 'Usar');
+    expect(_view(tester).color, 0x00FF7F);
+    await _dab(tester);
+    expect(_view(tester).strokes.single.color, 0x00FF7F);
+
+    // Na folha, a cor original; em cima do traço, a dele.
+    await _tapTip(tester, 'Pegar cor da imagem');
+    await _dab(tester, const Offset(60, 0));
+    expect(_view(tester).color, _red);
+    await _tapTip(tester, 'Pegar cor da imagem');
+    await _dab(tester);
+    expect(_view(tester).color, 0x00FF7F);
+    expect(_view(tester).strokes, hasLength(1));
+  });
+
+  testWidgets('as barras mudam a cor, e desistir mantém a anterior', (
+    tester,
+  ) async {
+    await _pump(tester);
+    await _open(tester);
+    await _tapTip(tester, 'Pintar com uma cor');
+    await _tapTip(tester, 'Cor');
+    final sliders = find.descendant(
+      of: find.byType(SfDialog),
+      matching: find.byType(Slider),
+    );
+    expect(sliders, findsNWidgets(3));
+    // Brilho em zero: preto.
+    await tester.tapAt(tester.getRect(sliders.last).centerLeft);
+    await tester.pumpAndSettle();
+    expect(find.text('000000'), findsOneWidget);
+    await _tapText(tester, 'Cancelar');
+    expect(_view(tester).color, _red);
+  });
+
+  testWidgets('desfazer tira um traço por vez, mesmo depois de aplicar', (
+    tester,
+  ) async {
+    final app = await _pump(tester);
+    await _open(tester);
+    await _dab(tester);
+    await _dab(tester, const Offset(30, 0));
+    await _tapText(tester, 'Aplicar');
+    expect(_sheet(app).strokes, hasLength(2));
+
+    await _open(tester);
+    await _tapTip(tester, 'Desfazer');
+    await _tapText(tester, 'Aplicar');
+    expect(_sheet(app).strokes, hasLength(1));
+
+    await _open(tester);
+    await _tapTip(tester, 'Desfazer');
+    await _tapText(tester, 'Aplicar');
+    expect(_sheet(app), same(sampleSheet));
+  });
+
+  testWidgets('voltar não salva', (tester) async {
+    final app = await _pump(tester);
+    await _open(tester);
+    await _dab(tester);
+    await tester.tap(find.byIcon(LucideIcons.chevronLeft));
+    await tester.pumpAndSettle();
+    expect(app.erased, isEmpty);
+    expect(_sheet(app), same(sampleSheet));
+  });
+
+  testWidgets('se falhar, avisa e mantém os traços', (tester) async {
+    final app = await _pump(tester, fail: true);
+    await _open(tester);
+    await _dab(tester);
+    await _tapText(tester, 'Aplicar');
+    expect(find.text('Não foi possível apagar'), findsOneWidget);
+    expect(_view(tester).strokes, hasLength(1));
+    expect(_sheet(app), same(sampleSheet));
+  });
+
+  testWidgets('dois dedos aproximam sem deixar risco', (tester) async {
+    await _pump(tester);
+    await _open(tester);
+    final center = tester.getCenter(find.byType(EraserView));
+    final left = await tester.startGesture(center - const Offset(20, 0));
+    final right = await tester.startGesture(center + const Offset(20, 0));
+    await left.moveBy(const Offset(-60, 0));
+    await right.moveBy(const Offset(60, 0));
+    await tester.pump();
+    await left.up();
+    // O dedo que sobra também não desenha.
+    await right.moveBy(const Offset(0, 40));
+    await right.up();
+    await tester.pumpAndSettle();
+    expect(_view(tester).strokes, isEmpty);
+
+    // Quatro vezes maior: o mesmo movimento cobre menos pixels.
+    await _dab(tester);
+    await _dab(tester, const Offset(80, 0));
+    final [first, second] = _view(tester).strokes;
+    expect(first.points.single, (x: 148, y: 100));
+    final fit = 296 / tester.getSize(find.byType(EraserView)).width;
+    expect(second.points.single.x - 148, closeTo(80 * fit / 4, 1.5));
+  });
+
+  testWidgets('recorte e borracha se somam, e cada um se desfaz sozinho', (
+    tester,
+  ) async {
+    final app = await _pump(tester);
+    final import = app.container.read(importControllerProvider.notifier);
+    const area = (left: 100, top: 50, width: 80, height: 60);
+    await import.crop(area);
+    await tester.pumpAndSettle();
+    await _open(tester);
+    await _dab(tester);
+    await _tapText(tester, 'Aplicar');
+    // O meio do recorte, contado na folha inteira.
+    final strokes = _sheet(app).strokes;
+    expect(strokes.single.points.single, (x: 140, y: 80));
+    expect(_sheet(app).cropArea, area);
+
+    await import.crop(sampleSheet.fullArea);
+    expect(_sheet(app).strokes, strokes);
+    expect((_sheet(app).width, _sheet(app).height), (296, 200));
+
+    await import.crop(area);
+    await import.erase(const []);
+    expect(_sheet(app).strokes, isEmpty);
+    expect(_sheet(app).cropArea, area);
+  });
+
+  testWidgets('apagar mantém a grade ajustada à mão', (tester) async {
+    final app = await _pump(tester, route: AppRoute.grid);
+    final grid = app.container.read(gridControllerProvider.notifier)
+      ..setColumns(5)
+      ..setSpriteCut(false);
+    Future<GridState> eraseAt(int x) async {
+      await app.container.read(importControllerProvider.notifier).erase([
+        EraserStroke(points: [(x: x, y: 1)], size: 1),
+      ]);
+      await tester.pumpAndSettle();
+      return app.container.read(gridControllerProvider).value!;
+    }
+
+    var state = await eraseAt(1);
+    expect(state.spec.columns, 5);
+    expect(state.autoFit, isFalse);
+    expect(state.spriteCut, isFalse);
+
+    // Com o ajuste automático, vale a detecção mais nova.
+    grid.setAutoFit(true);
+    state = await eraseAt(2);
+    expect(state.spec.columns, 3);
+    expect(state.autoFit, isTrue);
+  });
+
+  for (final width in [320.0, 360.0, 425.0]) {
+    testWidgets('nada é cortado em $width', (tester) async {
+      final app = await _pump(tester, size: Size(width, 640));
+      if (width == 320) {
+        app.container.read(interfaceScaleProvider.notifier).set(1.2);
+        await tester.pumpAndSettle();
+      }
+      await _open(tester);
+      await _tapTip(tester, 'Pintar com uma cor');
+      expect(tester.takeException(), isNull);
+      expect(find.text('Aplicar').hitTestable(), findsOneWidget);
+      expect(find.byTooltip('Desfazer').hitTestable(), findsOneWidget);
+      await _tapTip(tester, 'Cor');
+      expect(tester.takeException(), isNull);
+      expect(find.text('Usar').hitTestable(), findsOneWidget);
+    });
+  }
+
+  testWidgets('a prévia é igual ao arquivo, pixel a pixel', (tester) async {
+    const width = 40;
+    const height = 30;
+    const scale = 10;
+    const strokes = [
+      EraserStroke(points: [(x: 3, y: 3), (x: 30, y: 21)], size: 6),
+      EraserStroke(
+        points: [(x: 36, y: 2), (x: 20, y: 28)],
+        size: 3,
+        color: 0x2040FF,
+      ),
+      EraserStroke(points: [(x: 25, y: 15)], size: 1),
+    ];
+    final key = GlobalKey();
+    final image = (await tester.runAsync(() => _redImage(width, height)))!;
+    addTearDown(image.image.dispose);
+    final painter = EraserPainter(
+      image: image.image,
+      area: (left: 0, top: 0, width: width, height: height),
+      origin: Offset.zero,
+      scale: scale.toDouble(),
+      strokes: [
+        for (final stroke in strokes)
+          (
+            path: pathOfCoverage(StrokeCoverage.of(stroke)),
+            color: stroke.color,
+          ),
+      ],
+    );
+    await tester.pumpWidget(
+      Center(
+        child: RepaintBoundary(
+          key: key,
+          child: CustomPaint(
+            painter: painter,
+            size: Size(width * scale.toDouble(), height * scale.toDouble()),
+          ),
+        ),
+      ),
+    );
+    final (shown, file) = (await tester.runAsync(() async {
+      final boundary =
+          key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+      final shot = await boundary.toImage();
+      final shown = (await shot.toByteData(
+        format: ui.ImageByteFormat.rawStraightRgba,
+      ))!.buffer.asUint8List();
+      shot.dispose();
+      final source = img.Image.fromBytes(
+        width: width,
+        height: height,
+        bytes: image.rgba.buffer,
+        numChannels: 4,
+      );
+      final bytes = await eraseSheet(img.encodePng(source), strokes);
+      return (shown, img.decodePng(bytes)!);
+    }))!;
+    for (final p in file) {
+      final i =
+          ((p.y * scale + scale ~/ 2) * width * scale +
+              p.x * scale +
+              scale ~/ 2) *
+          4;
+      expect(shown.sublist(i, i + 4), [
+        p.r,
+        p.g,
+        p.b,
+        p.a,
+      ], reason: '(${p.x}, ${p.y})');
+    }
+  });
+}

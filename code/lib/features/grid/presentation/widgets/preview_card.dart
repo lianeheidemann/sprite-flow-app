@@ -10,8 +10,8 @@ import 'package:spriteflow/features/grid/presentation/controllers/grid_controlle
 import 'package:spriteflow/features/grid/presentation/widgets/grid_preview.dart';
 import 'package:spriteflow/features/import/import.dart';
 
-/// A folha com a grade por cima e, abaixo, os ícones de recortar e de
-/// trocar as cores.
+/// A folha com a grade por cima e, abaixo, os ícones de recortar, de
+/// apagar e de trocar as cores.
 class PreviewCard extends ConsumerWidget {
   const PreviewCard({super.key, required this.sheet, required this.grid});
 
@@ -43,6 +43,12 @@ class PreviewCard extends ConsumerWidget {
                 size: AppDimens.colorButtonSize,
                 tooltip: l10n.cropOpen,
                 onPressed: () => context.pushRoute(AppRoute.crop),
+              ),
+              SfIconButton(
+                icon: LucideIcons.eraser,
+                size: AppDimens.colorButtonSize,
+                tooltip: l10n.eraserOpen,
+                onPressed: () => context.pushRoute(AppRoute.eraser),
               ),
               // Em uma folha opaca, o fundo não aparece.
               if (grid.transparent)

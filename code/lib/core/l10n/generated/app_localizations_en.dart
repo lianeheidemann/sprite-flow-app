@@ -24,6 +24,14 @@ class AppL10nEn extends AppL10n {
   String get commonRetry => 'Try again';
 
   @override
+  String get commonUndo => 'Undo';
+
+  @override
+  String commonPixels(int value) {
+    return '$value px';
+  }
+
+  @override
   String commonFramesChip(int count, int width, int height) {
     return '$count frames · $width × $height px each';
   }
@@ -179,6 +187,45 @@ class AppL10nEn extends AppL10n {
   String get cropFailed => 'Could not crop';
 
   @override
+  String get eraserOpen => 'Erase parts of the image';
+
+  @override
+  String get eraserTransparent => 'Make transparent';
+
+  @override
+  String get eraserPaint => 'Paint with a color';
+
+  @override
+  String get eraserPick => 'Pick color from image';
+
+  @override
+  String get eraserSize => 'Size';
+
+  @override
+  String get eraserApply => 'Apply';
+
+  @override
+  String get eraserFailed => 'Could not erase';
+
+  @override
+  String get colorTitle => 'Color';
+
+  @override
+  String get colorCode => 'Color code';
+
+  @override
+  String get colorHue => 'Hue';
+
+  @override
+  String get colorSaturation => 'Saturation';
+
+  @override
+  String get colorBrightness => 'Brightness';
+
+  @override
+  String get colorUse => 'Use';
+
+  @override
   String get gridAutoFit => 'Auto fit';
 
   @override
@@ -262,9 +309,6 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get editorFrameDeleted => 'Frame deleted';
-
-  @override
-  String get editorUndo => 'Undo';
 
   @override
   String get editorNoFrames => 'Set the grid first';

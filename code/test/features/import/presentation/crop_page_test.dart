@@ -100,7 +100,7 @@ void main() {
       final sheet = container.read(importControllerProvider).value!;
       expect((sheet.width, sheet.height), (148, 200));
       expect(sheet.name, sampleSheet.name);
-      expect(sheet.original, sampleSheet);
+      expect(sheet.uncropped, sampleSheet);
     });
   }
 
@@ -215,7 +215,7 @@ void main() {
     const area = (left: 10, top: 10, width: 50, height: 50);
     final once = SpriteSheet.cropped(sampleSheet, area: area, bytes: tinyPng);
     final twice = SpriteSheet.cropped(once, area: area, bytes: tinyPng);
-    expect(twice.original, same(sampleSheet));
+    expect(twice.uncropped, same(sampleSheet));
     expect(twice, once);
     expect(once == sampleSheet, isFalse);
   });

@@ -85,7 +85,7 @@ class _EditorBodyState extends ConsumerState<EditorBody>
       context,
       l10n.editorFrameDeleted,
       action: (
-        label: l10n.editorUndo,
+        label: l10n.commonUndo,
         onPressed: () => controller.insert(removed.index, removed.frame),
       ),
     );
