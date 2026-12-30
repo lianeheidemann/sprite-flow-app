@@ -5,6 +5,7 @@ import 'core/l10n/generated/app_localizations.dart';
 import 'core/l10n/locale_controller.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/theme/interface_scale.dart';
 import 'core/theme/theme_controller.dart';
 
 class SpriteFlowApp extends ConsumerWidget {
@@ -22,6 +23,10 @@ class SpriteFlowApp extends ConsumerWidget {
       localizationsDelegates: AppL10n.localizationsDelegates,
       supportedLocales: AppL10n.supportedLocales,
       routerConfig: ref.watch(routerProvider),
+      builder: (_, child) => InterfaceScale(
+        scale: ref.watch(interfaceScaleProvider),
+        child: child!,
+      ),
     );
   }
 }

@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:spriteflow/app.dart';
 import 'package:spriteflow/core/router/app_router.dart';
 import 'package:spriteflow/features/editor/presentation/frame_images.dart';
+import 'package:spriteflow/features/export/presentation/export_controller.dart';
 import 'package:spriteflow/features/grid/data/image_sprite_slicer.dart';
 import 'package:spriteflow/features/grid/data/sheet_pixels_reader.dart';
 import 'package:spriteflow/features/grid/domain/grid_detector.dart';
@@ -138,6 +139,7 @@ Future<void> _capturar(
       gridDetectorProvider.overrideWithValue((_) async => grade),
       frameImagesProvider.overrideWith((_) async => imagens),
       spriteSlicerProvider.overrideWithValue(_RecorteFixo(quadros)),
+      animationExporterProvider.overrideWithValue((_) async => folha.bytes),
     ],
   );
   addTearDown(container.dispose);
@@ -154,10 +156,18 @@ Future<void> _capturar(
     await container.read(importControllerProvider.notifier).pick();
     await tester.pumpAndSettle();
   }
-  if (rota == AppRoute.editor) {
+  if (const {
+    AppRoute.editor,
+    AppRoute.export,
+    AppRoute.preview,
+  }.contains(rota)) {
     await container.read(gridControllerProvider.future);
     await container.read(framesControllerProvider.notifier).slice();
   }
+  // Sempre o mesmo nome, em vez do sorteado.
+  container
+      .read(exportControllerProvider.notifier)
+      .setFileName('SpriteFlow_248259');
   container.read(routerProvider).go(rota.path);
   await tester.pumpAndSettle();
 
@@ -215,5 +225,22 @@ void main() {
       rota: AppRoute.editor,
       preparar: () => tester.tap(find.text('Alinhar')),
     ),
+  );
+
+  testWidgets(
+    'exportar',
+    (tester) =>
+        _capturar(tester, 'export', importar: true, rota: AppRoute.export),
+  );
+
+  testWidgets(
+    'pré-visualizar',
+    (tester) =>
+        _capturar(tester, 'preview', importar: true, rota: AppRoute.preview),
+  );
+
+  testWidgets(
+    'configurações',
+    (tester) => _capturar(tester, 'settings', rota: AppRoute.settings),
   );
 }

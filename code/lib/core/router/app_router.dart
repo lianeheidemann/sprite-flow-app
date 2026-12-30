@@ -4,17 +4,19 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/editor/presentation/editor_page.dart';
 import '../../features/export/presentation/export_page.dart';
+import '../../features/export/presentation/preview_page.dart';
 import '../../features/grid/presentation/grid_page.dart';
 import '../../features/import/presentation/import_page.dart';
 import '../../features/settings/presentation/settings_page.dart';
 
-/// Rotas do app. O fluxo principal é import → grid → editor → export;
+/// Rotas do app. O fluxo principal é import → grid → editor → export → preview;
 /// settings é acessível de qualquer tela pela AppBar.
 enum AppRoute {
   import('/import'),
   grid('/grid'),
   editor('/editor'),
   export('/export'),
+  preview('/preview'),
   settings('/settings');
 
   const AppRoute(this.path);
@@ -32,6 +34,7 @@ enum AppRoute {
     AppRoute.grid => AppRoute.import,
     AppRoute.editor => AppRoute.grid,
     AppRoute.export => AppRoute.editor,
+    AppRoute.preview => AppRoute.export,
     AppRoute.settings => AppRoute.import,
   };
 
@@ -87,6 +90,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: AppRoute.export.path,
         name: AppRoute.export.routeName,
         builder: (_, _) => const ExportPage(),
+      ),
+      GoRoute(
+        path: AppRoute.preview.path,
+        name: AppRoute.preview.routeName,
+        builder: (_, _) => const PreviewPage(),
       ),
       GoRoute(
         path: AppRoute.settings.path,

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/app_dimens.dart';
@@ -45,28 +47,57 @@ class SfStepper extends StatelessWidget {
           Text(label, style: theme.textTheme.bodyMedium),
           const SizedBox(height: AppDimens.gapSm),
         ],
-        Row(
-          mainAxisSize: expandValue ? MainAxisSize.max : MainAxisSize.min,
-          children: [
-            _StepperButton(symbol: SfGlyphs.minus, onPressed: onDecrement),
-            const SizedBox(width: AppDimens.gapSm),
-            if (expandValue)
-              Expanded(child: _StepperValue(value: value))
-            else
-              _StepperValue(value: value, width: valueWidth),
-            const SizedBox(width: AppDimens.gapSm),
-            _StepperButton(symbol: SfGlyphs.plus, onPressed: onIncrement),
-          ],
-        ),
+        if (expandValue)
+          LayoutBuilder(
+            builder: (_, constraints) {
+              // Em telas estreitas, os botões cedem espaço ao valor.
+              final free =
+                  constraints.maxWidth -
+                  2 * AppDimens.gapSm -
+                  AppDimens.stepperValueMinWidth;
+              return _row(
+                math.min(AppDimens.stepperButtonWidth, math.max(0, free / 2)),
+                Expanded(child: _StepperValue(value: value)),
+              );
+            },
+          )
+        else
+          _row(
+            AppDimens.stepperButtonWidth,
+            _StepperValue(value: value, width: valueWidth),
+          ),
       ],
     );
   }
+
+  Widget _row(double buttonWidth, Widget field) => Row(
+    mainAxisSize: expandValue ? MainAxisSize.max : MainAxisSize.min,
+    spacing: AppDimens.gapSm,
+    children: [
+      _StepperButton(
+        symbol: SfGlyphs.minus,
+        width: buttonWidth,
+        onPressed: onDecrement,
+      ),
+      field,
+      _StepperButton(
+        symbol: SfGlyphs.plus,
+        width: buttonWidth,
+        onPressed: onIncrement,
+      ),
+    ],
+  );
 }
 
 class _StepperButton extends StatelessWidget {
-  const _StepperButton({required this.symbol, this.onPressed});
+  const _StepperButton({
+    required this.symbol,
+    required this.width,
+    this.onPressed,
+  });
 
   final String symbol;
+  final double width;
   final VoidCallback? onPressed;
 
   @override
@@ -83,7 +114,7 @@ class _StepperButton extends StatelessWidget {
         onTap: onPressed,
         borderRadius: shape,
         child: SizedBox(
-          width: AppDimens.stepperButtonWidth,
+          width: width,
           height: AppDimens.controlHeight,
           child: Center(
             child: Text(symbol, style: theme.textTheme.labelMedium),

@@ -10,13 +10,13 @@ import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_dimens.dart';
 import '../../../core/widgets/widgets.dart';
-import '../../import/presentation/import_controller.dart';
 import '../domain/playback_clock.dart';
 import 'editor_controller.dart';
 import 'frame_images.dart';
 import 'widgets/align_panel.dart';
 import 'widgets/frame_strip.dart';
 import 'widgets/move_panel.dart';
+import 'widgets/no_frames.dart';
 import 'widgets/playback_card.dart';
 
 /// ETAPA 3 — editar os quadros.
@@ -33,29 +33,8 @@ class EditorPage extends ConsumerWidget {
       showForward: hasFrames,
       onForward: () => context.goNamed(AppRoute.export.routeName),
       bottomDivider: !hasFrames,
-      body: hasFrames ? const _Editor() : const _NoFrames(),
+      body: hasFrames ? const _Editor() : const NoFrames(),
     );
-  }
-}
-
-class _NoFrames extends ConsumerWidget {
-  const _NoFrames();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppL10n.of(context);
-    final hasSheet = ref.watch(importControllerProvider).value != null;
-    return hasSheet
-        ? SfEmptyState(
-            message: l10n.editorNoFrames,
-            action: l10n.editorGoToGrid,
-            onPressed: () => context.goNamed(AppRoute.grid.routeName),
-          )
-        : SfEmptyState(
-            message: l10n.gridNoSheet,
-            action: l10n.gridGoToImport,
-            onPressed: () => context.goNamed(AppRoute.import.routeName),
-          );
   }
 }
 

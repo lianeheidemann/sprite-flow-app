@@ -24,7 +24,8 @@ flutter run
 2. **Grade:** o app detecta colunas, linhas, margens e espaçamentos pelos vãos entre os sprites. Quando eles se invadem, usa o formato de cada um. O usuário pode ajustar tudo à mão.
 3. **Recorte:** ao tocar em "Editar frames", cada quadro vira um PNG com a transparência preservada. Se algum sprite passa da sua célula, o quadro ganha uma folga e leva só o sprite dela, sem pedaços dos vizinhos.
 4. **Editar:** o usuário reproduz a animação, muda a ordem dos quadros, move cada um e alinha todos pelos pixels visíveis. Os ajustes ficam separados do recorte, que nunca muda.
-5. **Exportar e configurações:** por enquanto, as telas têm só a moldura.
+5. **Exportar:** o usuário escolhe formato, escala e nome. O arquivo é gerado enquanto ele confere a pré-visualização, e salvo quando ele aprova.
+6. **Configurações:** o tamanho da interface vale para o app inteiro e continua guardado depois de fechar.
 
 ## Estrutura
 
@@ -43,7 +44,7 @@ Cada tela é separada em até três camadas:
 | `data` | arquivos e imagens | `image_sprite_slicer.dart` recorta a folha |
 | `presentation` | telas e estado | `grid_controller.dart` guarda os ajustes da grade |
 
-**Principais pacotes:** Riverpod (estado), `go_router` (navegação), `image` (recorte) e `file_picker` (seleção de arquivos).
+**Principais pacotes:** Riverpod (estado), `go_router` (navegação), `image` (recorte e exportação), `archive` (ZIP), `file_picker` (abrir e salvar arquivos) e `shared_preferences` (preferências).
 
 ## Antes de enviar
 

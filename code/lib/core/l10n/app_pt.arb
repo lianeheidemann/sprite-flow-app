@@ -16,16 +16,6 @@
   "a11yThemeToDark": "Mudar para o tema escuro",
   "a11yBack": "Voltar para a tela anterior",
   "a11yForward": "Ir para a próxima tela",
-  "placeholderHeadline": "Em construção",
-  "placeholderBody": "Esta tela chega na ETAPA {stage}.",
-  "@placeholderBody": {
-    "description": "Texto das telas ainda vazias da ETAPA 0",
-    "placeholders": {
-      "stage": {
-        "type": "int"
-      }
-    }
-  },
   "importAddImage": "Adicionar imagem",
   "@importAddImage": {
     "description": "Alvo da tela vazia de importação"
@@ -145,5 +135,86 @@
   "a11yAlignRight": "Alinhar à direita",
   "a11yAlignTop": "Alinhar ao topo",
   "a11yAlignCenterY": "Centralizar na vertical",
-  "a11yAlignBottom": "Alinhar à base"
+  "a11yAlignBottom": "Alinhar à base",
+  "exportCanvas": "Canvas",
+  "exportAnimation": "Animação",
+  "exportFrames": "Quadros",
+  "exportPixels": "{width} × {height} px",
+  "@exportPixels": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "exportFps": "{fps} FPS",
+  "@exportFps": {
+    "placeholders": {
+      "fps": {
+        "type": "int"
+      }
+    }
+  },
+  "exportFpsLoop": "{fps} FPS · loop",
+  "@exportFpsLoop": {
+    "placeholders": {
+      "fps": {
+        "type": "int"
+      }
+    }
+  },
+  "exportFramesDuration": "{count} · {seconds} s",
+  "@exportFramesDuration": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFormat": "Formato",
+  "exportFormatGif": "GIF",
+  "exportFormatApng": "APNG",
+  "exportFormatSheet": "Sprite sheet",
+  "exportFormatZip": "PNG (ZIP)",
+  "exportFormatWebp": "WebP",
+  "exportScale": "Escala de saída",
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "exportCustom": "Custom",
+  "exportWidth": "Largura",
+  "exportPx": "px",
+  "exportFinalSize": "Saída final: {width} × {height} px",
+  "@exportFinalSize": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "exportFileName": "Nome do arquivo",
+  "exportSave": "Salvar",
+  "exportSaved": "Arquivo salvo",
+  "exportSaveFailed": "Não foi possível salvar",
+  "previewSheet": "Sheet",
+  "previewPlayer": "Player",
+  "previewPreparing": "Preparando…",
+  "previewApprove": "Aprovar pré-visualização",
+  "previewFailed": "Não foi possível gerar o arquivo",
+  "previewBack": "Voltar",
+  "settingsInterfaceSize": "Tamanho da interface"
 }

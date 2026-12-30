@@ -31,14 +31,11 @@ void main() {
     final container = await pumpApp(tester);
 
     expect(find.text('SpriteFlow'), findsOneWidget);
-    // /import já é a tela da ETAPA 1, não um placeholder.
     expect(find.text('Adicionar imagem'), findsOneWidget);
     expect(container.read(routerProvider).state.uri.path, AppRoute.import.path);
   });
 
-  testWidgets('cada rota monta e mostra o placeholder da sua etapa', (
-    tester,
-  ) async {
+  testWidgets('cada rota monta e mostra o seu conteúdo', (tester) async {
     final container = await pumpApp(tester);
     final router = container.read(routerProvider);
 
@@ -56,8 +53,10 @@ void main() {
           AppRoute.import => 'Adicionar imagem',
           // Sem folha importada, grade e editor pedem a importação antes.
           AppRoute.grid ||
-          AppRoute.editor => 'Importe uma sprite sheet primeiro',
-          _ => 'Em construção',
+          AppRoute.editor ||
+          AppRoute.export ||
+          AppRoute.preview => 'Importe uma sprite sheet primeiro',
+          AppRoute.settings => 'Tamanho da interface',
         }),
         findsOneWidget,
         reason: '${route.name} deveria montar seu conteúdo',
@@ -134,6 +133,7 @@ void main() {
       AppRoute.grid: (true, false),
       AppRoute.editor: (true, false),
       AppRoute.export: (true, false),
+      AppRoute.preview: (true, false),
       AppRoute.settings: (true, false),
     };
     for (final MapEntry(key: rota, value: (voltar, avancar))
@@ -170,10 +170,15 @@ void main() {
     final container = await pumpApp(tester);
     final router = container.read(routerProvider);
 
-    router.go(AppRoute.export.path);
+    router.go(AppRoute.preview.path);
     await tester.pumpAndSettle();
 
-    for (final esperado in [AppRoute.editor, AppRoute.grid, AppRoute.import]) {
+    for (final esperado in [
+      AppRoute.export,
+      AppRoute.editor,
+      AppRoute.grid,
+      AppRoute.import,
+    ]) {
       await tester.tap(find.byIcon(LucideIcons.chevronLeft));
       await tester.pumpAndSettle();
       expect(router.state.uri.path, esperado.path);

@@ -118,8 +118,7 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
       case SfAppBarAction.theme:
         ref.read(themeControllerProvider.notifier).toggle();
       case SfAppBarAction.download:
-        // Ligada na ETAPA 5.
-        break;
+        context.goNamed(AppRoute.export.routeName);
     }
   }
 }

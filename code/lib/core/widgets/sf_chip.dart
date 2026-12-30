@@ -113,14 +113,20 @@ class SfChoiceChip extends StatelessWidget {
 
     return Material(
       color: selected ? context.sf.selected : context.sf.surfaceInput,
-      borderRadius: shape,
+      shape: RoundedRectangleBorder(
+        borderRadius: shape,
+        side: BorderSide(
+          color: selected
+              ? theme.colorScheme.primary
+              : theme.colorScheme.outline,
+        ),
+      ),
       child: InkWell(
         onTap: onPressed,
         borderRadius: shape,
         child: Container(
           height: AppDimens.buttonHeight,
           padding: const EdgeInsets.symmetric(horizontal: AppDimens.gapMd),
-          alignment: Alignment.center,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [

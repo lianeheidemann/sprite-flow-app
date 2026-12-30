@@ -15,6 +15,10 @@ class SfSliderRow extends StatelessWidget {
     required this.label,
     required this.value,
     required this.onChanged,
+    this.onChangeEnd,
+    this.valueLabel,
+    this.trailing,
+    this.ticks = false,
     this.min = 0,
     this.max = 1,
     this.divisions,
@@ -24,6 +28,18 @@ class SfSliderRow extends StatelessWidget {
 
   final String label;
   final double value;
+
+  /// O valor por extenso, à direita do rótulo ("100%").
+  final String? valueLabel;
+
+  /// Um controle à direita do rótulo, como um campo com o valor.
+  final Widget? trailing;
+
+  /// Barra azul com uma marca em cada passo, para escolher um valor exato.
+  final bool ticks;
+
+  /// Quando a pessoa solta a barra.
+  final ValueChanged<double>? onChangeEnd;
   final ValueChanged<double> onChanged;
   final double min;
   final double max;
@@ -35,19 +51,25 @@ class SfSliderRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final sf = context.sf;
+    final active = ticks ? theme.colorScheme.primary : sf.sliderActive;
     final hasSteppers = onDecrement != null || onIncrement != null;
 
     final slider = SliderTheme(
       data: SliderTheme.of(context).copyWith(
         trackHeight: 3,
-        activeTrackColor: sf.sliderActive,
+        activeTrackColor: active,
         inactiveTrackColor: sf.sliderTrack,
-        thumbColor: sf.sliderActive,
-        overlayColor: sf.sliderActive.withValues(alpha: 0.12),
+        thumbColor: active,
+        overlayColor: active.withValues(alpha: 0.12),
         thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
         overlayShape: const RoundSliderOverlayShape(overlayRadius: 16),
         trackShape: const RoundedRectSliderTrackShape(),
         padding: EdgeInsets.zero,
+        tickMarkShape: ticks
+            ? const RoundSliderTickMarkShape(tickMarkRadius: 2)
+            : null,
+        activeTickMarkColor: ticks ? theme.colorScheme.onSurface : null,
+        inactiveTickMarkColor: ticks ? sf.onSurfaceMuted : null,
       ),
       child: Slider(
         value: value.clamp(min, max),
@@ -55,6 +77,7 @@ class SfSliderRow extends StatelessWidget {
         max: max,
         divisions: divisions,
         onChanged: onChanged,
+        onChangeEnd: onChangeEnd,
       ),
     );
 
@@ -62,7 +85,19 @@ class SfSliderRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(label, style: theme.textTheme.bodyMedium),
+        Row(
+          children: [
+            Expanded(child: Text(label, style: theme.textTheme.bodyMedium)),
+            if (valueLabel case final value?)
+              Text(
+                value,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
+              ),
+            ?trailing,
+          ],
+        ),
         const SizedBox(height: AppDimens.gapSm),
         if (!hasSteppers)
           slider

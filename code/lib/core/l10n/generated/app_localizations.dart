@@ -175,18 +175,6 @@ abstract class AppL10n {
   /// **'Ir para a próxima tela'**
   String get a11yForward;
 
-  /// No description provided for @placeholderHeadline.
-  ///
-  /// In pt, this message translates to:
-  /// **'Em construção'**
-  String get placeholderHeadline;
-
-  /// Texto das telas ainda vazias da ETAPA 0
-  ///
-  /// In pt, this message translates to:
-  /// **'Esta tela chega na ETAPA {stage}.'**
-  String placeholderBody(int stage);
-
   /// Alvo da tela vazia de importação
   ///
   /// In pt, this message translates to:
@@ -558,6 +546,186 @@ abstract class AppL10n {
   /// In pt, this message translates to:
   /// **'Alinhar à base'**
   String get a11yAlignBottom;
+
+  /// No description provided for @exportCanvas.
+  ///
+  /// In pt, this message translates to:
+  /// **'Canvas'**
+  String get exportCanvas;
+
+  /// No description provided for @exportAnimation.
+  ///
+  /// In pt, this message translates to:
+  /// **'Animação'**
+  String get exportAnimation;
+
+  /// No description provided for @exportFrames.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quadros'**
+  String get exportFrames;
+
+  /// No description provided for @exportPixels.
+  ///
+  /// In pt, this message translates to:
+  /// **'{width} × {height} px'**
+  String exportPixels(int width, int height);
+
+  /// No description provided for @exportFps.
+  ///
+  /// In pt, this message translates to:
+  /// **'{fps} FPS'**
+  String exportFps(int fps);
+
+  /// No description provided for @exportFpsLoop.
+  ///
+  /// In pt, this message translates to:
+  /// **'{fps} FPS · loop'**
+  String exportFpsLoop(int fps);
+
+  /// No description provided for @exportFramesDuration.
+  ///
+  /// In pt, this message translates to:
+  /// **'{count} · {seconds} s'**
+  String exportFramesDuration(int count, String seconds);
+
+  /// No description provided for @exportFormat.
+  ///
+  /// In pt, this message translates to:
+  /// **'Formato'**
+  String get exportFormat;
+
+  /// No description provided for @exportFormatGif.
+  ///
+  /// In pt, this message translates to:
+  /// **'GIF'**
+  String get exportFormatGif;
+
+  /// No description provided for @exportFormatApng.
+  ///
+  /// In pt, this message translates to:
+  /// **'APNG'**
+  String get exportFormatApng;
+
+  /// No description provided for @exportFormatSheet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sprite sheet'**
+  String get exportFormatSheet;
+
+  /// No description provided for @exportFormatZip.
+  ///
+  /// In pt, this message translates to:
+  /// **'PNG (ZIP)'**
+  String get exportFormatZip;
+
+  /// No description provided for @exportFormatWebp.
+  ///
+  /// In pt, this message translates to:
+  /// **'WebP'**
+  String get exportFormatWebp;
+
+  /// No description provided for @exportScale.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escala de saída'**
+  String get exportScale;
+
+  /// No description provided for @percent.
+  ///
+  /// In pt, this message translates to:
+  /// **'{value}%'**
+  String percent(int value);
+
+  /// No description provided for @exportCustom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Custom'**
+  String get exportCustom;
+
+  /// No description provided for @exportWidth.
+  ///
+  /// In pt, this message translates to:
+  /// **'Largura'**
+  String get exportWidth;
+
+  /// No description provided for @exportPx.
+  ///
+  /// In pt, this message translates to:
+  /// **'px'**
+  String get exportPx;
+
+  /// No description provided for @exportFinalSize.
+  ///
+  /// In pt, this message translates to:
+  /// **'Saída final: {width} × {height} px'**
+  String exportFinalSize(int width, int height);
+
+  /// No description provided for @exportFileName.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nome do arquivo'**
+  String get exportFileName;
+
+  /// No description provided for @exportSave.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvar'**
+  String get exportSave;
+
+  /// No description provided for @exportSaved.
+  ///
+  /// In pt, this message translates to:
+  /// **'Arquivo salvo'**
+  String get exportSaved;
+
+  /// No description provided for @exportSaveFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível salvar'**
+  String get exportSaveFailed;
+
+  /// No description provided for @previewSheet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sheet'**
+  String get previewSheet;
+
+  /// No description provided for @previewPlayer.
+  ///
+  /// In pt, this message translates to:
+  /// **'Player'**
+  String get previewPlayer;
+
+  /// No description provided for @previewPreparing.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preparando…'**
+  String get previewPreparing;
+
+  /// No description provided for @previewApprove.
+  ///
+  /// In pt, this message translates to:
+  /// **'Aprovar pré-visualização'**
+  String get previewApprove;
+
+  /// No description provided for @previewFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível gerar o arquivo'**
+  String get previewFailed;
+
+  /// No description provided for @previewBack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Voltar'**
+  String get previewBack;
+
+  /// No description provided for @settingsInterfaceSize.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tamanho da interface'**
+  String get settingsInterfaceSize;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

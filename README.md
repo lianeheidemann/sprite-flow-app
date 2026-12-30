@@ -14,7 +14,8 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 | Importar PNG ou JPG | pronto |
 | Dividir em quadros, com grade automática ou manual | pronto |
 | Editar: reproduzir, reordenar, mover e alinhar | pronto |
-| Exportar e configurações | em construção |
+| Exportar em GIF, APNG, WebP, sprite sheet ou PNG (ZIP) | pronto |
+| Configurações: tamanho da interface | pronto |
 
 ## Interface
 
@@ -25,6 +26,10 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 | Editor: mover | Editor: alinhar |
 | :---: | :---: |
 | <img src="docs/screenshots/editor_move.png" width="240" alt="Editor com a prévia, as miniaturas e o painel Mover"> | <img src="docs/screenshots/editor_align.png" width="240" alt="Editor com o painel Alinhar"> |
+
+| Exportar | Pré-visualizar | Configurações |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/export.png" width="240" alt="Tela Exportar, com formato, escala e nome do arquivo"> | <img src="docs/screenshots/preview.png" width="240" alt="Pré-visualização com os 12 quadros, antes de salvar"> | <img src="docs/screenshots/settings.png" width="240" alt="Configurações, com a barra do tamanho da interface"> |
 
 ## Repositório
 

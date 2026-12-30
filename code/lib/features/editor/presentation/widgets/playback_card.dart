@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -103,86 +104,101 @@ class PlaybackCard extends StatelessWidget {
           SizedBox(
             height: AppDimens.playButtonHeight,
             child: LayoutBuilder(
-              builder: (context, constraints) => NavigationToolbar(
-                middleSpacing: AppDimens.gapXs,
-                // A legenda encolhe antes de empurrar os botões.
-                leading: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth: constraints.maxWidth - _controlsWidth,
-                  ),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerLeft,
-                    child: Semantics(
-                      label: l10n.editorFrameOf(index + 1, count),
-                      excludeSemantics: true,
-                      child: Column(
+              builder: (context, constraints) {
+                // Quando nem os botões cabem, a barra inteira encolhe.
+                final width = math.max(
+                  constraints.maxWidth,
+                  _controlsWidth + AppDimens.captionMinWidth,
+                );
+                return FittedBox(
+                  child: SizedBox(
+                    width: width,
+                    height: AppDimens.playButtonHeight,
+                    child: NavigationToolbar(
+                      middleSpacing: AppDimens.gapXs,
+                      // A legenda encolhe antes de empurrar os botões.
+                      leading: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: width - _controlsWidth,
+                        ),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Semantics(
+                            label: l10n.editorFrameOf(index + 1, count),
+                            excludeSemantics: true,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text('${index + 1} / $count', style: caption),
+                                Text('${state.speed}%', style: caption),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                      middle: Row(
                         mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        spacing: AppDimens.gapXs,
                         children: [
-                          Text('${index + 1} / $count', style: caption),
-                          Text('${state.speed}%', style: caption),
+                          SfIconButton(
+                            icon: LucideIcons.skipBack,
+                            width: AppDimens.stepperButtonWidth,
+                            tooltip: l10n.a11yPreviousFrame,
+                            onPressed: () => onSeek((index - 1) % count),
+                          ),
+                          SfIconButton(
+                            icon: playing
+                                ? LucideIcons.pause
+                                : LucideIcons.play,
+                            width: AppDimens.playButtonWidth,
+                            size: AppDimens.playButtonHeight,
+                            selected: true,
+                            tooltip: playing ? l10n.a11yPause : l10n.a11yPlay,
+                            onPressed: count > 1 ? onPlayPause : null,
+                          ),
+                          SfIconButton(
+                            icon: LucideIcons.skipForward,
+                            width: AppDimens.stepperButtonWidth,
+                            tooltip: l10n.a11yNextFrame,
+                            onPressed: () => onSeek((index + 1) % count),
+                          ),
+                        ],
+                      ),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SfIconToggle(
+                            icon: LucideIcons.moon,
+                            value: state.darkBackground,
+                            tooltip: l10n.a11yDarkBackground,
+                            onPressed: controller.toggleDarkBackground,
+                          ),
+                          SfIconToggle(
+                            icon: LucideIcons.square,
+                            value: state.showBounds,
+                            tooltip: l10n.a11yFrameBounds,
+                            onPressed: controller.toggleBounds,
+                          ),
+                          SfIconToggle(
+                            icon: LucideIcons.repeat,
+                            value: state.loop,
+                            tooltip: l10n.a11yLoop,
+                            onPressed: controller.toggleLoop,
+                          ),
+                          SfIconToggle(
+                            icon: LucideIcons.gauge,
+                            value: state.speed != 100,
+                            tooltip: l10n.a11ySpeed(state.speed),
+                            onPressed: controller.nextSpeed,
+                          ),
                         ],
                       ),
                     ),
                   ),
-                ),
-                middle: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: AppDimens.gapXs,
-                  children: [
-                    SfIconButton(
-                      icon: LucideIcons.skipBack,
-                      width: AppDimens.stepperButtonWidth,
-                      tooltip: l10n.a11yPreviousFrame,
-                      onPressed: () => onSeek((index - 1) % count),
-                    ),
-                    SfIconButton(
-                      icon: playing ? LucideIcons.pause : LucideIcons.play,
-                      width: AppDimens.playButtonWidth,
-                      size: AppDimens.playButtonHeight,
-                      selected: true,
-                      tooltip: playing ? l10n.a11yPause : l10n.a11yPlay,
-                      onPressed: count > 1 ? onPlayPause : null,
-                    ),
-                    SfIconButton(
-                      icon: LucideIcons.skipForward,
-                      width: AppDimens.stepperButtonWidth,
-                      tooltip: l10n.a11yNextFrame,
-                      onPressed: () => onSeek((index + 1) % count),
-                    ),
-                  ],
-                ),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SfIconToggle(
-                      icon: LucideIcons.moon,
-                      value: state.darkBackground,
-                      tooltip: l10n.a11yDarkBackground,
-                      onPressed: controller.toggleDarkBackground,
-                    ),
-                    SfIconToggle(
-                      icon: LucideIcons.square,
-                      value: state.showBounds,
-                      tooltip: l10n.a11yFrameBounds,
-                      onPressed: controller.toggleBounds,
-                    ),
-                    SfIconToggle(
-                      icon: LucideIcons.repeat,
-                      value: state.loop,
-                      tooltip: l10n.a11yLoop,
-                      onPressed: controller.toggleLoop,
-                    ),
-                    SfIconToggle(
-                      icon: LucideIcons.gauge,
-                      value: state.speed != 100,
-                      tooltip: l10n.a11ySpeed(state.speed),
-                      onPressed: controller.nextSpeed,
-                    ),
-                  ],
-                ),
-              ),
+                );
+              },
             ),
           ),
           SizedBox(

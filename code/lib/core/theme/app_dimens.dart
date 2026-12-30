@@ -36,6 +36,7 @@ abstract final class AppDimens {
 
   /// Largura do stepper central (o campo que mostra o valor).
   static const stepperValueWidth = 92.0;
+  static const stepperValueMinWidth = 40.0;
 
   /// Largura dos botões − e + do stepper.
   static const stepperButtonWidth = 38.0;
@@ -69,6 +70,17 @@ abstract final class AppDimens {
   static const helpButtonSize = 32.0;
   static const alignButtonSize = 40.0;
   static const alignIconSize = 22.0;
+
+  /// Menor largura da legenda ao lado dos botões de reprodução.
+  static const captionMinWidth = 28.0;
+
+  // Exportar
+  static const exportThumbSize = 64.0;
+  static const previewHeight = 230.0;
+
+  /// Campo de texto só para números.
+  static const numberFieldWidth = 92.0;
+  static const percentFieldWidth = 72.0;
 
   /// Opacidade da marca d'água do logo na tela de importação.
   static const watermarkOpacity = 0.07;

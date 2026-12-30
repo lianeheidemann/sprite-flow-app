@@ -49,14 +49,6 @@ class AppL10nPt extends AppL10n {
   String get a11yForward => 'Ir para a próxima tela';
 
   @override
-  String get placeholderHeadline => 'Em construção';
-
-  @override
-  String placeholderBody(int stage) {
-    return 'Esta tela chega na ETAPA $stage.';
-  }
-
-  @override
   String get importAddImage => 'Adicionar imagem';
 
   @override
@@ -254,4 +246,106 @@ class AppL10nPt extends AppL10n {
 
   @override
   String get a11yAlignBottom => 'Alinhar à base';
+
+  @override
+  String get exportCanvas => 'Canvas';
+
+  @override
+  String get exportAnimation => 'Animação';
+
+  @override
+  String get exportFrames => 'Quadros';
+
+  @override
+  String exportPixels(int width, int height) {
+    return '$width × $height px';
+  }
+
+  @override
+  String exportFps(int fps) {
+    return '$fps FPS';
+  }
+
+  @override
+  String exportFpsLoop(int fps) {
+    return '$fps FPS · loop';
+  }
+
+  @override
+  String exportFramesDuration(int count, String seconds) {
+    return '$count · $seconds s';
+  }
+
+  @override
+  String get exportFormat => 'Formato';
+
+  @override
+  String get exportFormatGif => 'GIF';
+
+  @override
+  String get exportFormatApng => 'APNG';
+
+  @override
+  String get exportFormatSheet => 'Sprite sheet';
+
+  @override
+  String get exportFormatZip => 'PNG (ZIP)';
+
+  @override
+  String get exportFormatWebp => 'WebP';
+
+  @override
+  String get exportScale => 'Escala de saída';
+
+  @override
+  String percent(int value) {
+    return '$value%';
+  }
+
+  @override
+  String get exportCustom => 'Custom';
+
+  @override
+  String get exportWidth => 'Largura';
+
+  @override
+  String get exportPx => 'px';
+
+  @override
+  String exportFinalSize(int width, int height) {
+    return 'Saída final: $width × $height px';
+  }
+
+  @override
+  String get exportFileName => 'Nome do arquivo';
+
+  @override
+  String get exportSave => 'Salvar';
+
+  @override
+  String get exportSaved => 'Arquivo salvo';
+
+  @override
+  String get exportSaveFailed => 'Não foi possível salvar';
+
+  @override
+  String get previewSheet => 'Sheet';
+
+  @override
+  String get previewPlayer => 'Player';
+
+  @override
+  String get previewPreparing => 'Preparando…';
+
+  @override
+  String get previewApprove => 'Aprovar pré-visualização';
+
+  @override
+  String get previewFailed => 'Não foi possível gerar o arquivo';
+
+  @override
+  String get previewBack => 'Voltar';
+
+  @override
+  String get settingsInterfaceSize => 'Tamanho da interface';
 }

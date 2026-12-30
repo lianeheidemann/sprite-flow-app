@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../theme/app_dimens.dart';
 import '../theme/sf_colors.dart';
@@ -12,12 +13,30 @@ class SfTextField extends StatelessWidget {
     this.hintText,
     this.suffixText,
     this.onChanged,
+    this.onDone,
+    this.label,
+    this.keyboardType,
+    this.inputFormatters,
+    this.textAlign = TextAlign.start,
+    this.dense = false,
   });
 
   final TextEditingController? controller;
   final String? hintText;
   final String? suffixText;
   final ValueChanged<String>? onChanged;
+
+  /// Quando a pessoa termina: confirma no teclado ou toca fora do campo.
+  final VoidCallback? onDone;
+
+  /// Nome do campo para leitores de tela.
+  final String? label;
+  final TextInputType? keyboardType;
+  final List<TextInputFormatter>? inputFormatters;
+  final TextAlign textAlign;
+
+  /// Com a altura de um botão, para ficar ao lado de um.
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -28,9 +47,14 @@ class SfTextField extends StatelessWidget {
       borderSide: BorderSide(color: theme.colorScheme.outline),
     );
 
-    return TextField(
+    final onDone = this.onDone;
+    final field = TextField(
       controller: controller,
       onChanged: onChanged,
+      onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+      keyboardType: keyboardType,
+      inputFormatters: inputFormatters,
+      textAlign: textAlign,
       style: theme.textTheme.labelMedium,
       cursorColor: theme.colorScheme.primary,
       decoration: InputDecoration(
@@ -45,9 +69,9 @@ class SfTextField extends StatelessWidget {
           color: sf.onSurfaceMuted,
         ),
         isDense: true,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: AppDimens.gapMd,
-          vertical: AppDimens.gapMd,
+        contentPadding: EdgeInsets.symmetric(
+          horizontal: dense ? AppDimens.gapSm : AppDimens.gapMd,
+          vertical: dense ? AppDimens.gapSm : AppDimens.gapMd,
         ),
         border: border,
         enabledBorder: border,
@@ -55,6 +79,19 @@ class SfTextField extends StatelessWidget {
           borderSide: BorderSide(color: theme.colorScheme.primary),
         ),
       ),
+    );
+    return Semantics(
+      label: label,
+      child: onDone == null
+          ? field
+          : Focus(
+              canRequestFocus: false,
+              skipTraversal: true,
+              onFocusChange: (focused) {
+                if (!focused) onDone();
+              },
+              child: field,
+            ),
     );
   }
 }

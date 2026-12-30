@@ -20,7 +20,7 @@ As interfaces são **sempre minimalistas, modernas e intuitivas, com o mínimo d
 2. **Use os tokens** de `code/lib/core/theme/`. Não escreva cor, tamanho de fonte, espaçamento ou raio direto na tela. Se faltar um valor, crie o token.
 3. **Use os componentes `Sf*`** de `code/lib/core/widgets/`. Crie um novo só quando nenhum servir, na mesma pasta.
 4. **Todo texto visível** fica em `code/lib/core/l10n/`, em português e inglês. Botão só com ícone precisa de `tooltip`.
-5. **Teste em larguras de 320, 360 e 425**, nos temas escuro e claro. Nada pode ser cortado.
+5. **Teste em larguras de 320, 360 e 425**, nos temas escuro e claro, e em 320 com a interface a 120%. Nada pode ser cortado.
 6. **Nas capturas das telas**, use a folha `assets/sprites/sprite-1-svg-motion-gallery-v1 .png`. A ferramenta em `code/tool/screenshots/` já a usa.
 7. **Antes do commit**, siga "Antes de enviar" em [`code/README.md`](code/README.md#antes-de-enviar).
 
@@ -135,12 +135,12 @@ Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Contin
 | Botão de ícone | `SfIconButton` | sobre `surfaceInput`; quadrado ou com largura própria |
 | Ícone que liga e desliga | `SfIconToggle` | sem fundo; claro ligado, apagado desligado |
 | Contador | `SfStepper` | rótulo em cima; `−`, valor, `+` |
-| Controle deslizante | `SfSliderRow` | rótulo em cima; `−` e `+` nas pontas só no editor |
+| Controle deslizante | `SfSliderRow` | rótulo em cima, valor ou campo à direita dele; `−` e `+` nas pontas só no editor; azul e com marcas em Tamanho da interface |
 | Chave | `SfToggle` | ligar e desligar uma opção |
 | Ajuda | `SfHelpIcon` | interrogação ao lado do título; o toque mostra o texto |
 | Chip informativo | `SfCountChip` | resumo curto, sem toque |
 | Pílula | `SfPill` | quais quadros serão alterados: "Todos" ou "Quadro 4" |
-| Chip de escolha | `SfChoiceChip` | uma opção entre várias |
+| Chip de escolha | `SfChoiceChip` | uma opção entre várias; ✓ na escolhida |
 | Abas | `SfSegmentedTabs` | seções da mesma tela |
 | Linha do tempo | `SfScrubBar` | arrastar troca de quadro |
 | Painel inferior | `SfBottomPanel` | preso ao rodapé; a alça recolhe e abre |
@@ -176,6 +176,16 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 - **Alinhar:** todos os quadros ou só o selecionado. A pílula do card de reprodução alterna.
 - As abas Canvas, Cor e Fundo só aparecem quando forem construídas.
 
+### Exportar e pré-visualizar
+
+- O conteúdo fica alinhado ao topo; os botões, presos ao fundo e sempre visíveis.
+- As duas usam a velocidade e a repetição escolhidas no editor, sem repetir esses controles.
+- O arquivo só é salvo em "Aprovar pré-visualização".
+
+### Tamanho da interface
+
+Em Configurações, vai de 50% a 120% e amplia ou reduz o app inteiro (`InterfaceScale`). Nenhuma tela precisa tratar isso, mas todas devem caber em 320 de largura a 120%.
+
 ### Layout do editor
 
 A tela tem duas áreas, que **nunca se sobrepõem**:
@@ -192,7 +202,7 @@ A tela tem duas áreas, que **nunca se sobrepõem**:
 
 ## Navegação
 
-- **Fluxo:** importar → grade → editor → exportar.
+- **Fluxo:** importar → grade → editor → exportar → pré-visualizar. A exportação vem **antes** da pré-visualização, que é onde o arquivo é aprovado e salvo.
 - **Setas:** voltar (`‹`) e ir (`›`), nessa ordem, no canto superior direito, depois das ações.
 - **Quando não há para onde ir, a seta não aparece.** Se o destino existe, mas a ação está indisponível no momento, ela aparece desabilitada.
 - **Ir faz o mesmo que o botão principal** da tela.
@@ -202,7 +212,7 @@ A tela tem duas áreas, que **nunca se sobrepõem**:
 | --- | --- |
 | Importar e grade | configurações, idioma e tema |
 | Editor | configurações e baixar |
-| Exportar | configurações |
+| Exportar e pré-visualizar | configurações |
 | Configurações | idioma e tema |
 
 ## A ajustar
