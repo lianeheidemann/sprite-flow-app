@@ -2,12 +2,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
-import 'package:spriteflow/features/editor/presentation/editor_page.dart';
-import 'package:spriteflow/features/export/presentation/export_page.dart';
-import 'package:spriteflow/features/export/presentation/preview_page.dart';
+import 'package:spriteflow/features/editor/editor.dart';
+import 'package:spriteflow/features/export/export.dart';
 import 'package:spriteflow/features/grid/grid.dart';
 import 'package:spriteflow/features/import/import.dart';
-import 'package:spriteflow/features/settings/presentation/settings_page.dart';
+import 'package:spriteflow/features/settings/settings.dart';
 
 /// A tela de cada rota.
 Widget _pageOf(AppRoute route) => switch (route) {

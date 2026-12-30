@@ -11,9 +11,9 @@ import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/editor/presentation/controllers/editor_controller.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart';
-import 'package:spriteflow/features/export/data/animation_exporter.dart';
+import 'package:spriteflow/features/export/domain/export_job.dart';
 import 'package:spriteflow/features/export/domain/export_settings.dart';
-import 'package:spriteflow/features/export/presentation/export_controller.dart';
+import 'package:spriteflow/features/export/presentation/controllers/export_controller.dart';
 import 'package:spriteflow/features/grid/presentation/controllers/frames_controller.dart';
 
 import 'helpers/editor_frames.dart';

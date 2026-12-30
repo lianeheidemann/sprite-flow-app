@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:spriteflow/core/imaging/pixels.dart';
-import 'package:spriteflow/features/editor/domain/editor_frame.dart';
+import 'package:spriteflow/features/editor/editor_domain.dart';
 
 /// Os formatos de saída, na ordem em que aparecem na tela.
 enum ExportFormat {
@@ -61,6 +61,12 @@ PixelSize canvasOf(List<EditorFrame> frames) => (
 ({int columns, int rows}) sheetLayout(int frameCount) {
   final columns = math.sqrt(math.max(1, frameCount)).ceil();
   return (columns: columns, rows: (frameCount / columns).ceil());
+}
+
+/// O tamanho da folha com [frameCount] quadros de tamanho [frame].
+PixelSize sheetSize(PixelSize frame, int frameCount) {
+  final (:columns, :rows) = sheetLayout(frameCount);
+  return (width: frame.width * columns, height: frame.height * rows);
 }
 
 const _maxSide = 8192;

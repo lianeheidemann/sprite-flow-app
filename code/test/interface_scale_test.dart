@@ -10,7 +10,7 @@ import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/preferences/saved_choice.dart';
 import 'package:spriteflow/core/theme/interface_scale.dart';
 import 'package:spriteflow/features/editor/presentation/controllers/editor_controller.dart';
-import 'package:spriteflow/features/export/presentation/export_controller.dart';
+import 'package:spriteflow/features/export/presentation/controllers/export_controller.dart';
 import 'package:spriteflow/features/grid/presentation/controllers/frames_controller.dart';
 
 import 'helpers/editor_frames.dart';

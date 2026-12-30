@@ -2,8 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-import 'package:spriteflow/features/editor/domain/editor_frame.dart';
-import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart';
+import 'package:spriteflow/features/editor/editor.dart';
 import 'package:spriteflow/features/export/domain/export_settings.dart';
 import 'package:spriteflow/features/grid/grid.dart';
 
