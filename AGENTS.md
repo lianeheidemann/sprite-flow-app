@@ -26,6 +26,20 @@ As interfaces são **sempre minimalistas, modernas e intuitivas, com o mínimo d
 8. **Antes do commit**, siga "Antes de enviar" em [`code/README.md`](code/README.md#antes-de-enviar).
 9. **Trabalhe só na branch `develop`.** A `main` recebe as mudanças quando a responsável pelo projeto pedir.
 
+## Antes de implementar
+
+Antes de escrever código novo, pense nestes cinco pontos e só então comece:
+
+| Ponto | O que perguntar |
+| --- | --- |
+| **Versionamento** | É correção, função nova ou mudança grande? Que número e que linha do `CHANGELOG.md` isso pede? Cabe em commits pequenos, um por assunto? Veja [Versão](#versão). |
+| **Reusabilidade** | Já existe um componente `Sf*`, um token ou uma função que resolve? Se for criar, outra tela poderia usar sem mudar nada? |
+| **Modularização** | Em que etapa e camada isso entra? Cada arquivo tem uma só responsabilidade? As [dependências](code/README.md#dependências) continuam respeitadas? |
+| **Refatoração** | O código em volta precisa ser ajustado antes, para a mudança entrar sem remendo nem repetição? Sobra algo sem uso para remover? |
+| **Manutenibilidade** | Outra pessoa entenderia pelos nomes, sem explicação? Há um teste que falharia se isso quebrasse? A documentação continua certa? |
+
+Refatore só o que a mudança pede. Uma melhoria maior vai em um commit próprio, combinada antes.
+
 ## Versão
 
 O número fica em `version`, no [`code/pubspec.yaml`](code/pubspec.yaml), e segue o versionamento semântico:
