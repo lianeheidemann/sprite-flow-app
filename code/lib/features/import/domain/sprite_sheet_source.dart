@@ -1,4 +1,4 @@
-import 'sprite_sheet.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
 
 /// De onde vem a sprite sheet.
 ///

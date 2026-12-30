@@ -13,19 +13,43 @@ class AppL10nPt extends AppL10n {
   String get appTitle => 'SpriteFlow';
 
   @override
-  String get navImport => 'Importar';
+  String commonFileLabel(String name, int width, int height) {
+    return '$name · $width × $height px';
+  }
 
   @override
-  String get navGrid => 'Grade';
+  String get commonRetry => 'Tentar de novo';
 
   @override
-  String get navEditor => 'Editor';
+  String commonFramesChip(int count, int width, int height) {
+    return '$count quadros · $width × $height px cada';
+  }
 
   @override
-  String get navExport => 'Exportar';
+  String get commonSpacing => 'Espaçamento';
 
   @override
-  String get navSettings => 'Configurações';
+  String get commonRight => 'Direita';
+
+  @override
+  String get commonLeft => 'Esquerda';
+
+  @override
+  String get commonTop => 'Superior';
+
+  @override
+  String get commonBottom => 'Inferior';
+
+  @override
+  String get commonNoSheet => 'Importe uma sprite sheet primeiro';
+
+  @override
+  String get commonGoToImport => 'Ir para a importação';
+
+  @override
+  String commonPercent(int value) {
+    return '$value%';
+  }
 
   @override
   String get a11ySettings => 'Configurações';
@@ -41,134 +65,6 @@ class AppL10nPt extends AppL10n {
 
   @override
   String get a11yForward => 'Ir para a próxima tela';
-
-  @override
-  String get importAddImage => 'Adicionar imagem';
-
-  @override
-  String get importAddImageHint => 'PNG ou JPG';
-
-  @override
-  String importSheetLabel(String name, int width, int height) {
-    return '$name · $width × $height px';
-  }
-
-  @override
-  String get importChooseAnother => 'Escolher outro arquivo';
-
-  @override
-  String get importContinue => 'Continuar';
-
-  @override
-  String get importErrorNotAnImage => 'Não foi possível ler essa imagem';
-
-  @override
-  String get importErrorUnreadable => 'Não foi possível abrir o arquivo';
-
-  @override
-  String get importErrorUnknown => 'Algo deu errado na importação';
-
-  @override
-  String get importRetry => 'Tentar de novo';
-
-  @override
-  String get gridAutoFit => 'Ajuste automático';
-
-  @override
-  String get gridColumns => 'Colunas';
-
-  @override
-  String get gridRows => 'Linhas';
-
-  @override
-  String gridFramesChip(int count, int width, int height) {
-    return '$count quadros · $width × $height px cada';
-  }
-
-  @override
-  String get gridAdjust => 'Ajustar';
-
-  @override
-  String get gridMargin => 'Margem';
-
-  @override
-  String get gridSpacing => 'Espaçamento';
-
-  @override
-  String get gridRight => 'Direita';
-
-  @override
-  String get gridLeft => 'Esquerda';
-
-  @override
-  String get gridTop => 'Superior';
-
-  @override
-  String get gridBottom => 'Inferior';
-
-  @override
-  String get gridEditFrames => 'Editar frames';
-
-  @override
-  String get gridNoSheet => 'Importe uma sprite sheet primeiro';
-
-  @override
-  String get gridGoToImport => 'Ir para a importação';
-
-  @override
-  String get gridDetecting => 'Procurando a grade...';
-
-  @override
-  String get gridDetectionFailed =>
-      'Não foi possível detectar a grade. Ajuste colunas e linhas à mão.';
-
-  @override
-  String get gridDetectionLow =>
-      'Detecção incerta: confira a grade na prévia e ajuste se precisar.';
-
-  @override
-  String get gridSpriteCut => 'Recorte por sprite';
-
-  @override
-  String get gridSpriteCutHint =>
-      'Cada quadro fica com o seu sprite inteiro, sem pedaços dos vizinhos.';
-
-  @override
-  String get editorMove => 'Mover';
-
-  @override
-  String get editorAlign => 'Alinhar';
-
-  @override
-  String get editorPositionX => 'Posição X';
-
-  @override
-  String get editorPositionY => 'Posição Y';
-
-  @override
-  String editorFrame(int number) {
-    return 'Quadro $number';
-  }
-
-  @override
-  String editorFrameOf(int number, int count) {
-    return 'Quadro $number de $count';
-  }
-
-  @override
-  String get editorAll => 'Todos';
-
-  @override
-  String get editorFrameDeleted => 'Quadro excluído';
-
-  @override
-  String get editorUndo => 'Desfazer';
-
-  @override
-  String get editorNoFrames => 'Defina a grade primeiro';
-
-  @override
-  String get editorGoToGrid => 'Ir para a grade';
 
   @override
   String get a11yPlay => 'Reproduzir';
@@ -242,6 +138,118 @@ class AppL10nPt extends AppL10n {
   String get a11yAlignBottom => 'Alinhar à base';
 
   @override
+  String get importAddImage => 'Adicionar imagem';
+
+  @override
+  String get importAddImageHint => 'PNG ou JPG';
+
+  @override
+  String get importChooseAnother => 'Escolher outro arquivo';
+
+  @override
+  String get importContinue => 'Continuar';
+
+  @override
+  String get importErrorNotAnImage => 'Não foi possível ler essa imagem';
+
+  @override
+  String get importErrorUnreadable => 'Não foi possível abrir o arquivo';
+
+  @override
+  String get importErrorUnknown => 'Algo deu errado na importação';
+
+  @override
+  String get gridAutoFit => 'Ajuste automático';
+
+  @override
+  String get gridColumns => 'Colunas';
+
+  @override
+  String get gridRows => 'Linhas';
+
+  @override
+  String get gridAdjust => 'Ajustar';
+
+  @override
+  String get gridMargin => 'Margem';
+
+  @override
+  String get gridEditFrames => 'Editar frames';
+
+  @override
+  String get gridDetecting => 'Procurando a grade...';
+
+  @override
+  String get gridDetectionFailed =>
+      'Não foi possível detectar a grade. Ajuste colunas e linhas à mão.';
+
+  @override
+  String get gridDetectionLow =>
+      'Detecção incerta: confira a grade na prévia e ajuste se precisar.';
+
+  @override
+  String get gridSpriteCut => 'Recorte por sprite';
+
+  @override
+  String get gridSpriteCutHint =>
+      'Cada quadro fica com o seu sprite inteiro, sem pedaços dos vizinhos.';
+
+  @override
+  String get gridLinesWhite => 'Linhas brancas';
+
+  @override
+  String get gridLinesBlack => 'Linhas pretas';
+
+  @override
+  String get gridLinesRed => 'Linhas vermelhas';
+
+  @override
+  String get gridBackgroundStandard => 'Fundo padrão';
+
+  @override
+  String get gridBackgroundWhite => 'Fundo branco';
+
+  @override
+  String get gridBackgroundBlack => 'Fundo preto';
+
+  @override
+  String get editorMove => 'Mover';
+
+  @override
+  String get editorAlign => 'Alinhar';
+
+  @override
+  String get editorPositionX => 'Posição X';
+
+  @override
+  String get editorPositionY => 'Posição Y';
+
+  @override
+  String editorFrame(int number) {
+    return 'Quadro $number';
+  }
+
+  @override
+  String editorFrameOf(int number, int count) {
+    return 'Quadro $number de $count';
+  }
+
+  @override
+  String get editorAll => 'Todos';
+
+  @override
+  String get editorFrameDeleted => 'Quadro excluído';
+
+  @override
+  String get editorUndo => 'Desfazer';
+
+  @override
+  String get editorNoFrames => 'Defina a grade primeiro';
+
+  @override
+  String get editorGoToGrid => 'Ir para a grade';
+
+  @override
   String get exportCanvas => 'Canvas';
 
   @override
@@ -292,11 +300,6 @@ class AppL10nPt extends AppL10n {
   String get exportScale => 'Escala de saída';
 
   @override
-  String percent(int value) {
-    return '$value%';
-  }
-
-  @override
   String get exportCustom => 'Custom';
 
   @override
@@ -323,12 +326,6 @@ class AppL10nPt extends AppL10n {
   String get exportSaveFailed => 'Não foi possível salvar';
 
   @override
-  String get previewSheet => 'Sheet';
-
-  @override
-  String get previewPlayer => 'Player';
-
-  @override
   String get previewPreparing => 'Preparando…';
 
   @override
@@ -342,22 +339,4 @@ class AppL10nPt extends AppL10n {
 
   @override
   String get settingsInterfaceSize => 'Tamanho da interface';
-
-  @override
-  String get gridLinesWhite => 'Linhas brancas';
-
-  @override
-  String get gridLinesBlack => 'Linhas pretas';
-
-  @override
-  String get gridLinesRed => 'Linhas vermelhas';
-
-  @override
-  String get gridBackgroundStandard => 'Fundo padrão';
-
-  @override
-  String get gridBackgroundWhite => 'Fundo branco';
-
-  @override
-  String get gridBackgroundBlack => 'Fundo preto';
 }

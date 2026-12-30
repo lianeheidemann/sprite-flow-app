@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_dimens.dart';
-import '../theme/sf_colors.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
 
 /// Botão que mostra a cor em uso, no ícone ([color]) ou no fundo
 /// ([background]). Cada toque passa para a próxima.

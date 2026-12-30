@@ -20,6 +20,3 @@
 *.jar   binary
 *.keystore binary
 *.jks   binary
-
-# Os goldens são imagens de referência; diff textual não ajuda.
-code/test/goldens/*.png binary

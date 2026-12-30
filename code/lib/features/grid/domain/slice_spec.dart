@@ -1,17 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-
-/// Retângulo em pixels inteiros. Quadro de sprite não tem meio pixel.
-typedef PixelRect = ({int left, int top, int width, int height});
-
-extension PixelRectEdges on PixelRect {
-  /// Primeira coluna depois do retângulo.
-  int get right => left + width;
-
-  /// Primeira linha depois do retângulo.
-  int get bottom => top + height;
-}
+import 'package:spriteflow/core/imaging/pixels.dart';
 
 /// Como a folha é recortada em quadros.
 ///
@@ -68,7 +58,7 @@ class SliceSpec {
 
   /// Tamanho de um quadro. Sobras da divisão ficam de fora, à direita e
   /// embaixo — melhor perder uma coluna de pixels do que distorcer o quadro.
-  ({int width, int height}) frameSizeIn(int sheetWidth, int sheetHeight) {
+  PixelSize frameSizeIn(int sheetWidth, int sheetHeight) {
     final area = areaIn(sheetWidth, sheetHeight);
     final width = (area.width - spacingX * (columns - 1)) ~/ columns;
     final height = (area.height - spacingY * (rows - 1)) ~/ rows;

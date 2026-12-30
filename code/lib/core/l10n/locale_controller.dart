@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'generated/app_localizations.dart';
+import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
 
 /// Idioma padrão do app.
 ///

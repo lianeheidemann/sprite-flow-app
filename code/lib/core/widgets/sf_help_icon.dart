@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../theme/app_dimens.dart';
-import '../theme/sf_colors.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
 
 /// Interrogação ao lado de um título: um toque mostra a explicação, que assim
 /// não ocupa a tela.

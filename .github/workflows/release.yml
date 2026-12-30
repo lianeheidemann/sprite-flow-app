@@ -1,16 +1,17 @@
 name: Release
 
 # Publica APK + AAB numa GitHub Release.
-# Dispare empurrando uma tag `v1.2.3`, ou pelo botão "Run workflow" informando
-# a versão (a tag é criada no commit selecionado).
+# Dispare pelo botão "Run workflow" ou empurrando uma tag `v1.2.3`. No botão, sem
+# informar a versão, vale a do code/pubspec.yaml; a tag é criada no commit
+# selecionado.
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
     inputs:
       versao:
-        description: 'Versão sem o "v" (ex.: 1.0.0)'
-        required: true
+        description: 'Versão sem o "v" (vazio: a do pubspec.yaml)'
+        required: false
         type: string
       rascunho:
         description: Publicar como rascunho
@@ -51,13 +52,19 @@ jobs:
 
       - name: Resolver versão
         id: versao
+        env:
+          VERSAO: ${{ inputs.versao }}
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
-            tag="${GITHUB_REF_NAME}"
+          projeto="$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' pubspec.yaml)"
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            tag="$GITHUB_REF_NAME"
           else
-            tag="v${{ inputs.versao }}"
+            tag="v${VERSAO:-$projeto}"
           fi
           nome="${tag#v}"
+          if [ "$nome" != "$projeto" ]; then
+            echo "::warning::Publicando a $nome, mas o pubspec.yaml está na $projeto."
+          fi
           if ! echo "$nome" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+'; then
             echo "::error::Versão '$nome' não está no formato x.y.z."
             exit 1
@@ -121,6 +128,10 @@ jobs:
             echo "| --- | --- |"
             echo "| \`spriteflow-${{ steps.versao.outputs.nome }}.apk\` | instalar direto no aparelho |"
             echo "| \`spriteflow-${{ steps.versao.outputs.nome }}.aab\` | enviar à Play Console |"
+            # O trecho desta versão no CHANGELOG.md, se houver.
+            echo
+            awk -v v="[${{ steps.versao.outputs.nome }}]" \
+              '/^## /{achou = index($0, v) > 0; next} /^\[/{achou = 0} achou' CHANGELOG.md
             if [ "${{ steps.assinatura.outputs.tipo }}" != "release" ]; then
               echo
               echo "> [!WARNING]"

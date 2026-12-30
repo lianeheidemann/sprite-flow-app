@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_dimens.dart';
-import '../theme/sf_colors.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
 
 /// Chip informativo de contagem — "16 quadros · 74 × 50 px cada", "Todos".
 class SfCountChip extends StatelessWidget {

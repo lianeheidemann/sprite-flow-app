@@ -3,14 +3,12 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-
-import '../../../../core/l10n/generated/app_localizations.dart';
-import '../../../../core/theme/app_dimens.dart';
-import '../../../../core/theme/sf_colors.dart';
-import '../../../../core/widgets/widgets.dart';
-import '../../../grid/domain/sprite_slicer.dart';
-import '../../domain/editor_frame.dart';
-import 'frame_view.dart';
+import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/widgets/widgets.dart';
+import 'package:spriteflow/features/editor/domain/editor_frame.dart';
+import 'package:spriteflow/features/editor/presentation/widgets/frame_tile.dart';
+import 'package:spriteflow/features/grid/grid.dart';
 
 /// As miniaturas, na ordem da animação, e as ações sobre a selecionada.
 class FrameStrip extends StatefulWidget {
@@ -108,7 +106,7 @@ class _FrameStripState extends State<FrameStrip> {
                         itemCount: frames.length,
                         separatorBuilder: (_, _) =>
                             const SizedBox(width: AppDimens.gapSm),
-                        itemBuilder: (context, i) => _Tile(
+                        itemBuilder: (context, i) => FrameTile(
                           key: ValueKey(frames[i].id),
                           number: i + 1,
                           frame: frames[i],
@@ -183,69 +181,6 @@ class _FrameStripState extends State<FrameStrip> {
             ],
           ),
         ],
-      ),
-    );
-  }
-}
-
-class _Tile extends StatelessWidget {
-  const _Tile({
-    super.key,
-    required this.number,
-    required this.frame,
-    required this.image,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final int number;
-  final EditorFrame frame;
-  final ui.Image? image;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: AppL10n.of(context).editorFrame(number),
-      excludeSemantics: true,
-      onTap: onTap,
-      child: Material(
-        color: selected ? context.sf.selected : context.sf.surfaceInput,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppDimens.radiusControl),
-          side: BorderSide(
-            color: selected
-                ? theme.colorScheme.primary
-                : theme.colorScheme.outline,
-          ),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: SizedBox(
-            width: AppDimens.frameTileWidth,
-            child: Padding(
-              padding: const EdgeInsets.all(AppDimens.gapXs),
-              child: Column(
-                children: [
-                  Text(
-                    '$number',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      color: selected ? theme.colorScheme.onSurface : null,
-                    ),
-                  ),
-                  Expanded(
-                    child: FrameView(frame: frame, image: image),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }

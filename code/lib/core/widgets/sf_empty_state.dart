@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_dimens.dart';
-import 'sf_buttons.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/widgets/sf_buttons.dart';
 
 /// Tela sem conteúdo: diz o que falta e leva até lá.
 class SfEmptyState extends StatelessWidget {

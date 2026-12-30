@@ -1,5 +1,5 @@
 import 'package:image/image.dart' as img;
-import 'package:spriteflow/features/grid/domain/content_reader.dart';
+import 'package:spriteflow/core/imaging/pixels.dart';
 
 /// Os pixels de [image] como o app os lê.
 SheetPixels pixelsOf(img.Image image) => (

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_dimens.dart';
-import '../theme/sf_colors.dart';
-import 'sf_glyphs.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
+import 'package:spriteflow/core/widgets/sf_glyphs.dart';
 
 /// Slider rotulado — "Margem", "Espaçamento", "Superior", ...
 ///
@@ -133,8 +133,8 @@ class _RoundStep extends StatelessWidget {
         onTap: onPressed,
         customBorder: const CircleBorder(),
         child: SizedBox(
-          width: 21,
-          height: 21,
+          width: AppDimens.roundStepSize,
+          height: AppDimens.roundStepSize,
           child: Center(
             child: Text(symbol, style: theme.textTheme.labelMedium),
           ),

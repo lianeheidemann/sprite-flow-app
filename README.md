@@ -1,13 +1,13 @@
 # SpriteFlow
 
-[![Release](https://github.com/lianeheidemann/sprite-flow-app-v2/actions/workflows/release.yml/badge.svg)](https://github.com/lianeheidemann/sprite-flow-app-v2/actions/workflows/release.yml)
-[![CI](https://github.com/lianeheidemann/sprite-flow-app-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/lianeheidemann/sprite-flow-app-v2/actions/workflows/ci.yml)
+[![Release](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/release.yml/badge.svg)](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/release.yml)
+[![CI](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/ci.yml/badge.svg)](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/ci.yml)
 
 <img width="300" alt="1000486232" src="https://github.com/user-attachments/assets/98afeb3a-2e6d-4851-89dc-ed4554b02a8b" />
 
 App Flutter para Android que transforma sprite sheets em animações. Esta é a segunda versão, com interface nova, só no tema escuro, em português e inglês.
 
-Para instalar, baixe o APK mais recente em [Releases](https://github.com/lianeheidemann/sprite-flow-app-v2/releases).
+Para instalar, baixe o APK mais recente em [Releases](https://github.com/lianeheidemann/sprite-flow-app/releases).
 
 Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04qLjZZJda3atwFol/SpriteFlow-%E2%80%94-UI-Edit%C3%A1vel)
 

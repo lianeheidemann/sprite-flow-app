@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../../core/l10n/generated/app_localizations.dart';
-import '../../../../core/theme/app_dimens.dart';
-import '../../../../core/theme/sf_colors.dart';
+import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
 
 /// Alvo de "adicionar imagem" da tela vazia.
 ///

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
 
 /// Marca d'água do logo no fundo da tela de importação (nó `42:597` do Figma,
 /// 354 x 338 de um frame de 425, com 7% de opacidade).
@@ -11,7 +11,7 @@ class SfWatermark extends StatelessWidget {
   final Widget? child;
 
   /// 354 / 425 no Figma.
-  static const _larguraRelativa = 0.833;
+  static const _relativeWidth = 0.833;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class SfWatermark extends StatelessWidget {
             opacity: AppDimens.watermarkOpacity,
             child: FractionallySizedBox(
               alignment: Alignment.center,
-              widthFactor: _larguraRelativa,
+              widthFactor: _relativeWidth,
               child: Image.asset(
                 'assets/images/spriteflow_logo.png',
                 fit: BoxFit.contain,

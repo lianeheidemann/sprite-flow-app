@@ -2,11 +2,9 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
-
-import '../../../editor/domain/editor_frame.dart';
-import '../../../editor/presentation/widgets/frame_view.dart';
-import '../../../grid/domain/sprite_slicer.dart';
-import '../../domain/export_settings.dart';
+import 'package:spriteflow/features/editor/editor.dart';
+import 'package:spriteflow/features/export/domain/export_settings.dart';
+import 'package:spriteflow/features/grid/grid.dart';
 
 /// Todos os quadros, na mesma disposição da folha exportada.
 class SheetView extends StatelessWidget {

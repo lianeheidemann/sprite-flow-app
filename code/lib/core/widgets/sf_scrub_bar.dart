@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/sf_colors.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
 
 /// Linha do tempo da prévia: arrastar vai para outro quadro.
 class SfScrubBar extends StatelessWidget {

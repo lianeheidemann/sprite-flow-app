@@ -3,8 +3,8 @@ import 'dart:ui' as ui;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 
-import '../domain/sprite_sheet.dart';
-import '../domain/sprite_sheet_source.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
 
 /// Seletor nativo de arquivos, filtrado em PNG e JPG.
 ///
@@ -25,7 +25,7 @@ class FilePickerSpriteSheetSource implements SpriteSheetSource {
     try {
       bytes = await file.readAsBytes();
     } on Object catch (e) {
-      throw SpriteSheetException(SpriteSheetErrorKind.leituraFalhou, e);
+      throw SpriteSheetException(SpriteSheetErrorKind.unreadable, e);
     }
 
     final (width, height) = await decodeImageSize(bytes);
@@ -48,7 +48,7 @@ Future<(int, int)> decodeImageSize(Uint8List bytes) async {
   try {
     codec = await ui.instantiateImageCodec(bytes);
   } on Object catch (e) {
-    throw SpriteSheetException(SpriteSheetErrorKind.naoEhImagem, e);
+    throw SpriteSheetException(SpriteSheetErrorKind.notAnImage, e);
   }
   try {
     final frame = await codec.getNextFrame();
