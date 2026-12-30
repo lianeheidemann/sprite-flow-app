@@ -11,7 +11,7 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 
 | Etapa | Estado |
 | --- | --- |
-| Importar um PNG | pronto |
+| Importar PNG ou JPG | pronto |
 | Dividir em quadros, com grade automática ou manual | pronto |
 | Editar: reproduzir, reordenar, mover e alinhar | pronto |
 | Exportar e configurações | em construção |

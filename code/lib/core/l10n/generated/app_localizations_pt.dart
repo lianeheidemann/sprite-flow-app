@@ -60,7 +60,7 @@ class AppL10nPt extends AppL10n {
   String get importAddImage => 'Adicionar imagem';
 
   @override
-  String get importAddImageHint => 'PNG de sprite sheet';
+  String get importAddImageHint => 'PNG ou JPG';
 
   @override
   String importSheetLabel(String name, int width, int height) {
@@ -74,7 +74,7 @@ class AppL10nPt extends AppL10n {
   String get importContinue => 'Continuar';
 
   @override
-  String get importErrorNotAnImage => 'Não foi possível ler esse PNG';
+  String get importErrorNotAnImage => 'Não foi possível ler essa imagem';
 
   @override
   String get importErrorUnreadable => 'Não foi possível abrir o arquivo';

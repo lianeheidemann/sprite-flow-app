@@ -61,7 +61,7 @@ abstract interface class SpriteSlicer {
   /// Com [cutPadding] maior que zero, cada quadro ganha essa folga em volta e
   /// fica só com o sprite da sua célula, sem pedaços dos vizinhos.
   Future<List<SpriteFrame>> slice(
-    Uint8List sheetPngBytes,
+    Uint8List sheetBytes,
     SliceSpec spec, {
     int cutPadding = 0,
   });

@@ -185,7 +185,7 @@ Future<SpriteSheet> _folhaDoLogo() async {
   await TestWidgetsFlutterBinding.instance.runAsync(() async {
     final data = await rootBundle.load(_logo);
     final bytes = data.buffer.asUint8List();
-    final (largura, altura) = await decodePngSize(bytes);
+    final (largura, altura) = await decodeImageSize(bytes);
     folha = SpriteSheet(
       name: 'spriteflow_logo.png',
       bytes: bytes,

@@ -9,7 +9,7 @@ import '../domain/slice_spec.dart';
 import '../domain/sprite_cut.dart';
 
 /// Lê os pixels de uma folha. Trocável nos testes.
-typedef SheetPixelsReader = Future<SheetPixels> Function(Uint8List pngBytes);
+typedef SheetPixelsReader = Future<SheetPixels> Function(Uint8List bytes);
 
 /// Descobre a grade a partir dos pixels. Trocável nos testes.
 typedef GridDetectorFn = Future<GridDetection?> Function(SheetPixels pixels);

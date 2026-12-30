@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 
 /// Uma sprite sheet carregada pelo usuário, antes de qualquer recorte.
 ///
-/// Guarda os bytes originais de propósito: o recorte da ETAPA 2 precisa do PNG
-/// intacto, com o canal alfa preservado.
+/// Guarda os bytes originais de propósito: o recorte da ETAPA 2 precisa do
+/// arquivo intacto, com o canal alfa preservado.
 @immutable
 class SpriteSheet {
   const SpriteSheet({
@@ -17,7 +17,7 @@ class SpriteSheet {
   /// Nome do arquivo com extensão, como veio do seletor.
   final String name;
 
-  /// PNG original, sem recompressão.
+  /// Arquivo original (PNG ou JPG), sem recompressão.
   final Uint8List bytes;
 
   final int width;
@@ -42,7 +42,7 @@ class SpriteSheet {
 
 /// Erros que o fluxo de importação sabe nomear para o usuário.
 enum SpriteSheetErrorKind {
-  /// O arquivo não é um PNG legível (corrompido, ou extensão mentindo).
+  /// O arquivo não é uma imagem legível (corrompido, ou extensão mentindo).
   naoEhImagem,
 
   /// O arquivo foi escolhido mas não deu para ler o conteúdo.

@@ -12,7 +12,7 @@ import '../domain/sprite_sheet.dart';
 import 'import_controller.dart';
 import 'widgets/add_image_target.dart';
 
-/// ETAPA 1 — escolher o PNG da sprite sheet e conferir antes de seguir.
+/// ETAPA 1 — escolher a sprite sheet e conferir antes de seguir.
 class ImportPage extends ConsumerWidget {
   const ImportPage({super.key});
 

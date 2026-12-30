@@ -64,7 +64,7 @@ void main() {
     await pumpImport(tester, FonteFalsa());
 
     expect(find.text('Adicionar imagem'), findsOneWidget);
-    expect(find.text('PNG de sprite sheet'), findsOneWidget);
+    expect(find.text('PNG ou JPG'), findsOneWidget);
   });
 
   testWidgets('escolher um PNG mostra o preview com nome e dimensões', (
@@ -113,7 +113,7 @@ void main() {
     await tester.tap(find.text('Adicionar imagem'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Não foi possível ler esse PNG'), findsOneWidget);
+    expect(find.text('Não foi possível ler essa imagem'), findsOneWidget);
 
     fonte
       ..erro = null

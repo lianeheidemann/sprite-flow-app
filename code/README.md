@@ -20,7 +20,7 @@ flutter run
 
 ## Como funciona
 
-1. **Importar:** o usuário escolhe um PNG, guardado sem alterações.
+1. **Importar:** o usuário escolhe um PNG ou JPG, guardado sem alterações. O JPG não tem transparência, então a cor do canto superior esquerdo conta como fundo.
 2. **Grade:** o app detecta colunas, linhas, margens e espaçamentos pelos vãos entre os sprites. Quando eles se invadem, usa o formato de cada um. O usuário pode ajustar tudo à mão.
 3. **Recorte:** ao tocar em "Editar frames", cada quadro vira um PNG com a transparência preservada. Se algum sprite passa da sua célula, o quadro ganha uma folga e leva só o sprite dela, sem pedaços dos vizinhos.
 4. **Editar:** o usuário reproduz a animação, muda a ordem dos quadros, move cada um e alinha todos pelos pixels visíveis. Os ajustes ficam separados do recorte, que nunca muda.

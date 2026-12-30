@@ -15,11 +15,11 @@ class ImageSpriteSlicer implements SpriteSlicer {
 
   @override
   Future<List<SpriteFrame>> slice(
-    Uint8List sheetPngBytes,
+    Uint8List sheetBytes,
     SliceSpec spec, {
     int cutPadding = 0,
   }) => compute(_recortar, (
-    bytes: sheetPngBytes,
+    bytes: sheetBytes,
     spec: spec,
     cutPadding: cutPadding,
   ));
@@ -90,8 +90,11 @@ class _Folha {
 img.Image _decodificar(Uint8List bytes) {
   img.Image? folha;
   try {
-    // Só o primeiro quadro: num APNG, os demais não fazem parte da folha.
-    folha = img.decodePng(bytes, frame: 0);
+    // Pela assinatura, não pela extensão, que pode estar errada.
+    // No PNG, só o primeiro quadro: num APNG, os demais não são da folha.
+    folha = img.JpegDecoder().isValidFile(bytes)
+        ? img.decodeJpg(bytes)
+        : img.decodePng(bytes, frame: 0);
   } on Object {
     // Arquivo corrompido: o decoder pode lançar em vez de devolver null.
     folha = null;

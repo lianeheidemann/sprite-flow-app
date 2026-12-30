@@ -196,7 +196,7 @@ abstract class AppL10n {
   /// No description provided for @importAddImageHint.
   ///
   /// In pt, this message translates to:
-  /// **'PNG de sprite sheet'**
+  /// **'PNG ou JPG'**
   String get importAddImageHint;
 
   /// Legenda do preview: nome do arquivo e dimensões
@@ -220,7 +220,7 @@ abstract class AppL10n {
   /// No description provided for @importErrorNotAnImage.
   ///
   /// In pt, this message translates to:
-  /// **'Não foi possível ler esse PNG'**
+  /// **'Não foi possível ler essa imagem'**
   String get importErrorNotAnImage;
 
   /// No description provided for @importErrorUnreadable.

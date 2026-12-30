@@ -4,13 +4,13 @@ import 'package:flutter/foundation.dart';
 
 import '../domain/grid_detector.dart';
 
-/// Converte o PNG da folha em RGBA cru.
+/// Converte a folha (PNG ou JPG) em RGBA cru.
 ///
 /// O decode acontece no codec do engine, fora da thread da UI; o resultado é
 /// um buffer simples, que atravessa a fronteira do isolate onde a detecção
 /// roda.
-Future<SheetPixels> readSheetPixels(Uint8List pngBytes) async {
-  final codec = await ui.instantiateImageCodec(pngBytes);
+Future<SheetPixels> readSheetPixels(Uint8List bytes) async {
+  final codec = await ui.instantiateImageCodec(bytes);
   try {
     final frame = await codec.getNextFrame();
     final image = frame.image;

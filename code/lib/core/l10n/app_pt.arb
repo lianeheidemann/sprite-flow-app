@@ -30,7 +30,7 @@
   "@importAddImage": {
     "description": "Alvo da tela vazia de importação"
   },
-  "importAddImageHint": "PNG de sprite sheet",
+  "importAddImageHint": "PNG ou JPG",
   "importSheetLabel": "{name} · {width} × {height} px",
   "@importSheetLabel": {
     "description": "Legenda do preview: nome do arquivo e dimensões",
@@ -48,7 +48,7 @@
   },
   "importChooseAnother": "Escolher outro arquivo",
   "importContinue": "Continuar",
-  "importErrorNotAnImage": "Não foi possível ler esse PNG",
+  "importErrorNotAnImage": "Não foi possível ler essa imagem",
   "importErrorUnreadable": "Não foi possível abrir o arquivo",
   "importErrorUnknown": "Algo deu errado na importação",
   "importRetry": "Tentar de novo",
