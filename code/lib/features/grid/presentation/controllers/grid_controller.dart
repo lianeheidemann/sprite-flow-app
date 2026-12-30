@@ -5,8 +5,7 @@ import 'package:spriteflow/features/grid/data/sheet_pixels_reader.dart';
 import 'package:spriteflow/features/grid/domain/grid_detector.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 import 'package:spriteflow/features/grid/domain/sprite_cut.dart';
-import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
-import 'package:spriteflow/features/import/presentation/import_controller.dart';
+import 'package:spriteflow/features/import/import.dart';
 
 /// Lê os pixels de uma folha. Trocável nos testes.
 typedef SheetPixelsReader = Future<SheetPixels> Function(Uint8List bytes);
@@ -31,7 +30,7 @@ class GridState {
     this.transparent = false,
   });
 
-  static const inicial = GridState(
+  static const empty = GridState(
     spec: SliceSpec(columns: 1, rows: 1),
     autoFit: false,
   );
@@ -89,94 +88,99 @@ class GridState {
 class GridController extends AsyncNotifier<GridState> {
   @override
   Future<GridState> build() async {
-    final folha = ref.watch(importControllerProvider).value;
-    if (folha == null) return GridState.inicial;
-    final pixels = await _lerPixels(folha);
-    final deteccao = pixels == null ? null : await _detectar(folha, pixels);
+    final sheet = ref.watch(importControllerProvider).value;
+    if (sheet == null) return GridState.empty;
+    final pixels = await _readPixels(sheet);
+    final detection = pixels == null ? null : await _detect(sheet, pixels);
     return GridState(
-      spec: deteccao?.spec ?? GridState.inicial.spec,
-      autoFit: deteccao != null,
-      detection: deteccao,
+      spec: detection?.spec ?? GridState.empty.spec,
+      autoFit: detection != null,
+      detection: detection,
       transparent: pixels != null && hasTransparency(pixels.rgba),
     );
   }
 
-  Future<SheetPixels?> _lerPixels(SpriteSheet folha) async {
+  Future<SheetPixels?> _readPixels(SpriteSheet sheet) async {
     try {
-      return await ref.read(sheetPixelsReaderProvider)(folha.bytes);
+      return await ref.read(sheetPixelsReaderProvider)(sheet.bytes);
     } on Object {
       return null;
     }
   }
 
   /// Uma falha aqui nunca impede de continuar: o usuário ajusta à mão.
-  Future<GridDetection?> _detectar(
-    SpriteSheet folha,
-    SheetPixels pixels,
-  ) async {
+  Future<GridDetection?> _detect(SpriteSheet sheet, SheetPixels pixels) async {
     try {
-      final deteccao = await ref.read(gridDetectorProvider)(pixels);
-      if (deteccao == null) return null;
-      return deteccao.spec.fitsIn(folha.width, folha.height) ? deteccao : null;
+      final detection = await ref.read(gridDetectorProvider)(pixels);
+      if (detection == null) return null;
+      return detection.spec.fitsIn(sheet.width, sheet.height)
+          ? detection
+          : null;
     } on Object {
       return null;
     }
   }
 
-  void _atualizar(SliceSpec Function(SliceSpec) mudar) {
-    final atual = state.value;
-    if (atual == null) return;
-    final folha = ref.read(importControllerProvider).value;
-    final novo = mudar(atual.spec);
-    if (novo == atual.spec) return;
+  void _update(SliceSpec Function(SliceSpec) change) {
+    final current = state.value;
+    if (current == null) return;
+    final sheet = ref.read(importControllerProvider).value;
+    final next = change(current.spec);
+    if (next == current.spec) return;
     // Rejeita o ajuste que zeraria algum quadro, em vez de entrar num estado
     // impossível de desfazer pelos controles.
-    if (folha != null && !novo.fitsIn(folha.width, folha.height)) return;
-    state = AsyncValue.data(atual.copyWith(spec: novo, autoFit: false));
+    if (sheet != null && !next.fitsIn(sheet.width, sheet.height)) return;
+    state = AsyncValue.data(current.copyWith(spec: next, autoFit: false));
   }
 
   void setColumns(int columns) {
     if (columns < 1) return;
-    _atualizar((s) => s.copyWith(columns: columns));
+    _update((s) => s.copyWith(columns: columns));
   }
 
   void setRows(int rows) {
     if (rows < 1) return;
-    _atualizar((s) => s.copyWith(rows: rows));
+    _update((s) => s.copyWith(rows: rows));
   }
 
   void setMargin(int value) =>
-      _atualizar((s) => s.copyWith(margin: _nn(value)));
+      _update((s) => s.copyWith(margin: _notNegative(value)));
 
   /// A tela tem um controle só para os dois eixos.
-  void setSpacing(int value) =>
-      _atualizar((s) => s.copyWith(spacingX: _nn(value), spacingY: _nn(value)));
+  void setSpacing(int value) => _update(
+    (s) => s.copyWith(
+      spacingX: _notNegative(value),
+      spacingY: _notNegative(value),
+    ),
+  );
 
-  void setInsetLeft(int v) => _atualizar((s) => s.copyWith(insetLeft: _nn(v)));
+  void setInsetLeft(int v) =>
+      _update((s) => s.copyWith(insetLeft: _notNegative(v)));
   void setInsetRight(int v) =>
-      _atualizar((s) => s.copyWith(insetRight: _nn(v)));
-  void setInsetTop(int v) => _atualizar((s) => s.copyWith(insetTop: _nn(v)));
+      _update((s) => s.copyWith(insetRight: _notNegative(v)));
+  void setInsetTop(int v) =>
+      _update((s) => s.copyWith(insetTop: _notNegative(v)));
   void setInsetBottom(int v) =>
-      _atualizar((s) => s.copyWith(insetBottom: _nn(v)));
+      _update((s) => s.copyWith(insetBottom: _notNegative(v)));
 
-  static int _nn(int v) => v < 0 ? 0 : v;
+  static int _notNegative(int v) => v < 0 ? 0 : v;
 
   /// Liga ou desliga o "Ajuste automático". Ligar volta para a grade
   /// detectada; sem detecção, não há para onde voltar.
-  void setAutoFit(bool ligado) {
-    final atual = state.value;
-    if (atual == null) return;
-    final detectada = atual.detection?.spec;
-    if (ligado && detectada == null) return;
+  void setAutoFit(bool enabled) {
+    final current = state.value;
+    if (current == null) return;
+    final detected = current.detection?.spec;
+    if (enabled && detected == null) return;
     state = AsyncValue.data(
-      atual.copyWith(spec: ligado ? detectada : null, autoFit: ligado),
+      current.copyWith(spec: enabled ? detected : null, autoFit: enabled),
     );
   }
 
-  void setSpriteCut(bool ligado) {
-    final atual = state.value;
-    if (atual == null) return;
-    state = AsyncValue.data(atual.copyWith(spriteCut: ligado));
+  void setSpriteCut(bool enabled) {
+    final current = state.value;
+    if (current == null) return;
+    state = AsyncValue.data(current.copyWith(spriteCut: enabled));
   }
 }
 

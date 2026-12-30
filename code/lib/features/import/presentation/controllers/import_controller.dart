@@ -20,11 +20,11 @@ class ImportController extends AsyncNotifier<SpriteSheet?> {
 
   Future<void> pick() async {
     // Cancelar o seletor não pode descartar o que já estava carregado.
-    final anterior = state.value;
+    final previous = state.value;
     state = const AsyncValue<SpriteSheet?>.loading();
     state = await AsyncValue.guard(() async {
-      final escolhida = await ref.read(spriteSheetSourceProvider).pick();
-      return escolhida ?? anterior;
+      final picked = await ref.read(spriteSheetSourceProvider).pick();
+      return picked ?? previous;
     });
   }
 

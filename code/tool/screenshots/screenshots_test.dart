@@ -21,12 +21,13 @@ import 'package:spriteflow/features/grid/data/image_sprite_slicer.dart';
 import 'package:spriteflow/features/grid/data/sheet_pixels_reader.dart';
 import 'package:spriteflow/features/grid/domain/grid_detector.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
+import 'package:spriteflow/features/grid/domain/sprite_frame.dart';
 import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
-import 'package:spriteflow/features/grid/presentation/frames_controller.dart';
-import 'package:spriteflow/features/grid/presentation/grid_controller.dart';
+import 'package:spriteflow/features/grid/presentation/controllers/frames_controller.dart';
+import 'package:spriteflow/features/grid/presentation/controllers/grid_controller.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
-import 'package:spriteflow/features/import/presentation/import_controller.dart';
+import 'package:spriteflow/features/import/presentation/controllers/import_controller.dart';
 
 /// A folha usada em todas as capturas. O espaço antes de `.png` é do arquivo.
 const _folhaDeTeste = '../assets/sprites/sprite-1-svg-motion-gallery-v1 .png';

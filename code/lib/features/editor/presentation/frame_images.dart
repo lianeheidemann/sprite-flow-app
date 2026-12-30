@@ -2,8 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
-import 'package:spriteflow/features/grid/presentation/frames_controller.dart';
+import 'package:spriteflow/features/grid/grid.dart';
 
 /// As imagens dos quadros, já decodificadas: a reprodução não pode esperar por
 /// elas.

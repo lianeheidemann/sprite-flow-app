@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 /// Uma sprite sheet carregada pelo usuário, antes de qualquer recorte.
 ///
-/// Guarda os bytes originais de propósito: o recorte da ETAPA 2 precisa do
+/// Guarda os bytes originais de propósito: o recorte da grade precisa do
 /// arquivo intacto, com o canal alfa preservado.
 @immutable
 class SpriteSheet {
@@ -43,10 +43,10 @@ class SpriteSheet {
 /// Erros que o fluxo de importação sabe nomear para o usuário.
 enum SpriteSheetErrorKind {
   /// O arquivo não é uma imagem legível (corrompido, ou extensão mentindo).
-  naoEhImagem,
+  notAnImage,
 
   /// O arquivo foi escolhido mas não deu para ler o conteúdo.
-  leituraFalhou,
+  unreadable,
 }
 
 class SpriteSheetException implements Exception {

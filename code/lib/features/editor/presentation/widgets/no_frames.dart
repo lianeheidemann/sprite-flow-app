@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
-import 'package:spriteflow/features/import/presentation/import_controller.dart';
+import 'package:spriteflow/features/import/import.dart';
 
 /// Sem quadros para mostrar: leva à etapa que falta.
 class NoFrames extends ConsumerWidget {

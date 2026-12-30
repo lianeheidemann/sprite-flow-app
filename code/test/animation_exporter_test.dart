@@ -6,7 +6,7 @@ import 'package:image/image.dart' as img;
 import 'package:spriteflow/features/editor/domain/editor_frame.dart';
 import 'package:spriteflow/features/export/data/animation_exporter.dart';
 import 'package:spriteflow/features/export/domain/export_settings.dart';
-import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
+import 'package:spriteflow/features/grid/domain/sprite_frame.dart';
 
 const _colors = [(255, 0, 0), (0, 255, 0), (0, 0, 255)];
 

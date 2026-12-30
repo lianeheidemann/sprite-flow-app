@@ -14,7 +14,7 @@ import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart'
 import 'package:spriteflow/features/export/data/animation_exporter.dart';
 import 'package:spriteflow/features/export/domain/export_settings.dart';
 import 'package:spriteflow/features/export/presentation/export_controller.dart';
-import 'package:spriteflow/features/grid/presentation/frames_controller.dart';
+import 'package:spriteflow/features/grid/presentation/controllers/frames_controller.dart';
 
 import 'helpers/editor_frames.dart';
 

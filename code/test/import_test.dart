@@ -9,7 +9,7 @@ import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
-import 'package:spriteflow/features/import/presentation/import_controller.dart';
+import 'package:spriteflow/features/import/presentation/controllers/import_controller.dart';
 
 /// PNG 1 x 1 válido — só precisa decodificar; as dimensões exibidas vêm do
 /// modelo, não dos bytes.
@@ -107,7 +107,7 @@ void main() {
     tester,
   ) async {
     final fonte = FonteFalsa(
-      erro: const SpriteSheetException(SpriteSheetErrorKind.naoEhImagem),
+      erro: const SpriteSheetException(SpriteSheetErrorKind.notAnImage),
     );
     await pumpImport(tester, fonte);
 

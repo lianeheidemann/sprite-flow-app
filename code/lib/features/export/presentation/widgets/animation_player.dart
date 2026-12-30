@@ -6,7 +6,7 @@ import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
 import 'package:spriteflow/features/editor/domain/playback_clock.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart';
 import 'package:spriteflow/features/export/data/animation_exporter.dart';
-import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
+import 'package:spriteflow/features/grid/grid.dart';
 
 /// A animação tocando como no arquivo. Sem repetição, para no último quadro, e
 /// um toque recomeça.

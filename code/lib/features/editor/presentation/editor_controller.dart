@@ -3,8 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:spriteflow/features/editor/domain/editor_frame.dart';
 import 'package:spriteflow/features/editor/domain/frame_alignment.dart';
 import 'package:spriteflow/features/editor/domain/playback_clock.dart';
-import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
-import 'package:spriteflow/features/grid/presentation/frames_controller.dart';
+import 'package:spriteflow/features/grid/grid.dart';
 
 @immutable
 class EditorState {

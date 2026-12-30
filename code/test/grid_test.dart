@@ -13,14 +13,15 @@ import 'package:spriteflow/core/preferences/saved_choice.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/grid/domain/grid_detector.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
+import 'package:spriteflow/features/grid/domain/sprite_frame.dart';
 import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
-import 'package:spriteflow/features/grid/presentation/frames_controller.dart';
-import 'package:spriteflow/features/grid/presentation/grid_colors.dart';
-import 'package:spriteflow/features/grid/presentation/grid_controller.dart';
+import 'package:spriteflow/features/grid/presentation/controllers/frames_controller.dart';
+import 'package:spriteflow/features/grid/presentation/controllers/grid_colors.dart';
+import 'package:spriteflow/features/grid/presentation/controllers/grid_controller.dart';
 import 'package:spriteflow/features/grid/presentation/widgets/grid_preview.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
-import 'package:spriteflow/features/import/presentation/import_controller.dart';
+import 'package:spriteflow/features/import/presentation/controllers/import_controller.dart';
 
 final pngMinimo = base64Decode(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk'

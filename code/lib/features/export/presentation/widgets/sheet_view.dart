@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:spriteflow/features/editor/domain/editor_frame.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart';
 import 'package:spriteflow/features/export/domain/export_settings.dart';
-import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
+import 'package:spriteflow/features/grid/grid.dart';
 
 /// Todos os quadros, na mesma disposição da folha exportada.
 class SheetView extends StatelessWidget {

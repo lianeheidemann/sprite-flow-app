@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:spriteflow/core/imaging/pixels.dart';
-import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
+import 'package:spriteflow/features/grid/grid_domain.dart';
 
 /// Um quadro no editor: o recorte original, que nunca muda, e os ajustes
 /// feitos sobre ele. A área do quadro tem sempre o tamanho do recorte.

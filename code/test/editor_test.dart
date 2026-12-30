@@ -10,7 +10,7 @@ import 'package:spriteflow/features/editor/presentation/editor_controller.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/frame_strip.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/playback_card.dart';
-import 'package:spriteflow/features/grid/presentation/frames_controller.dart';
+import 'package:spriteflow/features/grid/presentation/controllers/frames_controller.dart';
 
 import 'helpers/editor_frames.dart';
 

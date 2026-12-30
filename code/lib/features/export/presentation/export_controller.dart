@@ -7,7 +7,7 @@ import 'package:spriteflow/features/editor/domain/playback_clock.dart';
 import 'package:spriteflow/features/editor/presentation/editor_controller.dart';
 import 'package:spriteflow/features/export/data/animation_exporter.dart';
 import 'package:spriteflow/features/export/domain/export_settings.dart';
-import 'package:spriteflow/features/import/presentation/import_controller.dart';
+import 'package:spriteflow/features/import/import.dart';
 
 /// As escolhas da tela de exportar. Recomeçam quando a folha muda.
 class ExportController extends Notifier<ExportSettings> {

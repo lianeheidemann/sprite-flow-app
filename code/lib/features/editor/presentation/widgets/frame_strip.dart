@@ -9,7 +9,7 @@ import 'package:spriteflow/core/theme/sf_colors.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/editor/domain/editor_frame.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart';
-import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
+import 'package:spriteflow/features/grid/grid.dart';
 
 /// As miniaturas, na ordem da animação, e as ações sobre a selecionada.
 class FrameStrip extends StatefulWidget {

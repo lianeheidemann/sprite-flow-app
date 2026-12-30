@@ -1,8 +1,8 @@
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
-import 'package:spriteflow/features/grid/presentation/frames_controller.dart';
+import 'package:spriteflow/features/grid/domain/sprite_frame.dart';
+import 'package:spriteflow/features/grid/presentation/controllers/frames_controller.dart';
 
 /// Já começa com quadros recortados, sem passar pela grade.
 class FixedFrames extends FramesController {

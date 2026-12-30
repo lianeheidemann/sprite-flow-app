@@ -8,7 +8,7 @@ import 'package:spriteflow/features/editor/domain/frame_alignment.dart';
 import 'package:spriteflow/features/editor/domain/playback_clock.dart';
 import 'package:spriteflow/features/grid/data/image_sprite_slicer.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
-import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
+import 'package:spriteflow/features/grid/domain/sprite_frame.dart';
 
 /// Quadro 20 x 10 com um sprite de 4 x 2 em (3, 5).
 EditorFrame _frame() {

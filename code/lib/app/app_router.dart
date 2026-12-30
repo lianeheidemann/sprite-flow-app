@@ -5,8 +5,8 @@ import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/features/editor/presentation/editor_page.dart';
 import 'package:spriteflow/features/export/presentation/export_page.dart';
 import 'package:spriteflow/features/export/presentation/preview_page.dart';
-import 'package:spriteflow/features/grid/presentation/grid_page.dart';
-import 'package:spriteflow/features/import/presentation/import_page.dart';
+import 'package:spriteflow/features/grid/grid.dart';
+import 'package:spriteflow/features/import/import.dart';
 import 'package:spriteflow/features/settings/presentation/settings_page.dart';
 
 /// A tela de cada rota.

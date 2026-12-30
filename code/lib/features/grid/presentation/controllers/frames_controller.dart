@@ -1,9 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:spriteflow/features/grid/data/image_sprite_slicer.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
+import 'package:spriteflow/features/grid/domain/sprite_frame.dart';
 import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
-import 'package:spriteflow/features/grid/presentation/grid_controller.dart';
-import 'package:spriteflow/features/import/presentation/import_controller.dart';
+import 'package:spriteflow/features/grid/presentation/controllers/grid_controller.dart';
+import 'package:spriteflow/features/import/import.dart';
 
 /// Quem recorta a folha. Os testes de tela trocam por um dublê, para não
 /// depender de uma imagem real.
@@ -29,18 +30,18 @@ class FramesController extends AsyncNotifier<List<SpriteFrame>> {
 
   /// Recorta a folha com a grade atual. Devolve `true` quando deu certo.
   Future<bool> slice() async {
-    final folha = ref.read(importControllerProvider).value;
-    if (folha == null) return false;
+    final sheet = ref.read(importControllerProvider).value;
+    if (sheet == null) return false;
 
-    final grade = ref.read(gridControllerProvider).value;
-    if (grade == null || !grade.spec.fitsIn(folha.width, folha.height)) {
+    final grid = ref.read(gridControllerProvider).value;
+    if (grid == null || !grid.spec.fitsIn(sheet.width, sheet.height)) {
       return false;
     }
 
     final request = (
-      spec: grade.spec,
-      cutPadding: grade.spriteCut
-          ? grade.cutPadding(folha.width, folha.height)
+      spec: grid.spec,
+      cutPadding: grid.spriteCut
+          ? grid.cutPadding(sheet.width, sheet.height)
           : 0,
     );
     // A mesma grade dá os mesmos quadros: mantê-los preserva as edições.
@@ -50,7 +51,7 @@ class FramesController extends AsyncNotifier<List<SpriteFrame>> {
     state = await AsyncValue.guard(
       () => ref
           .read(spriteSlicerProvider)
-          .slice(folha.bytes, request.spec, cutPadding: request.cutPadding),
+          .slice(sheet.bytes, request.spec, cutPadding: request.cutPadding),
     );
     _done = state.hasError ? null : request;
     return state.hasValue && state.value!.isNotEmpty;
