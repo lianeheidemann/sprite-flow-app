@@ -23,6 +23,7 @@ As interfaces são **sempre minimalistas, modernas e intuitivas, com o mínimo d
 5. **Teste em larguras de 320, 360 e 425**, e em 320 com a interface a 120%. Nada pode ser cortado.
 6. **Nas capturas das telas**, use a folha `assets/sprites/sprite-1-svg-motion-gallery-v1 .png`. A ferramenta em `code/tool/screenshots/` já a usa.
 7. **Antes do commit**, siga "Antes de enviar" em [`code/README.md`](code/README.md#antes-de-enviar).
+8. **Trabalhe só na branch `develop`.** A `main` recebe as mudanças quando a responsável pelo projeto pedir.
 
 ## Referências visuais
 
@@ -38,7 +39,7 @@ As imagens são anteriores a estas decisões, que valem sobre elas:
 - não existem os ícones de compartilhar e de tema;
 - as setas de voltar e ir ficam no canto superior direito;
 - a grade não mostra o nome do arquivo nem os botões `−` e `+` nas bordas da prévia;
-- a prévia da grade tem cantos retos;
+- a prévia da grade tem cantos retos e, abaixo dela, à direita, os ícones que trocam a cor do fundo (padrão, branco e preto; só em folhas com transparência) e a das linhas (branco, preto e vermelho);
 - "Espaçamento" altera o vão entre os quadros.
 
 ## Fonte
@@ -78,6 +79,8 @@ O app tem **só o tema escuro**. Tokens em `app_colors.dart`; na tela, use `colo
 | Controle deslizante: trilho | `sliderTrack` | `#4C4757` |
 | Linha do tempo: trilho e botão | `scrubTrack`, `scrubThumb` | `#303747`, `#777777` |
 | Alça do painel inferior | `panelHandle` | `#5B6986` |
+| Linhas da grade, à escolha | `gridWhite`, `gridBlack`, `gridRed` | `#E9F1FF`, `#000000`, `#FF3B3B` |
+| Fundo da grade, à escolha | nenhum, `gridBackgroundWhite`, `gridBlack` | o do card, `#FFFFFF`, `#000000` |
 | Fundo xadrez (transparência) | `checkerDark`, `checkerLight` | `#454545`, `#555555` |
 
 ## Espaçamento
@@ -120,6 +123,7 @@ Toda borda tem **1 px**. Não use sombra: a separação vem da cor de fundo e da
 | Aba | 29 de altura | `tabHeight` |
 | Chip informativo e pílula | 17 de altura | `chipHeight` |
 | Chip de escolha | 34 de altura | `buttonHeight` |
+| Ícone que troca de cor | 18, em botão de 34 × 34 | `colorButtonIconSize`, `colorButtonSize` |
 | Campo só com números | 92 de largura; 72 para `%` | `numberFieldWidth`, `percentFieldWidth` |
 | Miniatura do resumo, em Exportar | 64 × 64 | `exportThumbSize` |
 | Área da imagem, em Pré-visualizar | 230 de altura | `previewHeight` |
@@ -146,6 +150,7 @@ Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Contin
 | Chip informativo | `SfCountChip` | resumo curto, sem toque |
 | Pílula | `SfPill` | quais quadros serão alterados: "Todos" ou "Quadro 4" |
 | Chip de escolha | `SfChoiceChip` | uma opção entre várias; ✓ na escolhida |
+| Ícone que troca de cor | `SfColorButton` | mostra a cor em uso, no ícone ou no fundo; cada toque passa para a próxima |
 | Abas | `SfSegmentedTabs` | seções da mesma tela |
 | Linha do tempo | `SfScrubBar` | arrastar troca de quadro |
 | Painel inferior | `SfBottomPanel` | preso ao rodapé; a alça recolhe e abre |
@@ -179,7 +184,7 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 ### O que cada aba altera
 
 - **Mover:** só o quadro selecionado, sempre.
-- **Alinhar:** todos os quadros ou só o selecionado. A pílula do card de reprodução alterna.
+- **Alinhar:** todos os quadros ou só o selecionado. A pílula do card de reprodução alterna. As opções ficam centralizadas no painel.
 - As abas Canvas, Cor e Fundo só aparecem quando forem construídas.
 
 ### Exportar e pré-visualizar

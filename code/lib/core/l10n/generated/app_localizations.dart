@@ -714,6 +714,42 @@ abstract class AppL10n {
   /// In pt, this message translates to:
   /// **'Tamanho da interface'**
   String get settingsInterfaceSize;
+
+  /// No description provided for @gridLinesWhite.
+  ///
+  /// In pt, this message translates to:
+  /// **'Linhas brancas'**
+  String get gridLinesWhite;
+
+  /// No description provided for @gridLinesBlack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Linhas pretas'**
+  String get gridLinesBlack;
+
+  /// No description provided for @gridLinesRed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Linhas vermelhas'**
+  String get gridLinesRed;
+
+  /// No description provided for @gridBackgroundStandard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fundo padrão'**
+  String get gridBackgroundStandard;
+
+  /// No description provided for @gridBackgroundWhite.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fundo branco'**
+  String get gridBackgroundWhite;
+
+  /// No description provided for @gridBackgroundBlack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fundo preto'**
+  String get gridBackgroundBlack;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

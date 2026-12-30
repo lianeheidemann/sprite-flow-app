@@ -74,6 +74,10 @@ abstract final class AppDimens {
   /// Menor largura da legenda ao lado dos botões de reprodução.
   static const captionMinWidth = 28.0;
 
+  /// Botão que troca de cor a cada toque.
+  static const colorButtonSize = 34.0;
+  static const colorButtonIconSize = 18.0;
+
   // Exportar
   static const exportThumbSize = 64.0;
   static const previewHeight = 230.0;

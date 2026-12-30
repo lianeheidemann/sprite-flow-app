@@ -102,5 +102,11 @@
   "previewApprove": "Approve preview",
   "previewFailed": "Couldn't create the file",
   "previewBack": "Back",
-  "settingsInterfaceSize": "Interface size"
+  "settingsInterfaceSize": "Interface size",
+  "gridLinesWhite": "White lines",
+  "gridLinesBlack": "Black lines",
+  "gridLinesRed": "Red lines",
+  "gridBackgroundStandard": "Default background",
+  "gridBackgroundWhite": "White background",
+  "gridBackgroundBlack": "Black background"
 }

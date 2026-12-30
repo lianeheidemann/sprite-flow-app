@@ -107,6 +107,27 @@ void main() {
     controller.select(0);
   });
 
+  for (final largura in [320.0, 425.0]) {
+    testWidgets('as opções de alinhar ficam no centro, em $largura', (
+      tester,
+    ) async {
+      await pumpEditor(tester, size: Size(largura, 871));
+      await tester.tap(find.text('Alinhar'));
+      await tester.pumpAndSettle();
+      final meio = tester.getCenter(find.byType(SfBottomPanel)).dx;
+      for (final opcao in [
+        'Centralizar na horizontal',
+        'Centralizar na vertical',
+      ]) {
+        expect(
+          tester.getCenter(find.byTooltip(opcao)).dx,
+          closeTo(meio, 0.5),
+          reason: opcao,
+        );
+      }
+    });
+  }
+
   testWidgets('alinhar vale para todos ou só para o selecionado', (
     tester,
   ) async {

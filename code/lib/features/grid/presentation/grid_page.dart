@@ -16,6 +16,7 @@ import '../domain/grid_detector.dart';
 import '../domain/slice_spec.dart';
 import 'frames_controller.dart';
 import 'grid_controller.dart';
+import 'grid_colors.dart';
 import 'widgets/grid_preview.dart';
 
 /// ETAPA 2 — definir a grade e recortar os quadros.
@@ -86,6 +87,8 @@ class _Conteudo extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
     final spec = grade.spec;
+    final corDasLinhas = ref.watch(gridLineColorProvider);
+    final fundo = ref.watch(gridBackgroundProvider);
     final tamanho = spec.frameSizeIn(folha.width, folha.height);
 
     return SingleChildScrollView(
@@ -99,7 +102,48 @@ class _Conteudo extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SfCard(
-            child: GridPreview(sheet: folha, spec: spec),
+            child: Column(
+              children: [
+                GridPreview(
+                  sheet: folha,
+                  spec: spec,
+                  lineColor: corDasLinhas.color,
+                  background: fundo.color,
+                ),
+                const SizedBox(height: AppDimens.gapSm),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  spacing: AppDimens.gapSm,
+                  children: [
+                    // Em uma folha opaca, o fundo não aparece.
+                    if (grade.transparent)
+                      SfColorButton(
+                        icon: LucideIcons.paintBucket,
+                        background: fundo.color,
+                        tooltip: switch (fundo) {
+                          GridBackground.standard =>
+                            l10n.gridBackgroundStandard,
+                          GridBackground.white => l10n.gridBackgroundWhite,
+                          GridBackground.black => l10n.gridBackgroundBlack,
+                        },
+                        onPressed: ref
+                            .read(gridBackgroundProvider.notifier)
+                            .next,
+                      ),
+                    SfColorButton(
+                      icon: LucideIcons.grid3x3,
+                      color: corDasLinhas.color,
+                      tooltip: switch (corDasLinhas) {
+                        GridLineColor.white => l10n.gridLinesWhite,
+                        GridLineColor.black => l10n.gridLinesBlack,
+                        GridLineColor.red => l10n.gridLinesRed,
+                      },
+                      onPressed: ref.read(gridLineColorProvider.notifier).next,
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: AppDimens.gapMd),
           _CardDaGrade(folha: folha, grade: grade, tamanho: tamanho),

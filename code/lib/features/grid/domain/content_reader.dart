@@ -3,6 +3,15 @@ import 'dart:typed_data';
 /// Pixels crus da folha, em RGBA, prontos para cruzar a fronteira do isolate.
 typedef SheetPixels = ({Uint8List rgba, int width, int height});
 
+/// Se algum ponto da folha deixa ver o que está atrás.
+bool hasTransparency(SheetPixels sheet) {
+  final rgba = sheet.rgba;
+  for (var i = 3; i < rgba.length; i += 4) {
+    if (rgba[i] < 255) return true;
+  }
+  return false;
+}
+
 /// Responde "este pixel é conteúdo?" direto no buffer da folha.
 ///
 /// Com transparência: alfa acima de um limiar. Sem: cor diferente da do canto

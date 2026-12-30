@@ -6,7 +6,7 @@ import 'content_reader.dart';
 import 'slice_spec.dart';
 import 'sprite_islands.dart';
 
-export 'content_reader.dart' show SheetPixels;
+export 'content_reader.dart' show SheetPixels, hasTransparency;
 
 /// Quanto a detecção confia na grade encontrada.
 enum DetectionConfidence {

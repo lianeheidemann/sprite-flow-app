@@ -28,6 +28,7 @@ class GridState {
     required this.autoFit,
     this.detection,
     this.spriteCut = true,
+    this.transparent = false,
   });
 
   static const inicial = GridState(
@@ -48,6 +49,9 @@ class GridState {
   /// sprite passa da sua célula; veja [cutPadding].
   final bool spriteCut;
 
+  /// Se a folha tem partes transparentes.
+  final bool transparent;
+
   /// Folga que o recorte por sprite precisa nesta grade. Zero quando todos os
   /// sprites cabem nas suas células.
   int cutPadding(int sheetWidth, int sheetHeight) => spriteCutPadding(
@@ -63,6 +67,7 @@ class GridState {
         autoFit: autoFit ?? this.autoFit,
         detection: detection,
         spriteCut: spriteCut ?? this.spriteCut,
+        transparent: transparent,
       );
 
   @override
@@ -72,10 +77,12 @@ class GridState {
           other.spec == spec &&
           other.autoFit == autoFit &&
           other.detection == detection &&
-          other.spriteCut == spriteCut;
+          other.spriteCut == spriteCut &&
+          other.transparent == transparent;
 
   @override
-  int get hashCode => Object.hash(spec, autoFit, detection, spriteCut);
+  int get hashCode =>
+      Object.hash(spec, autoFit, detection, spriteCut, transparent);
 }
 
 /// Controla a grade: detecta ao receber a folha e aplica os ajustes manuais.
@@ -84,18 +91,30 @@ class GridController extends AsyncNotifier<GridState> {
   Future<GridState> build() async {
     final folha = ref.watch(importControllerProvider).value;
     if (folha == null) return GridState.inicial;
-    final deteccao = await _detectar(folha);
+    final pixels = await _lerPixels(folha);
+    final deteccao = pixels == null ? null : await _detectar(folha, pixels);
     return GridState(
       spec: deteccao?.spec ?? GridState.inicial.spec,
       autoFit: deteccao != null,
       detection: deteccao,
+      transparent: pixels != null && hasTransparency(pixels),
     );
   }
 
-  /// Uma falha aqui nunca impede de continuar: o usuário ajusta à mão.
-  Future<GridDetection?> _detectar(SpriteSheet folha) async {
+  Future<SheetPixels?> _lerPixels(SpriteSheet folha) async {
     try {
-      final pixels = await ref.read(sheetPixelsReaderProvider)(folha.bytes);
+      return await ref.read(sheetPixelsReaderProvider)(folha.bytes);
+    } on Object {
+      return null;
+    }
+  }
+
+  /// Uma falha aqui nunca impede de continuar: o usuário ajusta à mão.
+  Future<GridDetection?> _detectar(
+    SpriteSheet folha,
+    SheetPixels pixels,
+  ) async {
+    try {
       final deteccao = await ref.read(gridDetectorProvider)(pixels);
       if (deteccao == null) return null;
       return deteccao.spec.fitsIn(folha.width, folha.height) ? deteccao : null;

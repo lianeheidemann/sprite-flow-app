@@ -7,10 +7,20 @@ import '../../domain/slice_spec.dart';
 
 /// Preview da folha com as linhas da grade por cima.
 class GridPreview extends StatelessWidget {
-  const GridPreview({super.key, required this.sheet, required this.spec});
+  const GridPreview({
+    super.key,
+    required this.sheet,
+    required this.spec,
+    required this.lineColor,
+    this.background,
+  });
 
   final SpriteSheet sheet;
   final SliceSpec spec;
+  final Color lineColor;
+
+  /// Aparece nas partes transparentes. `null` deixa ver o card.
+  final Color? background;
 
   /// Folhas altas param aqui; as largas usam só a altura de que precisam.
   static const _alturaMaxima = 220.0;
@@ -36,6 +46,7 @@ class GridPreview extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
+                if (background case final cor?) ColoredBox(color: cor),
                 Image.memory(
                   sheet.bytes,
                   fit: BoxFit.fill,
@@ -48,7 +59,7 @@ class GridPreview extends StatelessWidget {
                     sheetWidth: sheet.width,
                     sheetHeight: sheet.height,
                     escala: escala,
-                    cor: Theme.of(context).colorScheme.onSurface,
+                    cor: lineColor,
                     corDoVao: Theme.of(context).scaffoldBackgroundColor
                         .withValues(alpha: 0.75),
                   ),
@@ -85,11 +96,11 @@ class _LinhasDaGrade extends CustomPainter {
     if (area.width <= 0 || area.height <= 0) return;
 
     final interna = Paint()
-      ..color = cor.withValues(alpha: 0.55)
+      ..color = cor.withValues(alpha: 0.8)
       ..strokeWidth = 1
       ..isAntiAlias = false;
     final contorno = Paint()
-      ..color = cor.withValues(alpha: 0.85)
+      ..color = cor
       ..strokeWidth = 1
       ..style = PaintingStyle.stroke
       ..isAntiAlias = false;

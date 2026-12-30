@@ -50,6 +50,12 @@ abstract final class AppColors {
   static const checkerDark = Color(0xFF454545);
   static const checkerLight = Color(0xFF555555);
 
+  // Linhas e fundo da grade, à escolha de quem usa
+  static const gridWhite = onSurface;
+  static const gridBackgroundWhite = Color(0xFFFFFFFF);
+  static const gridBlack = Color(0xFF000000);
+  static const gridRed = Color(0xFFFF3B3B);
+
   /// Alça do painel inferior.
   static const panelHandle = Color(0xFF5B6986);
 }
