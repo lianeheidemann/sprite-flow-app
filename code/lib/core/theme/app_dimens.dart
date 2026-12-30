@@ -74,6 +74,10 @@ abstract final class AppDimens {
   /// Menor largura da legenda ao lado dos botões de reprodução.
   static const captionMinWidth = 28.0;
 
+  /// Bolinha de cor: desenho e área de toque.
+  static const colorDotSize = 24.0;
+  static const colorDotArea = 36.0;
+
   // Exportar
   static const exportThumbSize = 64.0;
   static const previewHeight = 230.0;

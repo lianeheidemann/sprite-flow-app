@@ -5,14 +5,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:spriteflow/app.dart';
 import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/theme/interface_scale.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/grid/domain/grid_detector.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
 import 'package:spriteflow/features/grid/presentation/frames_controller.dart';
 import 'package:spriteflow/features/grid/presentation/grid_controller.dart';
+import 'package:spriteflow/features/grid/presentation/grid_line_color.dart';
+import 'package:spriteflow/features/grid/presentation/widgets/grid_preview.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
 import 'package:spriteflow/features/import/presentation/import_controller.dart';
@@ -109,9 +113,11 @@ Future<ProviderContainer> pumpGrade(
   SpriteSheet? folha,
   GridDetection? chute = _grade4x4,
   SpriteSlicer? slicer,
+  SharedPreferences? preferencias,
 }) async {
   final container = ProviderContainer(
     overrides: [
+      preferencesProvider.overrideWithValue(preferencias),
       spriteSheetSourceProvider.overrideWithValue(_FonteFixa(folha)),
       sheetPixelsReaderProvider.overrideWithValue(
         (_) async => (rgba: Uint8List(4), width: 1, height: 1),
@@ -236,6 +242,39 @@ void main() {
     expect(slicer.chamadas, 1);
     expect(container.read(framesControllerProvider).value, hasLength(16));
     expect(container.read(routerProvider).state.uri.path, AppRoute.editor.path);
+  });
+
+  testWidgets('a cor das linhas muda e fica guardada', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferencias = await SharedPreferences.getInstance();
+    final container = await pumpGrade(
+      tester,
+      folha: folhaExemplo,
+      preferencias: preferencias,
+    );
+    Color cor() =>
+        tester.widget<GridPreview>(find.byType(GridPreview)).lineColor;
+    expect(cor(), GridLineColor.white.color);
+
+    for (final (nome, esperada) in [
+      ('Linhas pretas', GridLineColor.black),
+      ('Linhas vermelhas', GridLineColor.red),
+      ('Linhas verdes', GridLineColor.green),
+      ('Linhas brancas', GridLineColor.white),
+      ('Linhas rosa', GridLineColor.pink),
+    ]) {
+      await tester.tap(find.byTooltip(nome));
+      await tester.pumpAndSettle();
+      expect(cor(), esperada.color);
+    }
+    expect(container.read(gridLineColorProvider), GridLineColor.pink);
+
+    // Outra abertura do app, com as mesmas preferências.
+    final outra = ProviderContainer(
+      overrides: [preferencesProvider.overrideWithValue(preferencias)],
+    );
+    addTearDown(outra.dispose);
+    expect(outra.read(gridLineColorProvider), GridLineColor.pink);
   });
 
   testWidgets('as duas setas ficam no canto direito, mesmo em tela estreita', (

@@ -16,6 +16,7 @@ import '../domain/grid_detector.dart';
 import '../domain/slice_spec.dart';
 import 'frames_controller.dart';
 import 'grid_controller.dart';
+import 'grid_line_color.dart';
 import 'widgets/grid_preview.dart';
 
 /// ETAPA 2 — definir a grade e recortar os quadros.
@@ -86,6 +87,7 @@ class _Conteudo extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
     final spec = grade.spec;
+    final corDasLinhas = ref.watch(gridLineColorProvider);
     final tamanho = spec.frameSizeIn(folha.width, folha.height);
 
     return SingleChildScrollView(
@@ -99,7 +101,35 @@ class _Conteudo extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SfCard(
-            child: GridPreview(sheet: folha, spec: spec),
+            child: Column(
+              children: [
+                GridPreview(
+                  sheet: folha,
+                  spec: spec,
+                  lineColor: corDasLinhas.color,
+                ),
+                const SizedBox(height: AppDimens.gapSm),
+                SfColorDots(
+                  colors: [
+                    for (final cor in GridLineColor.values)
+                      (
+                        color: cor.color,
+                        name: switch (cor) {
+                          GridLineColor.white => l10n.gridLinesWhite,
+                          GridLineColor.black => l10n.gridLinesBlack,
+                          GridLineColor.red => l10n.gridLinesRed,
+                          GridLineColor.green => l10n.gridLinesGreen,
+                          GridLineColor.pink => l10n.gridLinesPink,
+                        },
+                      ),
+                  ],
+                  selectedIndex: corDasLinhas.index,
+                  onChanged: (i) => ref
+                      .read(gridLineColorProvider.notifier)
+                      .set(GridLineColor.values[i]),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: AppDimens.gapMd),
           _CardDaGrade(folha: folha, grade: grade, tamanho: tamanho),

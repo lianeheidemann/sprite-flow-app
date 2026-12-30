@@ -214,5 +214,10 @@
   "previewApprove": "Aprovar pré-visualização",
   "previewFailed": "Não foi possível gerar o arquivo",
   "previewBack": "Voltar",
-  "settingsInterfaceSize": "Tamanho da interface"
+  "settingsInterfaceSize": "Tamanho da interface",
+  "gridLinesWhite": "Linhas brancas",
+  "gridLinesBlack": "Linhas pretas",
+  "gridLinesRed": "Linhas vermelhas",
+  "gridLinesGreen": "Linhas verdes",
+  "gridLinesPink": "Linhas rosa"
 }

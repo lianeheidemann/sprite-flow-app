@@ -342,4 +342,19 @@ class AppL10nPt extends AppL10n {
 
   @override
   String get settingsInterfaceSize => 'Tamanho da interface';
+
+  @override
+  String get gridLinesWhite => 'Linhas brancas';
+
+  @override
+  String get gridLinesBlack => 'Linhas pretas';
+
+  @override
+  String get gridLinesRed => 'Linhas vermelhas';
+
+  @override
+  String get gridLinesGreen => 'Linhas verdes';
+
+  @override
+  String get gridLinesPink => 'Linhas rosa';
 }
