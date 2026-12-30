@@ -1,0 +1,70 @@
+# Código do SpriteFlow
+
+Projeto Flutter do aplicativo. Todos os comandos deste arquivo rodam dentro da pasta `code`.
+
+## Rodar
+
+Requer Flutter **3.47.6**, a mesma versão do CI.
+
+```bash
+flutter pub get
+flutter run
+```
+
+## Como funciona
+
+1. **Importar:** o usuário escolhe um PNG, guardado sem alterações.
+2. **Grade:** o app detecta colunas e linhas pelos espaços vazios entre os quadros. O usuário pode ajustar tudo à mão.
+3. **Recorte:** ao tocar em "Editar frames", cada quadro vira um PNG com a transparência preservada.
+4. **Editar, exportar e configurações:** por enquanto, as telas têm só a moldura.
+
+## Estrutura
+
+```text
+lib/
+├── app.dart   configuração geral do app
+├── core/      tema, rotas, textos e componentes visuais (prefixo Sf)
+└── features/  uma pasta por tela: import, grid, editor, export e settings
+```
+
+Cada tela é separada em até três camadas:
+
+| Camada | Responsabilidade | Exemplo em `grid` |
+| --- | --- | --- |
+| `domain` | regras, sem depender da interface | `slice_spec.dart` calcula a posição de cada quadro |
+| `data` | arquivos e imagens | `image_sprite_slicer.dart` recorta a folha |
+| `presentation` | telas e estado | `grid_controller.dart` guarda os ajustes da grade |
+
+**Principais pacotes:** Riverpod (estado), `go_router` (navegação), `image` (recorte) e `file_picker` (seleção de arquivos).
+
+## Antes de enviar
+
+```bash
+dart format lib test tool
+flutter analyze
+flutter test
+```
+
+Se alterou os textos em `lib/core/l10n/*.arb`, rode também `flutter gen-l10n` e inclua os arquivos gerados no commit.
+
+## Imagens das telas
+
+| Comando | O que faz |
+| --- | --- |
+| `flutter test test/render_screens.dart` | compara as telas com as referências do Figma, em `test/goldens/` |
+| `flutter test tool/screenshots --update-goldens` | atualiza as capturas do README principal |
+
+As referências são geradas no Windows e podem acusar diferença em outros sistemas. Por isso essa comparação fica fora do CI. Para atualizá-las, acrescente `--update-goldens`.
+
+## Assinatura local
+
+Para assinar com a sua chave, coloque o `.jks` em `android/app/` e crie `android/key.properties`, que o git ignora:
+
+```properties
+storeFile=upload-keystore.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+Sem esse arquivo, o app é assinado com a chave de debug.

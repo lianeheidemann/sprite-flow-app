@@ -25,6 +25,10 @@ permissions:
 env:
   FLUTTER_VERSION: 3.47.6
 
+defaults:
+  run:
+    working-directory: code
+
 jobs:
   apk:
     name: Build do APK
@@ -69,7 +73,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.meta.outputs.arquivo }}
-          path: ${{ steps.meta.outputs.arquivo }}
+          path: code/${{ steps.meta.outputs.arquivo }}
           retention-days: 30
           if-no-files-found: error
 

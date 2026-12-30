@@ -1,6 +1,6 @@
 # Fim de linha normalizado em LF no repositório e na cópia de trabalho.
 # Sem isto, um checkout no Windows vira CRLF e passos de CI que comparam
-# arquivos gerados (como lib/core/l10n/generated) acusam diferença falsa.
+# arquivos gerados (como code/lib/core/l10n/generated) acusam diferença falsa.
 * text=auto eol=lf
 
 # Scripts que o Windows precisa ler com CRLF.
@@ -22,4 +22,4 @@
 *.jks   binary
 
 # Os goldens são imagens de referência; diff textual não ajuda.
-test/goldens/*.png binary
+code/test/goldens/*.png binary

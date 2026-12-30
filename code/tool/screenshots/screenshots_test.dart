@@ -144,7 +144,7 @@ Future<void> _capturar(
   );
   await expectLater(
     Future<ui.Image>.value(imagem),
-    matchesGoldenFile('../../docs/screenshots/$nome.png'),
+    matchesGoldenFile('../../../docs/screenshots/$nome.png'),
   );
   imagem!.dispose();
 }
