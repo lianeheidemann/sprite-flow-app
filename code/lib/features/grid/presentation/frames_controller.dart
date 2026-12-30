@@ -53,6 +53,7 @@ class FramesController extends AsyncNotifier<List<SpriteFrame>> {
           .read(spriteSlicerProvider)
           .slice(folha.bytes, request.spec, cutPadding: request.cutPadding),
     );
+    _done = state.hasError ? null : request;
     return state.hasValue && state.value!.isNotEmpty;
   }
 }

@@ -343,6 +343,12 @@ void main() {
     await tester.pumpAndSettle();
     await quadros.slice();
     expect(slicer.ultimaFolga, 0);
+    // Voltar ao editor com a mesma grade mantém os quadros e as edições.
+    final antes = container.read(framesControllerProvider).value;
+    final chamadas = slicer.chamadas;
+    expect(await quadros.slice(), isTrue);
+    expect(slicer.chamadas, chamadas);
+    expect(container.read(framesControllerProvider).value, same(antes));
     // Não mexe na grade, então o ajuste automático continua ligado.
     expect(container.read(gridControllerProvider).value!.autoFit, isTrue);
   });
