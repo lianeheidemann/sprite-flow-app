@@ -37,6 +37,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # a contagem de commits vira o build-number
 
       - uses: actions/setup-java@v4
         with:
@@ -63,9 +65,9 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - name: Build
-        # build-number vem do número da execução, para que dois APKs da mesma
-        # versão do pubspec não colidam ao instalar.
-        run: flutter build apk --${{ steps.meta.outputs.modo }} --build-number=${{ github.run_number }}
+        # build-number é a contagem de commits, igual no Release: o Android
+        # recusa instalar um número menor por cima de um maior.
+        run: flutter build apk --${{ steps.meta.outputs.modo }} --build-number="$(git rev-list --count HEAD)"
 
       - name: Renomear
         run: mv "build/app/outputs/flutter-apk/app-${{ steps.meta.outputs.modo }}.apk" "${{ steps.meta.outputs.arquivo }}"
@@ -88,5 +90,5 @@ jobs:
             echo
             echo "Baixe em **Artifacts**, no topo desta página."
             echo
-            echo "> Assinado com a chave de debug. Serve para sideload; para a Play Store, use o workflow **Release**."
+            echo "> Assinado com a chave de testes. Serve para sideload; para a Play Store, use o workflow **Release**."
           } >> "$GITHUB_STEP_SUMMARY"

@@ -12,4 +12,6 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+# Exceção: a chave fixa de testes, que não é segredo.
+!app/test-signing.jks
 /.kotlin/

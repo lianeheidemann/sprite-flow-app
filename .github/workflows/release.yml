@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # histórico completo para as notas automáticas
+          fetch-depth: 0 # histórico completo: notas automáticas e build-number
 
       - uses: actions/setup-java@v4
         with:
@@ -76,8 +76,8 @@ jobs:
           STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "tipo=debug" >> "$GITHUB_OUTPUT"
-            echo "::warning::Sem ANDROID_KEYSTORE_BASE64 nos secrets - os artefatos vão sair assinados com a chave de debug."
+            echo "tipo=testes" >> "$GITHUB_OUTPUT"
+            echo "::warning::Sem ANDROID_KEYSTORE_BASE64 nos secrets - os artefatos vão sair assinados com a chave de testes."
             exit 0
           fi
           echo "$KEYSTORE_BASE64" | base64 -d > android/app/upload-keystore.jks
@@ -99,10 +99,10 @@ jobs:
         run: flutter test --reporter expanded
 
       - name: Build APK
-        run: flutter build apk --release --build-name=${{ steps.versao.outputs.nome }} --build-number=${{ github.run_number }}
+        run: flutter build apk --release --build-name=${{ steps.versao.outputs.nome }} --build-number="$(git rev-list --count HEAD)"
 
       - name: Build AAB
-        run: flutter build appbundle --release --build-name=${{ steps.versao.outputs.nome }} --build-number=${{ github.run_number }}
+        run: flutter build appbundle --release --build-name=${{ steps.versao.outputs.nome }} --build-number="$(git rev-list --count HEAD)"
 
       - name: Reunir artefatos
         run: |
@@ -124,7 +124,7 @@ jobs:
             if [ "${{ steps.assinatura.outputs.tipo }}" != "release" ]; then
               echo
               echo "> [!WARNING]"
-              echo "> Assinado com a **chave de debug** - os secrets de keystore não estão configurados."
+              echo "> Assinado com a **chave de testes** - os secrets de keystore não estão configurados."
               echo "> Serve para sideload e teste, **não** para publicar na Play Store."
             fi
           } > notas.md

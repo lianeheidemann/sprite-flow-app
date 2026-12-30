@@ -41,7 +41,7 @@ Para publicar, abra *Actions → Release → Run workflow* e informe a versão *
 
 ### Assinatura
 
-Sem uma chave própria, os arquivos saem com a chave de debug: servem para instalar no celular, mas não para a Play Store. Para usar a sua:
+Sem uma chave própria, os arquivos saem com a chave de testes do repositório: cada versão instala por cima da anterior, mas não serve para a Play Store. Para usar a sua:
 
 1. Gere a chave e guarde uma cópia fora do repositório. Sem ela, não é possível atualizar o app na Play Store.
 

@@ -9,8 +9,8 @@ plugins {
 
 // Assinatura de release: lida de android/key.properties, que nunca é
 // versionado (veja android/.gitignore). No CI o workflow de Release escreve
-// esse arquivo a partir dos secrets. Sem ele, o build cai na chave de debug —
-// instalável por sideload, mas não publicável.
+// esse arquivo a partir dos secrets. Sem ele, o build usa a chave de
+// testes do repositório — instalável por sideload, mas não publicável.
 val keystorePropertiesFile = rootProject.file("key.properties")
 val keystoreProperties = Properties().apply {
     if (keystorePropertiesFile.exists()) {
@@ -45,6 +45,16 @@ android {
     }
 
     signingConfigs {
+        // Chave fixa de testes, versionada de propósito: com a mesma chave em
+        // toda máquina, um APK instala por cima do outro. Não é segredo e não
+        // serve para a Play Store.
+        getByName("debug") {
+            storeFile = file("test-signing.jks")
+            storeType = "pkcs12"
+            storePassword = "android"
+            keyAlias = "spriteflow-test"
+            keyPassword = "android"
+        }
         if (hasReleaseKeystore) {
             create("release") {
                 keyAlias = keystoreProperties.getProperty("keyAlias")

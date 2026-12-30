@@ -74,4 +74,4 @@ keyAlias=upload
 keyPassword=...
 ```
 
-Sem esse arquivo, o app é assinado com a chave de debug.
+Sem esse arquivo, o app usa a chave de testes do repositório (`android/app/test-signing.jks`).
