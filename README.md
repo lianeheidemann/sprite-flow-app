@@ -1,5 +1,8 @@
 # SpriteFlow
 
+[![Release](https://github.com/lianeheidemann/sprite-flow-app-v2/actions/workflows/release.yml/badge.svg)](https://github.com/lianeheidemann/sprite-flow-app-v2/actions/workflows/release.yml)
+[![CI](https://github.com/lianeheidemann/sprite-flow-app-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/lianeheidemann/sprite-flow-app-v2/actions/workflows/ci.yml)
+
 App Flutter que transforma sprite sheets em animações. Esta é a segunda versão, com interface nova e ainda em desenvolvimento.
 
 Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04qLjZZJda3atwFol/SpriteFlow-%E2%80%94-UI-Edit%C3%A1vel)
