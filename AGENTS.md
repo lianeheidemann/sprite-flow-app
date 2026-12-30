@@ -20,7 +20,7 @@ As interfaces são **sempre minimalistas, modernas e intuitivas, com o mínimo d
 2. **Use os tokens** de `code/lib/core/theme/`. Não escreva cor, tamanho de fonte, espaçamento ou raio direto na tela. Se faltar um valor, crie o token.
 3. **Use os componentes `Sf*`** de `code/lib/core/widgets/`. Crie um novo só quando nenhum servir, na mesma pasta.
 4. **Todo texto visível** fica em `code/lib/core/l10n/`, em português e inglês. Botão só com ícone precisa de `tooltip`.
-5. **Teste em larguras de 320, 360 e 425**, nos temas escuro e claro, e em 320 com a interface a 120%. Nada pode ser cortado.
+5. **Teste em larguras de 320, 360 e 425**, e em 320 com a interface a 120%. Nada pode ser cortado.
 6. **Nas capturas das telas**, use a folha `assets/sprites/sprite-1-svg-motion-gallery-v1 .png`. A ferramenta em `code/tool/screenshots/` já a usa.
 7. **Antes do commit**, siga "Antes de enviar" em [`code/README.md`](code/README.md#antes-de-enviar).
 
@@ -33,10 +33,13 @@ As interfaces são **sempre minimalistas, modernas e intuitivas, com o mínimo d
 
 As medidas abaixo são em pixels lógicos, para uma tela de **425 de largura**. Valores com **≈** foram medidos nas imagens e ainda não têm token.
 
-As imagens são anteriores a duas decisões, que valem sobre elas:
+As imagens são anteriores a estas decisões, que valem sobre elas:
 
-- não existe ícone de compartilhar;
-- as setas de voltar e ir ficam no canto superior direito.
+- não existem os ícones de compartilhar e de tema;
+- as setas de voltar e ir ficam no canto superior direito;
+- a grade não mostra o nome do arquivo nem os botões `−` e `+` nas bordas da prévia;
+- a prévia da grade tem cantos retos;
+- "Espaçamento" altera o vão entre os quadros.
 
 ## Fonte
 
@@ -54,7 +57,7 @@ As imagens são anteriores a duas decisões, que valem sobre elas:
 
 ## Cores
 
-Tema escuro, o padrão. Tokens em `app_colors.dart`; na tela, use `colorScheme` ou `context.sf`.
+O app tem **só o tema escuro**. Tokens em `app_colors.dart`; na tela, use `colorScheme` ou `context.sf`.
 
 | Uso | Token | Cor |
 | --- | --- | --- |
@@ -76,8 +79,6 @@ Tema escuro, o padrão. Tokens em `app_colors.dart`; na tela, use `colorScheme` 
 | Linha do tempo: trilho e botão | `scrubTrack`, `scrubThumb` | `#303747`, `#777777` |
 | Alça do painel inferior | `panelHandle` | `#5B6986` |
 | Fundo xadrez (transparência) | `checkerDark`, `checkerLight` | `#454545`, `#555555` |
-
-O tema claro é provisório: ainda não tem desenho próprio. Use sempre os tokens, para que ele funcione sem mexer nas telas.
 
 ## Espaçamento
 
@@ -115,9 +116,13 @@ Toda borda tem **1 px**. Não use sombra: a separação vem da cor de fundo e da
 | Botão principal | 34 de altura | `buttonHeight` |
 | Botão secundário | 30 de altura | `secondaryButtonHeight` |
 | Contador: botões − e + | 38 × 23 | `stepperButtonWidth`, `controlHeight` |
-| Contador: valor | 92 × 23, ou a largura disponível | `stepperValueWidth` |
+| Contador: valor | 92 × 23, ou a largura disponível, com mínimo de 40 | `stepperValueWidth`, `stepperValueMinWidth` |
 | Aba | 29 de altura | `tabHeight` |
-| Chip | 17 de altura | `chipHeight` |
+| Chip informativo e pílula | 17 de altura | `chipHeight` |
+| Chip de escolha | 34 de altura | `buttonHeight` |
+| Campo só com números | 92 de largura; 72 para `%` | `numberFieldWidth`, `percentFieldWidth` |
+| Miniatura do resumo, em Exportar | 64 × 64 | `exportThumbSize` |
+| Área da imagem, em Pré-visualizar | 230 de altura | `previewHeight` |
 | Chave | 48 × 23 | em `SfToggle` |
 | Controle deslizante | trilho de 3, botão de 16 | em `SfSliderRow` |
 
@@ -146,6 +151,7 @@ Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Contin
 | Painel inferior | `SfBottomPanel` | preso ao rodapé; a alça recolhe e abre |
 | Tela sem conteúdo | `SfEmptyState` | uma frase curta e um botão |
 | Fundo xadrez | `SfCheckerboard` | indica transparência |
+| Marca d'água | `SfWatermark` | logo ao fundo, só na tela de importar |
 | Campo de texto | `SfTextField` | borda `outline`; `primary` ao digitar |
 
 Os ícones vêm do pacote `lucide_icons_flutter`.
@@ -200,6 +206,10 @@ A tela tem duas áreas, que **nunca se sobrepõem**:
 - Se o conteúdo não couber, ele **rola dentro do painel**. A barra de abas continua sempre visível.
 - Em telas baixas, a área da imagem diminui antes que o painel fique pequeno demais para usar.
 
+## Ícone do aplicativo
+
+A asa de `assets/icon/spriteflow-app-icon-v2-night.png`, **transparente e vazada**: não acrescente fundo. É a mesma imagem do logo na barra superior. Os tamanhos do Android ficam em `code/android/app/src/main/res/mipmap-*/ic_launcher.png`.
+
 ## Navegação
 
 - **Fluxo:** importar → grade → editor → exportar → pré-visualizar. A exportação vem **antes** da pré-visualização, que é onde o arquivo é aprovado e salvo.
@@ -210,10 +220,10 @@ A tela tem duas áreas, que **nunca se sobrepõem**:
 
 | Tela | Ações na barra |
 | --- | --- |
-| Importar e grade | configurações, idioma e tema |
+| Importar e grade | configurações e idioma |
 | Editor | configurações e baixar |
 | Exportar e pré-visualizar | configurações |
-| Configurações | idioma e tema |
+| Configurações | idioma |
 
 ## A ajustar
 

@@ -25,7 +25,7 @@ flutter run
 3. **Recorte:** ao tocar em "Editar frames", cada quadro vira um PNG com a transparência preservada. Se algum sprite passa da sua célula, o quadro ganha uma folga e leva só o sprite dela, sem pedaços dos vizinhos.
 4. **Editar:** o usuário reproduz a animação, muda a ordem dos quadros, move cada um e alinha todos pelos pixels visíveis. Os ajustes ficam separados do recorte, que nunca muda.
 5. **Exportar:** o usuário escolhe formato, escala e nome. O arquivo é gerado enquanto ele confere a pré-visualização, e salvo quando ele aprova.
-6. **Configurações:** o tamanho da interface vale para o app inteiro e continua guardado depois de fechar.
+6. **Configurações:** o tamanho da interface vale para o app inteiro e continua guardado depois de fechar. O idioma, trocado no ícone de globo, ainda não: o app sempre abre em português.
 
 ## Estrutura
 
@@ -33,8 +33,12 @@ flutter run
 lib/
 ├── app.dart   configuração geral do app
 ├── core/      tema, rotas, textos e componentes visuais (prefixo Sf)
-└── features/  uma pasta por tela: import, grid, editor, export e settings
+└── features/  uma pasta por etapa: import, grid, editor, export e settings
+test/          testes automáticos
+tool/          geração das capturas de tela
 ```
+
+A pré-visualização fica em `export`, junto da tela de exportar.
 
 Cada tela é separada em até três camadas:
 
@@ -60,10 +64,10 @@ Se alterou os textos em `lib/core/l10n/*.arb`, rode também `flutter gen-l10n` e
 
 | Comando | O que faz |
 | --- | --- |
-| `flutter test test/render_screens.dart` | compara as telas com as referências do Figma, em `test/goldens/` |
-| `flutter test tool/screenshots --update-goldens` | atualiza as capturas do README principal |
+| `flutter test tool/screenshots --update-goldens` | atualiza as capturas do README principal. Rode quando mudar uma tela |
+| `flutter test test/render_screens.dart` | compara as telas com as imagens de `test/goldens/` |
 
-As referências são geradas no Windows e podem acusar diferença em outros sistemas. Por isso essa comparação fica fora do CI. Para atualizá-las, acrescente `--update-goldens`.
+As imagens de `test/goldens/` são geradas no Windows e podem acusar diferença em outros sistemas. Por isso essa comparação fica fora do CI. Elas estão **desatualizadas**: são de antes do editor, da exportação e das configurações. Para refazê-las, acrescente `--update-goldens`, no Windows.
 
 ## Assinatura local
 

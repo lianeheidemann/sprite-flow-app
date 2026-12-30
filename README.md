@@ -3,11 +3,13 @@
 [![Release](https://github.com/lianeheidemann/sprite-flow-app-v2/actions/workflows/release.yml/badge.svg)](https://github.com/lianeheidemann/sprite-flow-app-v2/actions/workflows/release.yml)
 [![CI](https://github.com/lianeheidemann/sprite-flow-app-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/lianeheidemann/sprite-flow-app-v2/actions/workflows/ci.yml)
 
-App Flutter que transforma sprite sheets em animações. Esta é a segunda versão, com interface nova e ainda em desenvolvimento.
+App Flutter para Android que transforma sprite sheets em animações. Esta é a segunda versão, com interface nova, só no tema escuro, em português e inglês.
+
+Para instalar, baixe o APK mais recente em [Releases](https://github.com/lianeheidemann/sprite-flow-app-v2/releases).
 
 Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04qLjZZJda3atwFol/SpriteFlow-%E2%80%94-UI-Edit%C3%A1vel)
 
-## Situação
+## O que o app faz
 
 | Etapa | Estado |
 | --- | --- |
@@ -15,6 +17,7 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 | Dividir em quadros, com grade automática ou manual | pronto |
 | Editar: reproduzir, reordenar, mover e alinhar | pronto |
 | Exportar em GIF, APNG, WebP, sprite sheet ou PNG (ZIP) | pronto |
+| Pré-visualizar antes de salvar | pronto |
 | Configurações: tamanho da interface | pronto |
 
 ## Interface
@@ -40,6 +43,7 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 | `assets/sprites/` | sprite sheets para testar o app |
 | `assets/icon/` | ícones do aplicativo; o do Android usa `spriteflow-app-icon-v2-night.png`, sem fundo |
 | `docs/screenshots/` | capturas usadas neste README |
+| `docs/referencias/` | imagens que orientam o padrão visual |
 | `.github/workflows/` | automações descritas abaixo |
 
 ## Automações
@@ -48,9 +52,9 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 | --- | --- | --- |
 | **CI** | push em qualquer branch e pull requests de forks | verifica formatação, análise, traduções e testes |
 | **APK de teste** | push na `main`, ou manualmente | APK em *Artifacts*, por 30 dias |
-| **Release** | tag `v*`, ou manualmente | APK e AAB publicados em *Releases* |
+| **Release** | tag `v*`, ou manualmente | repete a análise e os testes e publica APK e AAB em *Releases* |
 
-Para publicar, abra *Actions → Release → Run workflow* e informe a versão **sem o "v"**, por exemplo `0.1.6`.
+Para publicar, abra *Actions → Release → Run workflow* e informe a versão **sem o "v"**, por exemplo `1.0.0`.
 
 ### Assinatura
 
