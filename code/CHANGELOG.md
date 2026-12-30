@@ -79,7 +79,8 @@ O que muda para quem usa o app, da versão mais nova para a mais antiga. O forma
 
 - Primeira versão: importar a sprite sheet, detectar a grade e recortar os quadros.
 
-[2.1.0]: https://github.com/lianeheidemann/sprite-flow-app/compare/v2.0.0...develop
+[2.1.0]: https://github.com/lianeheidemann/sprite-flow-app/compare/v2.0.2...develop
+[2.0.2]: https://github.com/lianeheidemann/sprite-flow-app/releases/tag/v2.0.2
 [2.0.0]: https://github.com/lianeheidemann/sprite-flow-app/releases/tag/v2.0.0
 [0.1.9]: https://github.com/lianeheidemann/sprite-flow-app/releases/tag/v0.1.9
 [0.1.8]: https://github.com/lianeheidemann/sprite-flow-app/releases/tag/v0.1.8
