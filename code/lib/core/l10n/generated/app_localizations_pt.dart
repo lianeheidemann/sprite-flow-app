@@ -37,12 +37,6 @@ class AppL10nPt extends AppL10n {
   String get a11yDownload => 'Baixar';
 
   @override
-  String get a11yThemeToLight => 'Mudar para o tema claro';
-
-  @override
-  String get a11yThemeToDark => 'Mudar para o tema escuro';
-
-  @override
   String get a11yBack => 'Voltar para a tela anterior';
 
   @override

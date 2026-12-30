@@ -7,12 +7,11 @@ import '../l10n/generated/app_localizations.dart';
 import '../l10n/locale_controller.dart';
 import '../router/app_router.dart';
 import '../theme/app_dimens.dart';
-import '../theme/theme_controller.dart';
 
-/// Ações da AppBar. O Figma varia o conjunto por tela: importar e grade mostram
-/// as três primeiras; o editor mostra configurações e download; exportar e
+/// Ações da AppBar. O conjunto varia por tela: importar e grade mostram
+/// as duas primeiras; o editor mostra configurações e download; exportar e
 /// pré-visualização mostram só configurações.
-enum SfAppBarAction { settings, language, theme, download }
+enum SfAppBarAction { settings, language, download }
 
 /// AppBar do SpriteFlow: logo + "SpriteFlow" à esquerda; à direita, as ações e,
 /// no canto, as setas de voltar e avançar no fluxo.
@@ -21,11 +20,7 @@ enum SfAppBarAction { settings, language, theme, download }
 class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
   const SfAppBar({
     super.key,
-    this.actions = const [
-      SfAppBarAction.settings,
-      SfAppBarAction.language,
-      SfAppBarAction.theme,
-    ],
+    this.actions = const [SfAppBarAction.settings, SfAppBarAction.language],
     this.showForward = false,
     this.onForward,
   });
@@ -115,8 +110,6 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
         context.pushNamed(AppRoute.settings.routeName);
       case SfAppBarAction.language:
         ref.read(localeControllerProvider.notifier).next();
-      case SfAppBarAction.theme:
-        ref.read(themeControllerProvider.notifier).toggle();
       case SfAppBarAction.download:
         context.goNamed(AppRoute.export.routeName);
     }
@@ -140,16 +133,15 @@ final _actionStyle = IconButton.styleFrom(
   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
 );
 
-class _SfAppBarButton extends ConsumerWidget {
+class _SfAppBarButton extends StatelessWidget {
   const _SfAppBarButton({required this.action, required this.onPressed});
 
   final SfAppBarAction action;
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
-    final isDark = ref.watch(themeControllerProvider) == ThemeMode.dark;
 
     final (IconData icon, String tooltip) = switch (action) {
       SfAppBarAction.settings => (LucideIcons.settings, l10n.a11ySettings),
@@ -158,10 +150,6 @@ class _SfAppBarButton extends ConsumerWidget {
         LucideIcons.arrowDownToLine,
         l10n.a11yDownload,
       ),
-      SfAppBarAction.theme =>
-        isDark
-            ? (LucideIcons.sun, l10n.a11yThemeToLight)
-            : (LucideIcons.moon, l10n.a11yThemeToDark),
     };
 
     return IconButton(

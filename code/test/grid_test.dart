@@ -248,10 +248,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: 'largura $largura');
 
-      final tema = tester.getCenter(find.byIcon(LucideIcons.sun)).dx;
+      final idioma = tester.getCenter(find.byIcon(LucideIcons.globe)).dx;
       final voltar = tester.getCenter(find.byIcon(LucideIcons.chevronLeft)).dx;
       final ir = tester.getCenter(find.byIcon(LucideIcons.chevronRight)).dx;
-      expect(tema < voltar && voltar < ir && ir < largura, isTrue);
+      expect(idioma < voltar && voltar < ir && ir < largura, isTrue);
       expect(
         tester.getTopRight(find.text('SpriteFlow')).dx,
         lessThan(tester.getTopLeft(find.byIcon(LucideIcons.settings)).dx),

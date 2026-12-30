@@ -37,12 +37,6 @@ class AppL10nEn extends AppL10n {
   String get a11yDownload => 'Download';
 
   @override
-  String get a11yThemeToLight => 'Switch to light theme';
-
-  @override
-  String get a11yThemeToDark => 'Switch to dark theme';
-
-  @override
   String get a11yBack => 'Back to previous screen';
 
   @override

@@ -6,7 +6,6 @@ import 'core/l10n/locale_controller.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/interface_scale.dart';
-import 'core/theme/theme_controller.dart';
 
 class SpriteFlowApp extends ConsumerWidget {
   const SpriteFlowApp({super.key});
@@ -16,9 +15,7 @@ class SpriteFlowApp extends ConsumerWidget {
     return MaterialApp.router(
       onGenerateTitle: (context) => AppL10n.of(context).appTitle,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: ref.watch(themeControllerProvider),
+      theme: AppTheme.dark,
       locale: ref.watch(localeControllerProvider),
       localizationsDelegates: AppL10n.localizationsDelegates,
       supportedLocales: AppL10n.supportedLocales,

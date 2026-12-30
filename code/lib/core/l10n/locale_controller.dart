@@ -12,15 +12,14 @@ const defaultLocale = Locale('pt');
 /// Idioma ativo.
 ///
 /// Adicionar um idioma é adicionar um ARB em `lib/core/l10n`; nada aqui muda.
-/// A persistência entre sessões entra na ETAPA 6.
+/// A escolha vale só enquanto o app está aberto.
 class LocaleController extends Notifier<Locale> {
   @override
   Locale build() => defaultLocale;
 
   void set(Locale locale) => state = locale;
 
-  /// Avança para o próximo idioma — comportamento do ícone de globo enquanto
-  /// não existe a tela de configurações.
+  /// Avança para o próximo idioma — comportamento do ícone de globo.
   void next() {
     final locales = AppL10n.supportedLocales;
     final i = locales.indexOf(state);

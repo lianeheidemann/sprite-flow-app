@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:spriteflow/app.dart';
 import 'package:spriteflow/core/router/app_router.dart';
-import 'package:spriteflow/core/theme/theme_controller.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/editor/presentation/editor_controller.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/frame_strip.dart';
@@ -209,31 +208,25 @@ void main() {
       Size(800, 360),
     ]) {
       testWidgets('$size: as áreas nunca se sobrepõem', (tester) async {
-        final container = await pumpEditor(tester, size: size, frames: 120);
-        for (final tema in ThemeMode.values.skip(1)) {
-          if (container.read(themeControllerProvider) != tema) {
-            container.read(themeControllerProvider.notifier).toggle();
-          }
+        await pumpEditor(tester, size: size, frames: 120);
+        Rect? upper;
+        for (final aba in ['Mover', 'Alinhar']) {
+          final tab = find.text(aba);
+          await tester.ensureVisible(tab);
+          await tester.tap(tab);
           await tester.pumpAndSettle();
-          Rect? upper;
-          for (final aba in ['Mover', 'Alinhar']) {
-            final tab = find.text(aba);
-            await tester.ensureVisible(tab);
-            await tester.tap(tab);
-            await tester.pumpAndSettle();
-            expect(tester.takeException(), isNull);
+          expect(tester.takeException(), isNull);
 
-            final top = tester
-                .getRect(find.byType(PlaybackCard))
-                .expandToInclude(tester.getRect(find.byType(FrameStrip)));
-            final panel = tester.getRect(find.byType(SfBottomPanel));
-            final tabs = tester.getRect(find.byType(SfSegmentedTabs));
-            expect(panel.top, greaterThanOrEqualTo(top.bottom + 8));
-            expect(panel.bottom, lessThanOrEqualTo(tabs.top));
-            // Trocar de aba não mexe na área de cima.
-            upper ??= top;
-            expect(top, upper);
-          }
+          final top = tester
+              .getRect(find.byType(PlaybackCard))
+              .expandToInclude(tester.getRect(find.byType(FrameStrip)));
+          final panel = tester.getRect(find.byType(SfBottomPanel));
+          final tabs = tester.getRect(find.byType(SfSegmentedTabs));
+          expect(panel.top, greaterThanOrEqualTo(top.bottom + 8));
+          expect(panel.bottom, lessThanOrEqualTo(tabs.top));
+          // Trocar de aba não mexe na área de cima.
+          upper ??= top;
+          expect(top, upper);
         }
         if (size.height > size.width) {
           expect(

@@ -5,7 +5,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:spriteflow/app.dart';
 import 'package:spriteflow/core/l10n/locale_controller.dart';
 import 'package:spriteflow/core/router/app_router.dart';
-import 'package:spriteflow/core/theme/theme_controller.dart';
 
 import 'helpers/editor_frames.dart';
 
@@ -75,17 +74,20 @@ void main() {
     }
   });
 
-  testWidgets('o ícone de sol alterna o tema', (tester) async {
+  testWidgets('o app é escuro mesmo com o celular no modo claro', (
+    tester,
+  ) async {
+    tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
+    addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
     final container = await pumpApp(tester);
 
-    expect(container.read(themeControllerProvider), ThemeMode.dark);
-
-    await tester.tap(find.byIcon(LucideIcons.sun));
-    await tester.pumpAndSettle();
-
-    expect(container.read(themeControllerProvider), ThemeMode.light);
-    // No tema claro o ícone vira lua, para voltar ao escuro.
-    expect(find.byIcon(LucideIcons.moon), findsOneWidget);
+    for (final rota in AppRoute.values) {
+      container.read(routerProvider).go(rota.path);
+      await tester.pumpAndSettle();
+      final tema = Theme.of(tester.element(find.byType(Scaffold).last));
+      expect(tema.brightness, Brightness.dark, reason: rota.name);
+      expect(find.byIcon(LucideIcons.sun), findsNothing, reason: rota.name);
+    }
   });
 
   testWidgets('o ícone de globo troca o idioma e os textos acompanham', (

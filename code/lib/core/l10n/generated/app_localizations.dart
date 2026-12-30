@@ -151,18 +151,6 @@ abstract class AppL10n {
   /// **'Baixar'**
   String get a11yDownload;
 
-  /// No description provided for @a11yThemeToLight.
-  ///
-  /// In pt, this message translates to:
-  /// **'Mudar para o tema claro'**
-  String get a11yThemeToLight;
-
-  /// No description provided for @a11yThemeToDark.
-  ///
-  /// In pt, this message translates to:
-  /// **'Mudar para o tema escuro'**
-  String get a11yThemeToDark;
-
   /// No description provided for @a11yBack.
   ///
   /// In pt, this message translates to:

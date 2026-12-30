@@ -2,8 +2,7 @@ import 'package:flutter/material.dart';
 
 /// Cores do SpriteFlow que não cabem no [ColorScheme] do Material.
 ///
-/// Ficam no tema (e não em constantes globais) para que a troca escuro/claro
-/// seja só uma questão de registrar outra instância desta extensão.
+/// Ficam no tema, ao lado das cores do Material, e chegam por `context.sf`.
 @immutable
 class SfColors extends ThemeExtension<SfColors> {
   const SfColors({

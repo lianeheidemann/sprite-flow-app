@@ -14,7 +14,7 @@ class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const SfScaffold(
-      actions: [SfAppBarAction.language, SfAppBarAction.theme],
+      actions: [SfAppBarAction.language],
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(
           horizontal: AppDimens.gutter,

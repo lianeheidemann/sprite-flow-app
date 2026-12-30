@@ -7,7 +7,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:spriteflow/app.dart';
 import 'package:spriteflow/core/router/app_router.dart';
-import 'package:spriteflow/core/theme/theme_controller.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/editor/presentation/editor_controller.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart';
@@ -262,24 +261,18 @@ void main() {
   });
 
   for (final width in [320.0, 360.0, 425.0]) {
-    for (final mode in [ThemeMode.dark, ThemeMode.light]) {
-      testWidgets('nada é cortado em $width, tema ${mode.name}', (
-        tester,
-      ) async {
-        final container = await _pump(tester, size: Size(width, 640));
-        container.read(themeControllerProvider.notifier).set(mode);
-        await tester.pumpAndSettle();
-        await tester.ensureVisible(find.text('Custom'));
-        await tester.tap(find.text('Custom'));
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-        // O botão fica sempre à vista.
-        expect(find.byType(SfPrimaryButton).hitTestable(), findsOneWidget);
+    testWidgets('nada é cortado em $width', (tester) async {
+      final container = await _pump(tester, size: Size(width, 640));
+      await tester.ensureVisible(find.text('Custom'));
+      await tester.tap(find.text('Custom'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      // O botão fica sempre à vista.
+      expect(find.byType(SfPrimaryButton).hitTestable(), findsOneWidget);
 
-        container.read(routerProvider).go(AppRoute.preview.path);
-        await tester.pumpAndSettle();
-        expect(tester.takeException(), isNull);
-      });
-    }
+      container.read(routerProvider).go(AppRoute.preview.path);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
   }
 }
