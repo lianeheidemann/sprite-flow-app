@@ -1,10 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../../import/presentation/import_controller.dart';
-import '../data/image_sprite_slicer.dart';
-import '../domain/slice_spec.dart';
-import '../domain/sprite_slicer.dart';
-import 'grid_controller.dart';
+import 'package:spriteflow/features/grid/data/image_sprite_slicer.dart';
+import 'package:spriteflow/features/grid/domain/slice_spec.dart';
+import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
+import 'package:spriteflow/features/grid/presentation/grid_controller.dart';
+import 'package:spriteflow/features/import/presentation/import_controller.dart';
 
 /// Quem recorta a folha. Os testes de tela trocam por um dublê, para não
 /// depender de uma imagem real.

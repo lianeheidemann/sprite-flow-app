@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../../grid/presentation/frames_controller.dart';
-import '../domain/editor_frame.dart';
-import '../domain/frame_alignment.dart';
-import '../domain/playback_clock.dart';
+import 'package:spriteflow/features/editor/domain/editor_frame.dart';
+import 'package:spriteflow/features/editor/domain/frame_alignment.dart';
+import 'package:spriteflow/features/editor/domain/playback_clock.dart';
+import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
+import 'package:spriteflow/features/grid/presentation/frames_controller.dart';
 
 @immutable
 class EditorState {
@@ -68,7 +68,7 @@ class EditorController extends Notifier<EditorState> {
     final sources = ref.watch(framesControllerProvider.select((f) => f.value));
     return EditorState(
       frames: [
-        for (final source in sources ?? const [])
+        for (final source in sources ?? const <SpriteFrame>[])
           EditorFrame(id: _nextId++, source: source),
       ],
     );

@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
 
-import '../domain/content_reader.dart';
-import '../domain/slice_spec.dart';
-import '../domain/sprite_cut.dart';
-import '../domain/sprite_slicer.dart';
+import 'package:spriteflow/features/grid/domain/content_reader.dart';
+import 'package:spriteflow/features/grid/domain/slice_spec.dart';
+import 'package:spriteflow/features/grid/domain/sprite_cut.dart';
+import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
 
 /// Recorta a folha com o pacote `image`, em Dart puro.
 ///

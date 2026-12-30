@@ -25,6 +25,20 @@ As interfaces são **sempre minimalistas, modernas e intuitivas, com o mínimo d
 7. **Antes do commit**, siga "Antes de enviar" em [`code/README.md`](code/README.md#antes-de-enviar).
 8. **Trabalhe só na branch `develop`.** A `main` recebe as mudanças quando a responsável pelo projeto pedir.
 
+## Versão
+
+O número fica em `version`, no [`code/pubspec.yaml`](code/pubspec.yaml), e segue o versionamento semântico:
+
+| Mudança | Exemplo |
+| --- | --- |
+| Correção, sem novidade | 2.1.0 → 2.1.1 |
+| Função ou opção nova | 2.1.1 → 2.2.0 |
+| Mudança grande, que altera o jeito de usar o app | 2.2.0 → 3.0.0 |
+
+- Toda mudança que a pessoa percebe entra no [`code/CHANGELOG.md`](code/CHANGELOG.md), no mesmo commit, na versão marcada como "Não publicada".
+- Suba o número na primeira mudança depois de uma publicação.
+- Ao publicar, troque "Não publicada" pela data. O workflow **Release** usa essa versão quando o campo fica vazio.
+
 ## Referências visuais
 
 | Imagem | Mostra |

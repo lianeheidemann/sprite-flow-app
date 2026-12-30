@@ -3,10 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../l10n/generated/app_localizations.dart';
-import '../l10n/locale_controller.dart';
-import '../router/app_router.dart';
-import '../theme/app_dimens.dart';
+import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/core/l10n/locale_controller.dart';
+import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
 
 /// Ações da AppBar. O conjunto varia por tela: importar e grade mostram
 /// as duas primeiras; o editor mostra configurações e download; exportar e

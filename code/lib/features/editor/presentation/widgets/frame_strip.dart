@@ -3,14 +3,13 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-
-import '../../../../core/l10n/generated/app_localizations.dart';
-import '../../../../core/theme/app_dimens.dart';
-import '../../../../core/theme/sf_colors.dart';
-import '../../../../core/widgets/widgets.dart';
-import '../../../grid/domain/sprite_slicer.dart';
-import '../../domain/editor_frame.dart';
-import 'frame_view.dart';
+import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
+import 'package:spriteflow/core/widgets/widgets.dart';
+import 'package:spriteflow/features/editor/domain/editor_frame.dart';
+import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart';
+import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
 
 /// As miniaturas, na ordem da animação, e as ações sobre a selecionada.
 class FrameStrip extends StatefulWidget {

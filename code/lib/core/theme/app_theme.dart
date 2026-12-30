@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'app_colors.dart';
-import 'app_dimens.dart';
-import 'app_typography.dart';
-import 'sf_colors.dart';
+import 'package:spriteflow/core/theme/app_colors.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/app_typography.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
 
 abstract final class AppTheme {
   /// Tema escuro, o único do app.

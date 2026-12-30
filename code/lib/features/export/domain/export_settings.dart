@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
-import '../../editor/domain/editor_frame.dart';
+import 'package:spriteflow/features/editor/domain/editor_frame.dart';
 
 /// Os formatos de saída, na ordem em que aparecem na tela.
 enum ExportFormat {

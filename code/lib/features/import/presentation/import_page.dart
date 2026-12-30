@@ -3,14 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/router/app_router.dart';
-import '../../../core/theme/app_dimens.dart';
-import '../../../core/theme/sf_colors.dart';
-import '../../../core/widgets/widgets.dart';
-import '../domain/sprite_sheet.dart';
-import 'import_controller.dart';
-import 'widgets/add_image_target.dart';
+import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
+import 'package:spriteflow/core/widgets/widgets.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
+import 'package:spriteflow/features/import/presentation/import_controller.dart';
+import 'package:spriteflow/features/import/presentation/widgets/add_image_target.dart';
 
 /// ETAPA 1 — escolher a sprite sheet e conferir antes de seguir.
 class ImportPage extends ConsumerWidget {

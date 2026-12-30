@@ -1,9 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-
-import '../../../import/domain/sprite_sheet.dart';
-import '../../domain/slice_spec.dart';
+import 'package:spriteflow/features/grid/domain/slice_spec.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
 
 /// Preview da folha com as linhas da grade por cima.
 class GridPreview extends StatelessWidget {

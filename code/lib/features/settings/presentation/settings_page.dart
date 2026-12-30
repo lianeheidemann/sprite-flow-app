@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/theme/app_dimens.dart';
-import '../../../core/theme/interface_scale.dart';
-import '../../../core/widgets/widgets.dart';
+import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/interface_scale.dart';
+import 'package:spriteflow/core/widgets/widgets.dart';
 
 /// ETAPA 6 — preferências do app.
 class SettingsPage extends StatelessWidget {

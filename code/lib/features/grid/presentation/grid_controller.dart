@@ -1,12 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-import '../../import/domain/sprite_sheet.dart';
-import '../../import/presentation/import_controller.dart';
-import '../data/sheet_pixels_reader.dart';
-import '../domain/grid_detector.dart';
-import '../domain/slice_spec.dart';
-import '../domain/sprite_cut.dart';
+import 'package:spriteflow/features/grid/data/sheet_pixels_reader.dart';
+import 'package:spriteflow/features/grid/domain/grid_detector.dart';
+import 'package:spriteflow/features/grid/domain/slice_spec.dart';
+import 'package:spriteflow/features/grid/domain/sprite_cut.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
+import 'package:spriteflow/features/import/presentation/import_controller.dart';
 
 /// Lê os pixels de uma folha. Trocável nos testes.
 typedef SheetPixelsReader = Future<SheetPixels> Function(Uint8List bytes);

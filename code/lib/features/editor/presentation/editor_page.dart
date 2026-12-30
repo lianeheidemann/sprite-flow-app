@@ -6,18 +6,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/router/app_router.dart';
-import '../../../core/theme/app_dimens.dart';
-import '../../../core/widgets/widgets.dart';
-import '../domain/playback_clock.dart';
-import 'editor_controller.dart';
-import 'frame_images.dart';
-import 'widgets/align_panel.dart';
-import 'widgets/frame_strip.dart';
-import 'widgets/move_panel.dart';
-import 'widgets/no_frames.dart';
-import 'widgets/playback_card.dart';
+import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/widgets/widgets.dart';
+import 'package:spriteflow/features/editor/domain/playback_clock.dart';
+import 'package:spriteflow/features/editor/presentation/editor_controller.dart';
+import 'package:spriteflow/features/editor/presentation/frame_images.dart';
+import 'package:spriteflow/features/editor/presentation/widgets/align_panel.dart';
+import 'package:spriteflow/features/editor/presentation/widgets/frame_strip.dart';
+import 'package:spriteflow/features/editor/presentation/widgets/move_panel.dart';
+import 'package:spriteflow/features/editor/presentation/widgets/no_frames.dart';
+import 'package:spriteflow/features/editor/presentation/widgets/playback_card.dart';
 
 /// ETAPA 3 — editar os quadros.
 class EditorPage extends ConsumerWidget {

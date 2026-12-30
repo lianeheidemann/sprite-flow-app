@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../theme/app_dimens.dart';
-import '../theme/sf_colors.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
 
 /// Campo de texto — usado no nome do arquivo da exportação, com o sufixo da
 /// extensão alinhado à direita.

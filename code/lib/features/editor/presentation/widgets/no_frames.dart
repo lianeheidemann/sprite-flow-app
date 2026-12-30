@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/l10n/generated/app_localizations.dart';
-import '../../../../core/router/app_router.dart';
-import '../../../../core/widgets/widgets.dart';
-import '../../../import/presentation/import_controller.dart';
+import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/widgets/widgets.dart';
+import 'package:spriteflow/features/import/presentation/import_controller.dart';
 
 /// Sem quadros para mostrar: leva à etapa que falta.
 class NoFrames extends ConsumerWidget {

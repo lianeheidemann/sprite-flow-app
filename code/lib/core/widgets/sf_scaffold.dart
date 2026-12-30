@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../router/app_router.dart';
-import 'sf_app_bar.dart';
+import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/widgets/sf_app_bar.dart';
 
 /// Scaffold padrão das telas: fundo do tema, [SfAppBar] no topo e a divisória
 /// fina que o Figma mostra acima da área segura inferior.

@@ -2,8 +2,8 @@ import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/interface_scale.dart';
+import 'package:spriteflow/core/theme/app_colors.dart';
+import 'package:spriteflow/core/theme/interface_scale.dart';
 
 /// Cores das linhas da grade: sempre há uma que contrasta com a folha.
 enum GridLineColor {

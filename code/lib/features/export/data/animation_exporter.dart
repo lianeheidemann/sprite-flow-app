@@ -4,8 +4,8 @@ import 'package:archive/archive.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
 
-import '../../editor/domain/editor_frame.dart';
-import '../domain/export_settings.dart';
+import 'package:spriteflow/features/editor/domain/editor_frame.dart';
+import 'package:spriteflow/features/export/domain/export_settings.dart';
 
 /// Tudo o que é preciso para gerar o arquivo.
 typedef ExportJob = ({

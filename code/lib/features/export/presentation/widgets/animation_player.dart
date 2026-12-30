@@ -2,12 +2,11 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-
-import '../../../../core/l10n/generated/app_localizations.dart';
-import '../../../editor/domain/playback_clock.dart';
-import '../../../editor/presentation/widgets/frame_view.dart';
-import '../../../grid/domain/sprite_slicer.dart';
-import '../../data/animation_exporter.dart';
+import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/features/editor/domain/playback_clock.dart';
+import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart';
+import 'package:spriteflow/features/export/data/animation_exporter.dart';
+import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
 
 /// A animação tocando como no arquivo. Sem repetição, para no último quadro, e
 /// um toque recomeça.

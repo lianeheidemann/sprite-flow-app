@@ -2,7 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 
-import '../domain/grid_detector.dart';
+import 'package:spriteflow/features/grid/domain/grid_detector.dart';
 
 /// Converte a folha (PNG ou JPG) em RGBA cru.
 ///

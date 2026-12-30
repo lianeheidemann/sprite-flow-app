@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import 'slice_spec.dart';
+import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 
 /// Um quadro recortado da sprite sheet.
 @immutable

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
 
 /// Card padrão: superfície, borda de 1 px, raio 12 e padding de 14.
 class SfCard extends StatelessWidget {

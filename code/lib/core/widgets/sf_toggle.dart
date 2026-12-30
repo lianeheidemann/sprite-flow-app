@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/sf_colors.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
 
 /// Switch do "Ajuste automático" — 48 x 23 no Figma.
 class SfToggle extends StatelessWidget {

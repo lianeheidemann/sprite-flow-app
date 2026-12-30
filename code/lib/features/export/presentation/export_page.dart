@@ -7,17 +7,17 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/router/app_router.dart';
-import '../../../core/theme/app_dimens.dart';
-import '../../../core/theme/sf_colors.dart';
-import '../../../core/widgets/widgets.dart';
-import '../../editor/presentation/editor_controller.dart';
-import '../../editor/presentation/frame_images.dart';
-import '../../editor/presentation/widgets/frame_view.dart';
-import '../../editor/presentation/widgets/no_frames.dart';
-import '../domain/export_settings.dart';
-import 'export_controller.dart';
+import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
+import 'package:spriteflow/core/widgets/widgets.dart';
+import 'package:spriteflow/features/editor/presentation/editor_controller.dart';
+import 'package:spriteflow/features/editor/presentation/frame_images.dart';
+import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart';
+import 'package:spriteflow/features/editor/presentation/widgets/no_frames.dart';
+import 'package:spriteflow/features/export/domain/export_settings.dart';
+import 'package:spriteflow/features/export/presentation/export_controller.dart';
 
 /// ETAPA 5 — escolher o formato, o tamanho e o nome do arquivo.
 class ExportPage extends ConsumerWidget {

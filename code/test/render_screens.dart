@@ -13,12 +13,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spriteflow/app.dart';
 import 'package:spriteflow/core/router/app_router.dart';
-import 'package:spriteflow/features/import/data/file_picker_sprite_sheet_source.dart';
-import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
-import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
 import 'package:spriteflow/features/grid/domain/grid_detector.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 import 'package:spriteflow/features/grid/presentation/grid_controller.dart';
+import 'package:spriteflow/features/import/data/file_picker_sprite_sheet_source.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
 import 'package:spriteflow/features/import/presentation/import_controller.dart';
 
 const _logo = 'assets/images/spriteflow_logo.png';

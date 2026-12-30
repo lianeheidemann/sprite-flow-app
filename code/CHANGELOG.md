@@ -1,0 +1,82 @@
+# Histórico de mudanças
+
+O que muda para quem usa o app, da versão mais nova para a mais antiga. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e os números, o [versionamento semântico](https://semver.org/lang/pt-BR/).
+
+## [2.1.0] - Não publicada
+
+### Adicionado
+
+- Ícone que troca a cor das linhas da grade: branco, preto e vermelho.
+- Ícone que troca a cor do fundo da grade, em folhas com transparência: padrão, branco e preto.
+
+### Alterado
+
+- As opções de alinhar ficam centralizadas no painel.
+- O código foi reorganizado, sem mudar as telas nem as funções.
+
+## [2.0.0] - 2026-12-30
+
+### Removido
+
+- Modo claro: o app tem só o tema escuro.
+
+## [0.1.9] - 2026-12-30
+
+### Adicionado
+
+- Exportação em GIF, APNG, WebP, sprite sheet e PNG (ZIP).
+- Pré-visualização antes de salvar o arquivo.
+- Tamanho da interface, em Configurações.
+- Importação de imagens JPG.
+- Novo ícone do aplicativo.
+
+### Alterado
+
+- A explicação do recorte por sprite fica em um ícone de ajuda.
+
+### Removido
+
+- Nome do arquivo e botões das bordas na tela da grade.
+
+## [0.1.8] - 2026-12-30
+
+### Adicionado
+
+- Editor, com reprodução, mover e alinhar.
+- Recorte por sprite, para sprites que se invadem.
+
+### Corrigido
+
+- "Espaçamento" abre o vão entre os quadros.
+- Voltar da grade sem mudá-la mantém as edições.
+- A prévia da grade tem cantos retos.
+
+## [0.1.7] - 2026-12-30
+
+### Alterado
+
+- Os APKs usam uma chave fixa de testes e podem ser instalados por cima da versão anterior.
+
+### Removido
+
+- Ícone de compartilhar.
+
+## [0.1.6] - 2026-12-30
+
+### Adicionado
+
+- Setas de voltar e ir no canto superior direito.
+
+## [0.1.5] - 2026-12-30
+
+### Adicionado
+
+- Primeira versão: importar a sprite sheet, detectar a grade e recortar os quadros.
+
+[2.1.0]: https://github.com/lianeheidemann/sprite-flow-app-v2/compare/v2.0.0...develop
+[2.0.0]: https://github.com/lianeheidemann/sprite-flow-app-v2/releases/tag/v2.0.0
+[0.1.9]: https://github.com/lianeheidemann/sprite-flow-app-v2/releases/tag/v0.1.9
+[0.1.8]: https://github.com/lianeheidemann/sprite-flow-app-v2/releases/tag/v0.1.8
+[0.1.7]: https://github.com/lianeheidemann/sprite-flow-app-v2/releases/tag/v0.1.7
+[0.1.6]: https://github.com/lianeheidemann/sprite-flow-app-v2/releases/tag/v0.1.6
+[0.1.5]: https://github.com/lianeheidemann/sprite-flow-app-v2/releases/tag/v0.1.5

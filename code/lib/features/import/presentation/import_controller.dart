@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../data/file_picker_sprite_sheet_source.dart';
-import '../domain/sprite_sheet.dart';
-import '../domain/sprite_sheet_source.dart';
+import 'package:spriteflow/features/import/data/file_picker_sprite_sheet_source.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
 
 /// De onde a tela pega a sprite sheet. Os testes sobrescrevem este provider.
 final spriteSheetSourceProvider = Provider<SpriteSheetSource>(

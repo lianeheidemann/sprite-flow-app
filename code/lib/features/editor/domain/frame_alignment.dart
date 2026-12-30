@@ -1,4 +1,4 @@
-import 'editor_frame.dart';
+import 'package:spriteflow/features/editor/domain/editor_frame.dart';
 
 /// Para onde o sprite vai dentro do quadro. Cada opção mexe em um eixo só.
 enum FrameAlignment { left, centerX, right, top, centerY, bottom }

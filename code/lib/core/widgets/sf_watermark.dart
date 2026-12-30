@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
 
 /// Marca d'água do logo no fundo da tela de importação (nó `42:597` do Figma,
 /// 354 x 338 de um frame de 425, com 7% de opacidade).

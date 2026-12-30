@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../../../core/l10n/generated/app_localizations.dart';
-import '../../../../core/theme/app_dimens.dart';
-import '../../../../core/widgets/widgets.dart';
-import '../../domain/frame_alignment.dart';
-import '../editor_controller.dart';
+import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/widgets/widgets.dart';
+import 'package:spriteflow/features/editor/domain/frame_alignment.dart';
+import 'package:spriteflow/features/editor/presentation/editor_controller.dart';
 
 /// Aba "Alinhar". Fica aceso o alinhamento em que os quadros já estão.
 class AlignPanel extends StatelessWidget {

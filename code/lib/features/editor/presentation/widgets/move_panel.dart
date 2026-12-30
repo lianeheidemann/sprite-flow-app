@@ -2,11 +2,11 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../../../core/l10n/generated/app_localizations.dart';
-import '../../../../core/theme/app_dimens.dart';
-import '../../../../core/widgets/widgets.dart';
-import '../../domain/editor_frame.dart';
-import '../editor_controller.dart';
+import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/widgets/widgets.dart';
+import 'package:spriteflow/features/editor/domain/editor_frame.dart';
+import 'package:spriteflow/features/editor/presentation/editor_controller.dart';
 
 /// Aba "Mover": posição e bordas do quadro selecionado, e só dele.
 class MovePanel extends StatelessWidget {

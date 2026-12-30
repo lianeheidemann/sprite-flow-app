@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 
-import '../../domain/editor_frame.dart';
+import 'package:spriteflow/features/editor/domain/editor_frame.dart';
 
 /// Desenha um quadro com os seus ajustes, inteiro dentro do espaço disponível.
 class FrameView extends StatelessWidget {

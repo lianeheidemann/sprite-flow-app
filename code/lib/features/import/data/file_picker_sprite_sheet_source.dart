@@ -3,8 +3,8 @@ import 'dart:ui' as ui;
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 
-import '../domain/sprite_sheet.dart';
-import '../domain/sprite_sheet_source.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
 
 /// Seletor nativo de arquivos, filtrado em PNG e JPG.
 ///

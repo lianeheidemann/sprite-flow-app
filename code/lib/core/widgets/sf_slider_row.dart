@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_dimens.dart';
-import '../theme/sf_colors.dart';
-import 'sf_glyphs.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
+import 'package:spriteflow/core/widgets/sf_glyphs.dart';
 
 /// Slider rotulado — "Margem", "Espaçamento", "Superior", ...
 ///

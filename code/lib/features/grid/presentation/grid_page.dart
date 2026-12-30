@@ -4,20 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-
-import '../../../core/l10n/generated/app_localizations.dart';
-import '../../../core/router/app_router.dart';
-import '../../../core/theme/app_dimens.dart';
-import '../../../core/theme/sf_colors.dart';
-import '../../../core/widgets/widgets.dart';
-import '../../import/domain/sprite_sheet.dart';
-import '../../import/presentation/import_controller.dart';
-import '../domain/grid_detector.dart';
-import '../domain/slice_spec.dart';
-import 'frames_controller.dart';
-import 'grid_controller.dart';
-import 'grid_colors.dart';
-import 'widgets/grid_preview.dart';
+import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
+import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
+import 'package:spriteflow/core/widgets/widgets.dart';
+import 'package:spriteflow/features/grid/domain/grid_detector.dart';
+import 'package:spriteflow/features/grid/domain/slice_spec.dart';
+import 'package:spriteflow/features/grid/presentation/frames_controller.dart';
+import 'package:spriteflow/features/grid/presentation/grid_colors.dart';
+import 'package:spriteflow/features/grid/presentation/grid_controller.dart';
+import 'package:spriteflow/features/grid/presentation/widgets/grid_preview.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
+import 'package:spriteflow/features/import/presentation/import_controller.dart';
 
 /// ETAPA 2 — definir a grade e recortar os quadros.
 class GridPage extends ConsumerWidget {

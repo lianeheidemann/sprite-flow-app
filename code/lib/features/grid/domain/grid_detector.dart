@@ -2,9 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
-import 'content_reader.dart';
-import 'slice_spec.dart';
-import 'sprite_islands.dart';
+import 'package:spriteflow/features/grid/domain/content_reader.dart';
+import 'package:spriteflow/features/grid/domain/slice_spec.dart';
+import 'package:spriteflow/features/grid/domain/sprite_islands.dart';
 
 export 'content_reader.dart' show SheetPixels, hasTransparency;
 

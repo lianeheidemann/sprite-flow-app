@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../theme/app_dimens.dart';
-import '../theme/sf_colors.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/sf_colors.dart';
 
 /// Botão primário — fundo azul sólido, usado em "Continuar", "Editar frames",
 /// "Salvar" e "Aprovar pré-visualização".

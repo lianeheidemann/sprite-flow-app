@@ -2,12 +2,12 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../features/editor/presentation/editor_page.dart';
-import '../../features/export/presentation/export_page.dart';
-import '../../features/export/presentation/preview_page.dart';
-import '../../features/grid/presentation/grid_page.dart';
-import '../../features/import/presentation/import_page.dart';
-import '../../features/settings/presentation/settings_page.dart';
+import 'package:spriteflow/features/editor/presentation/editor_page.dart';
+import 'package:spriteflow/features/export/presentation/export_page.dart';
+import 'package:spriteflow/features/export/presentation/preview_page.dart';
+import 'package:spriteflow/features/grid/presentation/grid_page.dart';
+import 'package:spriteflow/features/import/presentation/import_page.dart';
+import 'package:spriteflow/features/settings/presentation/settings_page.dart';
 
 /// Rotas do app. O fluxo principal é import → grid → editor → export → preview;
 /// settings é acessível de qualquer tela pela AppBar.
