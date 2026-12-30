@@ -109,6 +109,12 @@ abstract class AppL10n {
   /// **'{name} · {width} × {height} px'**
   String commonFileLabel(String name, int width, int height);
 
+  /// No description provided for @commonCancel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cancelar'**
+  String get commonCancel;
+
   /// No description provided for @commonRetry.
   ///
   /// In pt, this message translates to:
@@ -493,6 +499,12 @@ abstract class AppL10n {
   /// **'Alinhar'**
   String get editorAlign;
 
+  /// No description provided for @editorSpeed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Velocidade'**
+  String get editorSpeed;
+
   /// No description provided for @editorPositionX.
   ///
   /// In pt, this message translates to:
@@ -672,6 +684,12 @@ abstract class AppL10n {
   /// In pt, this message translates to:
   /// **'Arquivo salvo'**
   String get exportSaved;
+
+  /// No description provided for @exportSavedIn.
+  ///
+  /// In pt, this message translates to:
+  /// **'Salvo em {folder}'**
+  String exportSavedIn(String folder);
 
   /// No description provided for @exportSaveFailed.
   ///

@@ -24,7 +24,7 @@ flutter run
 2. **Grade:** o app detecta colunas, linhas, margens e espaçamentos pelos vãos entre os sprites. Quando eles se invadem, usa o formato de cada um. O usuário pode ajustar tudo à mão e escolher a cor das linhas e a do fundo da prévia, que não vai para os quadros.
 3. **Recorte:** ao tocar em "Editar frames", cada quadro vira um PNG com a transparência preservada. Se algum sprite passa da sua célula, o quadro ganha uma folga e leva só o sprite dela, sem pedaços dos vizinhos.
 4. **Editar:** o usuário reproduz a animação, muda a ordem dos quadros, move cada um e alinha todos pelos pixels visíveis. Os ajustes ficam separados do recorte, que nunca muda.
-5. **Exportar:** o usuário escolhe formato, escala e nome. O arquivo é gerado enquanto ele confere a pré-visualização, e salvo quando ele aprova.
+5. **Exportar:** o usuário escolhe formato e escala. O arquivo é gerado enquanto ele confere a pré-visualização. Ao aprovar, ele dá o nome, e o app salva em `Pictures/SpriteFlow` ou, no caso do ZIP, em `Download/SpriteFlow`. Quem grava é o `MediaSaver.kt`; antes do Android 10, abre a página de arquivos do sistema.
 6. **Configurações:** o tamanho da interface vale para o app inteiro e continua guardado depois de fechar, assim como as cores escolhidas na grade. O idioma, trocado no ícone de globo, ainda não: o app sempre abre em português.
 
 ## Estrutura

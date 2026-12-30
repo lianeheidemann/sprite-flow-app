@@ -7,9 +7,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
+import 'package:spriteflow/core/theme/interface_scale.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/editor/presentation/controllers/editor_controller.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart';
+import 'package:spriteflow/features/export/data/file_saver.dart';
 import 'package:spriteflow/features/export/domain/export_job.dart';
 import 'package:spriteflow/features/export/domain/export_settings.dart';
 import 'package:spriteflow/features/export/presentation/controllers/export_controller.dart';
@@ -39,7 +41,9 @@ Future<ProviderContainer> _pump(
       animationExporterProvider.overrideWithValue(
         exporter ?? (_) async => _file,
       ),
-      fileSaverProvider.overrideWithValue(saver ?? (_, _, _) async => true),
+      fileSaverProvider.overrideWithValue(
+        saver ?? (_, _, _) async => (folder: null),
+      ),
     ],
   );
   await container.read(framesControllerProvider.future);
@@ -58,7 +62,7 @@ void main() {
     expect(find.text('16 · 1,33 s'), findsOneWidget);
 
     container.read(editorControllerProvider.notifier)
-      ..nextSpeed()
+      ..setSpeed(200)
       ..toggleLoop();
     await tester.pumpAndSettle();
     expect(find.text('24 FPS'), findsOneWidget);
@@ -77,7 +81,10 @@ void main() {
       await tester.tap(find.text(label));
       await tester.pumpAndSettle();
       expect(container.read(exportControllerProvider).format, format);
-      expect(find.text('.${format.extension}'), findsOneWidget);
+      expect(
+        container.read(exportFileNameProvider),
+        endsWith('.${format.extension}'),
+      );
     }
   });
 
@@ -135,22 +142,24 @@ void main() {
     tester,
   ) async {
     final container = await _pump(tester);
+    // O nome só é perguntado na hora de salvar.
+    expect(find.byType(TextField), findsNothing);
     await tester.tap(find.text('WebP'));
-    await tester.enterText(find.byType(TextField), 'meu/gato');
     await tester.pumpAndSettle();
     await tester.tap(find.text('Salvar'));
     await tester.pumpAndSettle();
     expect(pathOf(container), AppRoute.preview.path);
-    expect(find.text('meu_gato.webp · 60 × 40 px'), findsOneWidget);
+    expect(find.textContaining('.webp · 60 × 40 px'), findsOneWidget);
 
     await tester.tap(find.text('Voltar'));
     await tester.pumpAndSettle();
     expect(pathOf(container), AppRoute.export.path);
-    expect(find.text('meu/gato'), findsOneWidget);
-    expect(find.text('.webp'), findsOneWidget);
+    expect(container.read(exportControllerProvider).format, ExportFormat.webp);
   });
 
-  testWidgets('aprovar salva o arquivo gerado', (tester) async {
+  testWidgets('aprovar pergunta o nome e salva o arquivo gerado', (
+    tester,
+  ) async {
     final done = Completer<Uint8List>();
     (String, ExportFormat, Uint8List)? saved;
     final container = await _pump(
@@ -159,7 +168,7 @@ void main() {
       exporter: (_) => done.future,
       saver: (name, format, bytes) async {
         saved = (name, format, bytes);
-        return true;
+        return (folder: 'Pictures/SpriteFlow');
       },
     );
     // Enquanto o arquivo não fica pronto, não dá para salvar.
@@ -170,30 +179,66 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Aprovar pré-visualização'));
     await tester.pumpAndSettle();
-    expect(saved, (
-      container.read(exportFileNameProvider),
-      ExportFormat.gif,
-      _file,
-    ));
-    expect(find.text('Arquivo salvo'), findsOneWidget);
+    expect(saved, isNull);
+    expect(find.text('.gif'), findsOneWidget);
+    final field = tester.widget<TextField>(find.byType(TextField));
+    final suggested = container.read(exportControllerProvider).fileName;
+    expect(field.controller!.text, suggested);
+    // Já selecionado, para digitar por cima.
+    expect(field.controller!.selection.textInside(suggested), suggested);
+
+    await tester.enterText(find.byType(TextField), 'meu/gato');
+    await tester.tap(find.text('Salvar'));
+    await tester.pumpAndSettle();
+    expect(saved, ('meu_gato.gif', ExportFormat.gif, _file));
+    expect(find.byType(SfDialog), findsNothing);
+    expect(find.text('Salvo em Pictures/SpriteFlow'), findsOneWidget);
   });
 
-  testWidgets('desistir de salvar não mostra nada; falhar avisa', (
-    tester,
-  ) async {
-    var fail = false;
+  testWidgets('confirmar no teclado também salva', (tester) async {
+    String? saved;
     await _pump(
       tester,
       route: AppRoute.preview,
-      saver: (_, _, _) async => fail ? throw StateError('disco cheio') : false,
+      saver: (name, _, _) async {
+        saved = name;
+        return (folder: null);
+      },
     );
     await tester.tap(find.text('Aprovar pré-visualização'));
     await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'gato');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(saved, 'gato.gif');
+    expect(find.text('Arquivo salvo'), findsOneWidget);
+  });
+
+  testWidgets('desistir não salva nem mostra nada; falhar avisa', (
+    tester,
+  ) async {
+    var calls = 0;
+    await _pump(
+      tester,
+      route: AppRoute.preview,
+      saver: (_, _, _) async =>
+          ++calls == 1 ? null : throw StateError('disco cheio'),
+    );
+    Future<void> approve(String button) async {
+      await tester.tap(find.text('Aprovar pré-visualização'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(button));
+      await tester.pumpAndSettle();
+    }
+
+    await approve('Cancelar');
+    expect(calls, 0);
+    // Desistir na página de arquivos do sistema.
+    await approve('Salvar');
+    expect(calls, 1);
     expect(find.byType(SnackBar), findsNothing);
 
-    fail = true;
-    await tester.tap(find.text('Aprovar pré-visualização'));
-    await tester.pumpAndSettle();
+    await approve('Salvar');
     expect(find.text('Não foi possível salvar'), findsOneWidget);
   });
 
@@ -280,6 +325,19 @@ void main() {
       container.read(routerProvider).go(AppRoute.preview.path);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
+
+      // A janela do nome, com a interface ampliada e o teclado aberto.
+      container.read(interfaceScaleProvider.notifier).set(1.2);
+      tester.view.viewInsets = FakeViewPadding(
+        bottom: 300 * tester.view.devicePixelRatio,
+      );
+      addTearDown(tester.view.resetViewInsets);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Aprovar pré-visualização'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('Cancelar').hitTestable(), findsOneWidget);
+      expect(find.text('Salvar').hitTestable(), findsOneWidget);
     });
   }
 }

@@ -19,6 +19,8 @@ class SfTextField extends StatelessWidget {
     this.inputFormatters,
     this.textAlign = TextAlign.start,
     this.dense = false,
+    this.autofocus = false,
+    this.onSubmitted,
   });
 
   final TextEditingController? controller;
@@ -38,6 +40,12 @@ class SfTextField extends StatelessWidget {
   /// Com a altura de um botão, para ficar ao lado de um.
   final bool dense;
 
+  /// Abre o teclado assim que o campo aparece.
+  final bool autofocus;
+
+  /// Quando a pessoa confirma no teclado.
+  final VoidCallback? onSubmitted;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -51,6 +59,8 @@ class SfTextField extends StatelessWidget {
     final field = TextField(
       controller: controller,
       onChanged: onChanged,
+      autofocus: autofocus,
+      onSubmitted: onSubmitted == null ? null : (_) => onSubmitted!(),
       onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
       keyboardType: keyboardType,
       inputFormatters: inputFormatters,

@@ -162,6 +162,7 @@ Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Contin
 | Controle deslizante | `SfSliderRow` | rótulo em cima, valor ou campo à direita dele; `−` e `+` nas pontas só no editor; azul e com marcas em Tamanho da interface |
 | Medida em pixels | `SfPixelSlider` | `SfSliderRow` com pixels inteiros, a partir de zero |
 | Conteúdo com botões no fundo | `SfPageBody` | os cards rolam; os botões ficam sempre visíveis |
+| Janela | `SfDialog` | no meio da tela, com até 360 de largura; a ação principal à direita |
 | Aviso curto | `showSfMessage` | no pé da tela, no lugar do anterior; pode ter um botão, como "Desfazer" |
 | Chave | `SfToggle` | ligar e desligar uma opção |
 | Ajuda | `SfHelpIcon` | interrogação ao lado do título; o toque mostra o texto |
@@ -196,6 +197,8 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 | Miniatura de quadro | 52 × 66, com 8 entre elas | número no alto; segue os estados acima |
 | Botão reproduzir | 42 × 28 | estado selecionado |
 | Botões anterior e próximo | 38 × 23 | estado normal |
+| Fundo, contorno, repetição e velocidade | ícones de 15 | à direita, abaixo da reprodução; a pílula fica na mesma linha, à esquerda |
+| Barra de velocidade | 200 de largura, de 25% a 200%, de 25 em 25 | abre abaixo do ícone; um toque fora fecha |
 | Barra de abas | 42 de altura | fundo `divider`, presa ao rodapé |
 | Painel inferior | largura do card | cantos superiores com raio 12; alça de 52 × 2 |
 
@@ -210,7 +213,7 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 - O conteúdo fica alinhado ao topo; os botões, presos ao fundo e sempre visíveis.
 - A pré-visualização mostra **só o que o formato gera**, sem abas: a animação em GIF, APNG e WebP; os quadros em sprite sheet e PNG (ZIP).
 - As duas usam a velocidade e a repetição escolhidas no editor, sem repetir esses controles.
-- O arquivo só é salvo em "Aprovar pré-visualização".
+- O arquivo só é salvo em "Aprovar pré-visualização", que pergunta o nome em uma janela do app (`SfDialog`). O nome não aparece em Exportar, e a página de arquivos do Android só abre quando não há outro jeito.
 
 ### Tamanho da interface
 

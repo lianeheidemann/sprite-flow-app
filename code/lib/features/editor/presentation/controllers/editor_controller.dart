@@ -168,10 +168,9 @@ class EditorController extends Notifier<EditorState> {
 
   void toggleLoop() => state = state.copyWith(loop: !state.loop);
 
-  void nextSpeed() {
-    final next = playbackSpeeds.indexOf(state.speed) + 1;
-    state = state.copyWith(speed: playbackSpeeds[next % playbackSpeeds.length]);
-  }
+  void setSpeed(int speed) => state = state.copyWith(
+    speed: speed.clamp(minPlaybackSpeed, maxPlaybackSpeed),
+  );
 
   void toggleDarkBackground() =>
       state = state.copyWith(darkBackground: !state.darkBackground);

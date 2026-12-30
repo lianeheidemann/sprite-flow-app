@@ -4,7 +4,6 @@ import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/editor/editor.dart';
-import 'package:spriteflow/features/export/presentation/widgets/file_name_card.dart';
 import 'package:spriteflow/features/export/presentation/widgets/format_card.dart';
 import 'package:spriteflow/features/export/presentation/widgets/scale_card.dart';
 import 'package:spriteflow/features/export/presentation/widgets/summary_card.dart';
@@ -25,12 +24,7 @@ class ExportPage extends ConsumerWidget {
       onForward: next,
       body: hasFrames
           ? SfPageBody(
-              cards: const [
-                SummaryCard(),
-                FormatCard(),
-                ScaleCard(),
-                FileNameCard(),
-              ],
+              cards: const [SummaryCard(), FormatCard(), ScaleCard()],
               actions: [
                 SfPrimaryButton(
                   label: AppL10n.of(context).exportSave,

@@ -6,6 +6,9 @@ O que muda para quem usa o app, da versão mais nova para a mais antiga. O forma
 
 ### Alterado
 
+- Ao salvar, uma janela pergunta o nome, e o arquivo vai direto para a galeria (`Pictures/SpriteFlow`) ou, no caso do ZIP, para `Download/SpriteFlow`. Antes do Android 10, a página de arquivos continua aparecendo depois do nome.
+- O ícone de velocidade abre uma barra, de 25% a 200%, em vez de trocar a cada toque.
+- No editor, os ícones de fundo, contorno, repetição e velocidade ficam abaixo da reprodução, à direita, e a pílula com o quadro, à esquerda.
 - A pré-visualização mostra só o que o formato gera: a animação em GIF, APNG e WebP; os quadros em sprite sheet e PNG (ZIP).
 - O código foi reorganizado, sem mudar as outras telas nem as funções.
 

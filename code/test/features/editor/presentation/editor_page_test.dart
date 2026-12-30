@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
+import 'package:spriteflow/core/theme/app_dimens.dart';
+import 'package:spriteflow/core/theme/interface_scale.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/editor/presentation/controllers/editor_controller.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/frame_strip.dart';
@@ -29,6 +31,39 @@ void main() {
 
   /// O quadro que está na tela, pela legenda da prévia.
   Finder caption(int number, int count) => find.text('$number / $count');
+
+  testWidgets(
+    'abaixo da reprodução, a pílula à esquerda e as opções à direita',
+    (tester) async {
+      await pumpEditor(tester);
+      final text = tester.getRect(caption(1, 16));
+      final play = tester.getRect(find.byIcon(LucideIcons.play));
+      final scrub = tester.getRect(find.byType(SfScrubBar));
+      final pill = tester.getRect(
+        find.ancestor(of: find.text('Quadro 1'), matching: find.byType(SfPill)),
+      );
+      expect(pill.top, greaterThan(text.bottom));
+      expect(pill.left, closeTo(text.left, 0.5));
+      for (final icon in [
+        LucideIcons.moon,
+        LucideIcons.square,
+        LucideIcons.repeat,
+        LucideIcons.gauge,
+      ]) {
+        final rect = tester.getRect(find.byIcon(icon));
+        expect(rect.left, greaterThan(play.right));
+        expect(rect.center.dy, closeTo(pill.center.dy, 1));
+      }
+      // O `Icon` ocupa a área de toque; o desenho fica no centro dela.
+      final gauge = tester.getRect(find.byIcon(LucideIcons.gauge));
+      expect(
+        gauge.center.dx + AppDimens.toggleIconSize / 2,
+        closeTo(scrub.right, 0.5),
+      );
+      // A reprodução continua no centro.
+      expect(play.center.dx, closeTo(phoneSize.width / 2, 0.5));
+    },
+  );
 
   testWidgets('mover altera só o quadro selecionado', (tester) async {
     final container = await pumpEditor(tester);
@@ -196,7 +231,7 @@ void main() {
     expect(find.byTooltip('Reproduzir'), findsOneWidget);
   });
 
-  testWidgets('anterior, próximo e velocidade', (tester) async {
+  testWidgets('anterior e próximo', (tester) async {
     await pumpEditor(tester);
     await tester.tap(find.byTooltip('Quadro anterior'));
     await tester.pumpAndSettle();
@@ -204,11 +239,65 @@ void main() {
     await tester.tap(find.byTooltip('Próximo quadro'));
     await tester.pumpAndSettle();
     expect(caption(1, 16), findsOneWidget);
-
-    await tester.tap(find.byIcon(LucideIcons.gauge));
-    await tester.pumpAndSettle();
-    expect(find.text('200%'), findsOneWidget);
   });
+
+  testWidgets('a velocidade abre uma barra, que muda sem parar a animação', (
+    tester,
+  ) async {
+    final container = await pumpEditor(tester);
+    expect(find.text('Velocidade'), findsNothing);
+    await tester.tap(find.byTooltip('Reproduzir'));
+    await tester.pump();
+    await tester.tap(find.byIcon(LucideIcons.gauge));
+    await tester.pump(const Duration(milliseconds: 300));
+    // Abrir não muda a velocidade.
+    expect(read(container).speed, 100);
+
+    final slider = find.descendant(
+      of: find.ancestor(
+        of: find.text('Velocidade'),
+        matching: find.byType(SfSliderRow),
+      ),
+      matching: find.byType(Slider),
+    );
+    final rect = tester.getRect(slider);
+    for (final (x, speed) in [
+      (rect.right - 2, 200),
+      (rect.left + 2, 25),
+      (rect.left + rect.width * 2 / 7, 75),
+    ]) {
+      await tester.tapAt(Offset(x, rect.center.dy));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(read(container).speed, speed);
+      // Na barra e na legenda da prévia.
+      expect(find.text('$speed%'), findsNWidgets(2));
+    }
+    expect(find.byTooltip('Pausar'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Pausar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Velocidade'), findsNothing);
+    expect(read(container).speed, 75);
+  });
+
+  for (final scale in [1.0, 1.2]) {
+    testWidgets('a barra de velocidade cabe em 320 a $scale', (tester) async {
+      final container = await pumpEditor(tester, size: const Size(320, 640));
+      container.read(interfaceScaleProvider.notifier).set(scale);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(LucideIcons.gauge));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      final row = tester.getRect(
+        find.ancestor(
+          of: find.text('Velocidade'),
+          matching: find.byType(SfSliderRow),
+        ),
+      );
+      expect(row.left, greaterThan(0));
+      expect(row.right, lessThan(320));
+    });
+  }
 
   group('layout', () {
     for (final size in const [

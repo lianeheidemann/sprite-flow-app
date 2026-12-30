@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
@@ -7,61 +5,38 @@ import 'package:spriteflow/core/theme/app_dimens.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/editor/presentation/controllers/editor_controller.dart';
 
-/// Legenda, botões de reprodução e opções da prévia, em uma linha só.
+/// Legenda à esquerda e botões de reprodução no centro.
 class PlaybackControls extends StatelessWidget {
   const PlaybackControls({
     super.key,
     required this.state,
     required this.index,
     required this.playing,
-    required this.controller,
     required this.onPlayPause,
     required this.onSeek,
   });
 
-  /// Botões de reprodução, ícones e as folgas entre eles.
-  static const _buttonsWidth =
-      2 * AppDimens.stepperButtonWidth +
-      AppDimens.playButtonWidth +
-      4 * AppDimens.toggleWidth +
-      4 * AppDimens.gapXs;
-
   final EditorState state;
   final int index;
   final bool playing;
-  final EditorController controller;
   final VoidCallback onPlayPause;
   final ValueChanged<int> onSeek;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      // Quando nem os botões cabem, a barra inteira encolhe.
-      final width = math.max(
-        constraints.maxWidth,
-        _buttonsWidth + AppDimens.captionMinWidth,
-      );
-      return FittedBox(
-        child: SizedBox(
-          width: width,
-          height: AppDimens.playButtonHeight,
-          child: NavigationToolbar(
-            middleSpacing: AppDimens.gapXs,
-            // A legenda encolhe antes de empurrar os botões.
-            leading: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: width - _buttonsWidth),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
-                child: _caption(context),
-              ),
-            ),
-            middle: _playback(context),
-            trailing: _options(context),
-          ),
+  Widget build(BuildContext context) => Row(
+    spacing: AppDimens.gapXs,
+    children: [
+      // A legenda encolhe antes de empurrar os botões, que ficam no centro.
+      Expanded(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: _caption(context),
         ),
-      );
-    },
+      ),
+      _playback(context),
+      const Spacer(),
+    ],
   );
 
   Widget _caption(BuildContext context) {
@@ -108,47 +83,6 @@ class PlaybackControls extends StatelessWidget {
           tooltip: l10n.a11yNextFrame,
           onPressed: () => onSeek((index + 1) % count),
         ),
-      ],
-    );
-  }
-
-  Widget _options(BuildContext context) {
-    final l10n = AppL10n.of(context);
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        for (final (icon, value, tooltip, onPressed) in [
-          (
-            LucideIcons.moon,
-            state.darkBackground,
-            l10n.a11yDarkBackground,
-            controller.toggleDarkBackground,
-          ),
-          (
-            LucideIcons.square,
-            state.showBounds,
-            l10n.a11yFrameBounds,
-            controller.toggleBounds,
-          ),
-          (
-            LucideIcons.repeat,
-            state.loop,
-            l10n.a11yLoop,
-            controller.toggleLoop,
-          ),
-          (
-            LucideIcons.gauge,
-            state.speed != 100,
-            l10n.a11ySpeed(state.speed),
-            controller.nextSpeed,
-          ),
-        ])
-          SfIconToggle(
-            icon: icon,
-            value: value,
-            tooltip: tooltip,
-            onPressed: onPressed,
-          ),
       ],
     );
   }

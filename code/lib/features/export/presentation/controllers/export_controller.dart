@@ -1,10 +1,10 @@
 import 'dart:math' as math;
 
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:spriteflow/features/editor/editor.dart';
 import 'package:spriteflow/features/export/data/animation_exporter.dart';
+import 'package:spriteflow/features/export/data/file_saver.dart';
 import 'package:spriteflow/features/export/domain/export_job.dart';
 import 'package:spriteflow/features/export/domain/export_settings.dart';
 import 'package:spriteflow/features/import/import.dart';
@@ -69,22 +69,4 @@ final exportFileProvider = FutureProvider.autoDispose<Uint8List>(
   retry: (_, _) => null,
 );
 
-/// Guarda um arquivo onde a pessoa escolher. Devolve `false` se ela desistir.
-typedef FileSaver = Future<bool> Function(
-  String name,
-  ExportFormat format,
-  Uint8List bytes,
-);
-
-final fileSaverProvider = Provider<FileSaver>(
-  (ref) => (name, format, bytes) async {
-    final saved = await FilePicker.saveFile(
-      fileName: name,
-      bytes: bytes,
-      mimeType: format.mimeType,
-      type: FileType.custom,
-      allowedExtensions: [format.extension],
-    );
-    return saved != null;
-  },
-);
+final fileSaverProvider = Provider<FileSaver>((ref) => saveFile);
