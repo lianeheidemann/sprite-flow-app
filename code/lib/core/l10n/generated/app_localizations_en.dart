@@ -18,6 +18,9 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
+  String get commonCancel => 'Cancel';
+
+  @override
   String get commonRetry => 'Try again';
 
   @override
@@ -324,6 +327,11 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get exportSaved => 'File saved';
+
+  @override
+  String exportSavedIn(String folder) {
+    return 'Saved to $folder';
+  }
 
   @override
   String get exportSaveFailed => 'Couldn\'t save the file';

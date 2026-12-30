@@ -32,33 +32,38 @@ void main() {
   /// O quadro que está na tela, pela legenda da prévia.
   Finder caption(int number, int count) => find.text('$number / $count');
 
-  testWidgets('as opções da prévia ficam à esquerda, abaixo da legenda', (
-    tester,
-  ) async {
-    await pumpEditor(tester);
-    final text = tester.getRect(caption(1, 16));
-    final play = tester.getRect(find.byIcon(LucideIcons.play));
-    final pill = tester.getRect(find.byType(SfPill));
-    for (final icon in [
-      LucideIcons.moon,
-      LucideIcons.square,
-      LucideIcons.repeat,
-      LucideIcons.gauge,
-    ]) {
-      final rect = tester.getRect(find.byIcon(icon));
-      expect(rect.top, greaterThan(text.bottom));
-      expect(rect.right, lessThan(play.left));
-      expect(rect.center.dy, closeTo(pill.center.dy, 1));
-    }
-    final moon = tester.getRect(find.byIcon(LucideIcons.moon));
-    // O `Icon` ocupa a área de toque; o desenho fica no centro dela.
-    expect(
-      moon.center.dx - AppDimens.toggleIconSize / 2,
-      closeTo(text.left, 0.5),
-    );
-    // A reprodução continua no centro.
-    expect(play.center.dx, closeTo(phoneSize.width / 2, 0.5));
-  });
+  testWidgets(
+    'abaixo da reprodução, a pílula à esquerda e as opções à direita',
+    (tester) async {
+      await pumpEditor(tester);
+      final text = tester.getRect(caption(1, 16));
+      final play = tester.getRect(find.byIcon(LucideIcons.play));
+      final scrub = tester.getRect(find.byType(SfScrubBar));
+      final pill = tester.getRect(
+        find.ancestor(of: find.text('Quadro 1'), matching: find.byType(SfPill)),
+      );
+      expect(pill.top, greaterThan(text.bottom));
+      expect(pill.left, closeTo(text.left, 0.5));
+      for (final icon in [
+        LucideIcons.moon,
+        LucideIcons.square,
+        LucideIcons.repeat,
+        LucideIcons.gauge,
+      ]) {
+        final rect = tester.getRect(find.byIcon(icon));
+        expect(rect.left, greaterThan(play.right));
+        expect(rect.center.dy, closeTo(pill.center.dy, 1));
+      }
+      // O `Icon` ocupa a área de toque; o desenho fica no centro dela.
+      final gauge = tester.getRect(find.byIcon(LucideIcons.gauge));
+      expect(
+        gauge.center.dx + AppDimens.toggleIconSize / 2,
+        closeTo(scrub.right, 0.5),
+      );
+      // A reprodução continua no centro.
+      expect(play.center.dx, closeTo(phoneSize.width / 2, 0.5));
+    },
+  );
 
   testWidgets('mover altera só o quadro selecionado', (tester) async {
     final container = await pumpEditor(tester);

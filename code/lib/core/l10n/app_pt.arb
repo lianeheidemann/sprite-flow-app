@@ -19,6 +19,7 @@
       }
     }
   },
+  "commonCancel": "Cancelar",
   "commonRetry": "Tentar de novo",
   "commonFramesChip": "{count} quadros · {width} × {height} px cada",
   "@commonFramesChip": {
@@ -209,6 +210,14 @@
   "exportFileName": "Nome do arquivo",
   "exportSave": "Salvar",
   "exportSaved": "Arquivo salvo",
+  "exportSavedIn": "Salvo em {folder}",
+  "@exportSavedIn": {
+    "placeholders": {
+      "folder": {
+        "type": "String"
+      }
+    }
+  },
   "exportSaveFailed": "Não foi possível salvar",
   "previewPreparing": "Preparando…",
   "previewApprove": "Aprovar pré-visualização",

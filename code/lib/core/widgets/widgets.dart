@@ -8,6 +8,7 @@ export 'sf_card.dart';
 export 'sf_checkerboard.dart';
 export 'sf_chip.dart';
 export 'sf_color_button.dart';
+export 'sf_dialog.dart';
 export 'sf_empty_state.dart';
 export 'sf_glyphs.dart';
 export 'sf_help_icon.dart';

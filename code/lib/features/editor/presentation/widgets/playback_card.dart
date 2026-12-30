@@ -106,15 +106,15 @@ class PlaybackCard extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                // Alinha o primeiro ícone, e não a área de toque, à legenda.
+                scope,
+                // Alinha o último ícone, e não a área de toque, à borda.
                 Transform.translate(
                   offset: const Offset(
-                    (AppDimens.toggleIconSize - AppDimens.toggleWidth) / 2,
+                    (AppDimens.toggleWidth - AppDimens.toggleIconSize) / 2,
                     0,
                   ),
                   child: PlaybackOptions(state: state, controller: controller),
                 ),
-                scope,
               ],
             ),
           ),

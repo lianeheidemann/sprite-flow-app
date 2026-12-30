@@ -55,6 +55,9 @@ abstract final class AppDimens {
   /// Botões − e + redondos, nas pontas do controle deslizante.
   static const roundStepSize = 21.0;
 
+  /// Janela no meio da tela.
+  static const dialogMaxWidth = 360.0;
+
   // Importar
   static const importPreviewHeight = 220.0;
   static const importActionsGutter = 24.0;
