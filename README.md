@@ -1,4 +1,4 @@
-# SpriteFlow
+# SpriteFlow (Versão Beta)
 
 [![Release](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/release.yml/badge.svg)](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/release.yml)
 [![CI](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/ci.yml/badge.svg)](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/ci.yml)
