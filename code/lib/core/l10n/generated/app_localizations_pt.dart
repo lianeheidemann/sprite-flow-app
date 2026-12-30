@@ -311,6 +311,12 @@ class AppL10nPt extends AppL10n {
   String get editorFrameDeleted => 'Quadro excluído';
 
   @override
+  String get editorDuplicate => 'Duplicar';
+
+  @override
+  String get editorDelete => 'Deletar';
+
+  @override
   String get editorNoFrames => 'Defina a grade primeiro';
 
   @override

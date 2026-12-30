@@ -8,6 +8,7 @@ import 'package:spriteflow/core/theme/interface_scale.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/editor/presentation/controllers/editor_controller.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/frame_strip.dart';
+import 'package:spriteflow/features/editor/presentation/widgets/frame_tile.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/playback_card.dart';
 import 'package:spriteflow/features/grid/presentation/controllers/frames_controller.dart';
@@ -197,9 +198,65 @@ void main() {
     expect(read(container).selectedIndex, 2);
   });
 
+  testWidgets('segurar um quadro abre duplicar e deletar', (tester) async {
+    final container = await pumpEditor(tester, frames: 3);
+    List<int> ids() => [for (final f in read(container).frames) f.id];
+    final [a, b, c] = ids();
+    Future<void> hold(int number) async {
+      await tester.longPress(find.bySemanticsLabel('Quadro $number').first);
+      await tester.pumpAndSettle();
+    }
+
+    await hold(2);
+    expect(read(container).selectedIndex, 1);
+    await tester.tap(find.text('Duplicar'));
+    await tester.pumpAndSettle();
+    expect(ids(), [a, b, isNot(anyOf(a, b, c)), c]);
+    expect(read(container).selectedIndex, 2);
+
+    await hold(1);
+    await tester.tap(find.text('Deletar'));
+    await tester.pumpAndSettle();
+    expect(ids(), hasLength(3));
+    expect(ids().first, b);
+    await tester.tap(find.text('Desfazer'));
+    await tester.pumpAndSettle();
+    expect(ids().first, a);
+
+    // Um toque fora fecha sem mudar nada.
+    await hold(4);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(find.text('Deletar'), findsNothing);
+    expect(ids(), hasLength(4));
+  });
+
+  for (final (width, scale) in [(320.0, 1.2), (360.0, 1.0), (425.0, 1.0)]) {
+    testWidgets('o menu do quadro cabe em $width', (tester) async {
+      final container = await pumpEditor(tester, size: Size(width, 850));
+      container.read(interfaceScaleProvider.notifier).set(scale);
+      await tester.pumpAndSettle();
+      final tile = find.byType(FrameTile).hitTestable().last;
+      final number = tester.widget<FrameTile>(tile).number;
+      await tester.longPress(tile);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(read(container).selectedIndex, number - 1);
+      for (final label in ['Duplicar', 'Deletar']) {
+        final rect = tester.getRect(find.text(label).hitTestable());
+        expect(rect.left, greaterThanOrEqualTo(0));
+        expect(rect.right, lessThanOrEqualTo(width));
+      }
+    });
+  }
+
   testWidgets('o último quadro não pode ser excluído', (tester) async {
     final container = await pumpEditor(tester, frames: 1);
     await tester.tap(find.byTooltip('Excluir quadro'));
+    await tester.pumpAndSettle();
+    await tester.longPress(find.byType(FrameTile));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Deletar'));
     await tester.pumpAndSettle();
     expect(read(container).frames, hasLength(1));
   });

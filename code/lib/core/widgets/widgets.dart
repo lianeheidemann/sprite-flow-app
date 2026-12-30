@@ -12,6 +12,7 @@ export 'sf_dialog.dart';
 export 'sf_empty_state.dart';
 export 'sf_glyphs.dart';
 export 'sf_help_icon.dart';
+export 'sf_menu.dart';
 export 'sf_message.dart';
 export 'sf_page_body.dart';
 export 'sf_pixel_slider.dart';

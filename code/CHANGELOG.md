@@ -8,6 +8,7 @@ O que muda para quem usa o app, da versão mais nova para a mais antiga. O forma
 
 - Recorte da imagem original, pelo ícone em Importar e na grade. Dá para refazer ou desfazer a qualquer momento.
 - Borracha, ao lado do recorte: deixa partes da imagem transparentes ou pinta com uma cor. Dois dedos aproximam a imagem.
+- No editor, segurar um quadro abre as opções de duplicar e deletar.
 
 ### Corrigido
 

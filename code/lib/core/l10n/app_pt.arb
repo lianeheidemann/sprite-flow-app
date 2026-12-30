@@ -179,6 +179,8 @@
   },
   "editorAll": "Todos",
   "editorFrameDeleted": "Quadro excluído",
+  "editorDuplicate": "Duplicar",
+  "editorDelete": "Deletar",
   "editorNoFrames": "Defina a grade primeiro",
   "editorGoToGrid": "Ir para a grade",
   "exportCanvas": "Canvas",

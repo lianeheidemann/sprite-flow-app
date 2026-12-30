@@ -16,6 +16,7 @@ class FrameTile extends StatelessWidget {
     required this.image,
     required this.selected,
     required this.onTap,
+    required this.onLongPress,
   });
 
   final int number;
@@ -23,6 +24,7 @@ class FrameTile extends StatelessWidget {
   final ui.Image? image;
   final bool selected;
   final VoidCallback onTap;
+  final VoidCallback onLongPress;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +35,7 @@ class FrameTile extends StatelessWidget {
       label: AppL10n.of(context).editorFrame(number),
       excludeSemantics: true,
       onTap: onTap,
+      onLongPress: onLongPress,
       child: Material(
         color: selected ? context.sf.selected : context.sf.surfaceInput,
         shape: RoundedRectangleBorder(
@@ -46,6 +49,7 @@ class FrameTile extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
+          onLongPress: onLongPress,
           child: SizedBox(
             width: AppDimens.frameTileWidth,
             child: Padding(

@@ -94,6 +94,8 @@
   "editorFrameOf": "Frame {number} of {count}",
   "editorAll": "All",
   "editorFrameDeleted": "Frame deleted",
+  "editorDuplicate": "Duplicate",
+  "editorDelete": "Delete",
   "editorNoFrames": "Set the grid first",
   "editorGoToGrid": "Go to grid",
   "exportCanvas": "Canvas",

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -81,6 +82,26 @@ class _FrameStripState extends State<FrameStrip> {
     curve: Curves.easeOut,
   );
 
+  /// O menu do quadro [index], que passa a ser o selecionado.
+  void _openMenu(BuildContext tile, int index) {
+    final l10n = AppL10n.of(context);
+    widget.onSelect(index);
+    unawaited(
+      showSfMenu(tile, [
+        (
+          icon: LucideIcons.copy,
+          label: l10n.editorDuplicate,
+          onPressed: widget.onDuplicate,
+        ),
+        (
+          icon: LucideIcons.trash2,
+          label: l10n.editorDelete,
+          onPressed: widget.frames.length > 1 ? widget.onDelete : null,
+        ),
+      ]),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
@@ -106,13 +127,16 @@ class _FrameStripState extends State<FrameStrip> {
                         itemCount: frames.length,
                         separatorBuilder: (_, _) =>
                             const SizedBox(width: AppDimens.gapSm),
-                        itemBuilder: (context, i) => FrameTile(
+                        itemBuilder: (context, i) => Builder(
                           key: ValueKey(frames[i].id),
-                          number: i + 1,
-                          frame: frames[i],
-                          image: widget.images[frames[i].source],
-                          selected: i == selected,
-                          onTap: () => widget.onSelect(i),
+                          builder: (context) => FrameTile(
+                            number: i + 1,
+                            frame: frames[i],
+                            image: widget.images[frames[i].source],
+                            selected: i == selected,
+                            onTap: () => widget.onSelect(i),
+                            onLongPress: () => _openMenu(context, i),
+                          ),
                         ),
                       ),
                     ),

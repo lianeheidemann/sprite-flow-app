@@ -163,6 +163,7 @@ Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Contin
 | Controle deslizante | `SfSliderRow` | rótulo em cima, valor ou campo à direita dele; `−` e `+` nas pontas só no editor; azul e com marcas em Tamanho da interface |
 | Medida em pixels | `SfPixelSlider` | `SfSliderRow` com pixels inteiros, a partir de zero |
 | Conteúdo com botões no fundo | `SfPageBody` | os cards rolam; os botões ficam sempre visíveis |
+| Menu | `showSfMenu` | abre abaixo do elemento segurado; ícone e uma palavra por opção |
 | Janela | `SfDialog` | no meio da tela, com até 360 de largura; a ação principal à direita |
 | Aviso curto | `showSfMessage` | no pé da tela, no lugar do anterior; pode ter um botão, como "Desfazer" |
 | Chave | `SfToggle` | ligar e desligar uma opção |
@@ -195,7 +196,7 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 | Peça | Medida | Padrão |
 | --- | --- | --- |
 | Área da imagem | 165 de altura; até 72 em telas baixas | fundo xadrez, raio 8 |
-| Miniatura de quadro | 52 × 66, com 8 entre elas | número no alto; segue os estados acima |
+| Miniatura de quadro | 52 × 66, com 8 entre elas | número no alto; segue os estados acima; segurar seleciona e abre duplicar e deletar |
 | Botão reproduzir | 42 × 28 | estado selecionado |
 | Botões anterior e próximo | 38 × 23 | estado normal |
 | Fundo, contorno, repetição e velocidade | ícones de 15 | à direita, abaixo da reprodução; a pílula fica na mesma linha, à esquerda |

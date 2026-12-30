@@ -661,6 +661,18 @@ abstract class AppL10n {
   /// **'Quadro excluído'**
   String get editorFrameDeleted;
 
+  /// No description provided for @editorDuplicate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duplicar'**
+  String get editorDuplicate;
+
+  /// No description provided for @editorDelete.
+  ///
+  /// In pt, this message translates to:
+  /// **'Deletar'**
+  String get editorDelete;
+
   /// No description provided for @editorNoFrames.
   ///
   /// In pt, this message translates to:

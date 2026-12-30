@@ -311,6 +311,12 @@ class AppL10nEn extends AppL10n {
   String get editorFrameDeleted => 'Frame deleted';
 
   @override
+  String get editorDuplicate => 'Duplicate';
+
+  @override
+  String get editorDelete => 'Delete';
+
+  @override
   String get editorNoFrames => 'Set the grid first';
 
   @override
