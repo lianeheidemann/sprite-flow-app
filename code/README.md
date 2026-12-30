@@ -1,5 +1,12 @@
 # Código do SpriteFlow
 
+![Flutter 3.47.6](https://img.shields.io/badge/Flutter-3.47.6-02569B?style=for-the-badge&logo=flutter&logoColor=white)
+![Dart 3.13.5](https://img.shields.io/badge/Dart-3.13.5-0175C2?style=for-the-badge&logo=dart&logoColor=white)
+![Android Platform](https://img.shields.io/badge/Android-Platform-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Riverpod 3.4](https://img.shields.io/badge/Riverpod-3.4-2D6CDF?style=for-the-badge)
+![go_router 18](https://img.shields.io/badge/go__router-18-6D4AFF?style=for-the-badge)
+![image 4](https://img.shields.io/badge/image-4-F57C00?style=for-the-badge)
+
 Projeto Flutter do aplicativo. Todos os comandos deste arquivo rodam dentro da pasta `code`.
 
 ## Rodar
