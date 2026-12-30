@@ -39,7 +39,7 @@ As imagens são anteriores a estas decisões, que valem sobre elas:
 - não existem os ícones de compartilhar e de tema;
 - as setas de voltar e ir ficam no canto superior direito;
 - a grade não mostra o nome do arquivo nem os botões `−` e `+` nas bordas da prévia;
-- a prévia da grade tem cantos retos e, abaixo dela, as cores das linhas;
+- a prévia da grade tem cantos retos e, abaixo dela, à direita, um ícone que troca a cor das linhas: branco, preto e vermelho;
 - "Espaçamento" altera o vão entre os quadros.
 
 ## Fonte
@@ -79,7 +79,7 @@ O app tem **só o tema escuro**. Tokens em `app_colors.dart`; na tela, use `colo
 | Controle deslizante: trilho | `sliderTrack` | `#4C4757` |
 | Linha do tempo: trilho e botão | `scrubTrack`, `scrubThumb` | `#303747`, `#777777` |
 | Alça do painel inferior | `panelHandle` | `#5B6986` |
-| Linhas da grade, à escolha | `gridWhite`, `gridBlack`, `gridRed`, `gridGreen`, `gridPink` | `#E9F1FF`, `#000000`, `#FF3B3B`, `#22D96B`, `#FF3DDB` |
+| Linhas da grade, à escolha | `gridWhite`, `gridBlack`, `gridRed` | `#E9F1FF`, `#000000`, `#FF3B3B` |
 | Fundo xadrez (transparência) | `checkerDark`, `checkerLight` | `#454545`, `#555555` |
 
 ## Espaçamento
@@ -122,7 +122,7 @@ Toda borda tem **1 px**. Não use sombra: a separação vem da cor de fundo e da
 | Aba | 29 de altura | `tabHeight` |
 | Chip informativo e pílula | 17 de altura | `chipHeight` |
 | Chip de escolha | 34 de altura | `buttonHeight` |
-| Bolinha de cor | 24, em área de 36 × 36 | `colorDotSize`, `colorDotArea` |
+| Ícone que troca de cor | 18, em botão de 34 × 34 | `colorButtonIconSize`, `colorButtonSize` |
 | Campo só com números | 92 de largura; 72 para `%` | `numberFieldWidth`, `percentFieldWidth` |
 | Miniatura do resumo, em Exportar | 64 × 64 | `exportThumbSize` |
 | Área da imagem, em Pré-visualizar | 230 de altura | `previewHeight` |
@@ -149,7 +149,7 @@ Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Contin
 | Chip informativo | `SfCountChip` | resumo curto, sem toque |
 | Pílula | `SfPill` | quais quadros serão alterados: "Todos" ou "Quadro 4" |
 | Chip de escolha | `SfChoiceChip` | uma opção entre várias; ✓ na escolhida |
-| Escolha de cor | `SfColorDots` | bolinhas centralizadas; a escolhida tem anel `primary` |
+| Ícone que troca de cor | `SfColorButton` | pintado com a cor em uso; cada toque passa para a próxima |
 | Abas | `SfSegmentedTabs` | seções da mesma tela |
 | Linha do tempo | `SfScrubBar` | arrastar troca de quadro |
 | Painel inferior | `SfBottomPanel` | preso ao rodapé; a alça recolhe e abre |

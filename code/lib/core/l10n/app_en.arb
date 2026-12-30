@@ -105,7 +105,5 @@
   "settingsInterfaceSize": "Interface size",
   "gridLinesWhite": "White lines",
   "gridLinesBlack": "Black lines",
-  "gridLinesRed": "Red lines",
-  "gridLinesGreen": "Green lines",
-  "gridLinesPink": "Pink lines"
+  "gridLinesRed": "Red lines"
 }

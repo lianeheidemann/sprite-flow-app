@@ -54,8 +54,6 @@ abstract final class AppColors {
   static const gridWhite = onSurface;
   static const gridBlack = Color(0xFF000000);
   static const gridRed = Color(0xFFFF3B3B);
-  static const gridGreen = Color(0xFF22D96B);
-  static const gridPink = Color(0xFFFF3DDB);
 
   /// Alça do painel inferior.
   static const panelHandle = Color(0xFF5B6986);

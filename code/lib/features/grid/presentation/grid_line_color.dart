@@ -9,9 +9,7 @@ import '../../../core/theme/interface_scale.dart';
 enum GridLineColor {
   white(AppColors.gridWhite),
   black(AppColors.gridBlack),
-  red(AppColors.gridRed),
-  green(AppColors.gridGreen),
-  pink(AppColors.gridPink);
+  red(AppColors.gridRed);
 
   const GridLineColor(this.color);
 
@@ -28,9 +26,11 @@ class GridLineColorController extends Notifier<GridLineColor> {
     return GridLineColor.values.asNameMap()[saved] ?? GridLineColor.white;
   }
 
-  void set(GridLineColor color) {
-    state = color;
-    ref.read(preferencesProvider)?.setString(_key, color.name).ignore();
+  /// Passa para a próxima cor; depois da última, volta à primeira.
+  void next() {
+    const colors = GridLineColor.values;
+    state = colors[(state.index + 1) % colors.length];
+    ref.read(preferencesProvider)?.setString(_key, state.name).ignore();
   }
 }
 

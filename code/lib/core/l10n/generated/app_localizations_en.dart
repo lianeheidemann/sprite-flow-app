@@ -351,10 +351,4 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get gridLinesRed => 'Red lines';
-
-  @override
-  String get gridLinesGreen => 'Green lines';
-
-  @override
-  String get gridLinesPink => 'Pink lines';
 }

@@ -256,25 +256,37 @@ void main() {
         tester.widget<GridPreview>(find.byType(GridPreview)).lineColor;
     expect(cor(), GridLineColor.white.color);
 
+    // À direita, dentro do mesmo card da prévia.
+    final botao = find.byType(SfColorButton);
+    final card = find.ancestor(of: botao, matching: find.byType(SfCard));
+    expect(
+      tester.getRect(botao).right,
+      closeTo(tester.getRect(card).right - 15, 1.1),
+    );
+    expect(
+      find.descendant(of: card, matching: find.byType(GridPreview)),
+      findsOneWidget,
+    );
+
     for (final (nome, esperada) in [
       ('Linhas pretas', GridLineColor.black),
       ('Linhas vermelhas', GridLineColor.red),
-      ('Linhas verdes', GridLineColor.green),
       ('Linhas brancas', GridLineColor.white),
-      ('Linhas rosa', GridLineColor.pink),
+      ('Linhas pretas', GridLineColor.black),
     ]) {
-      await tester.tap(find.byTooltip(nome));
+      await tester.tap(botao);
       await tester.pumpAndSettle();
       expect(cor(), esperada.color);
+      expect(find.byTooltip(nome), findsOneWidget);
     }
-    expect(container.read(gridLineColorProvider), GridLineColor.pink);
+    expect(container.read(gridLineColorProvider), GridLineColor.black);
 
     // Outra abertura do app, com as mesmas preferências.
     final outra = ProviderContainer(
       overrides: [preferencesProvider.overrideWithValue(preferencias)],
     );
     addTearDown(outra.dispose);
-    expect(outra.read(gridLineColorProvider), GridLineColor.pink);
+    expect(outra.read(gridLineColorProvider), GridLineColor.black);
   });
 
   testWidgets('as duas setas ficam no canto direito, mesmo em tela estreita', (

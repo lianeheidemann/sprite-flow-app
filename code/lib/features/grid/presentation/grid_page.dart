@@ -109,24 +109,18 @@ class _Conteudo extends ConsumerWidget {
                   lineColor: corDasLinhas.color,
                 ),
                 const SizedBox(height: AppDimens.gapSm),
-                SfColorDots(
-                  colors: [
-                    for (final cor in GridLineColor.values)
-                      (
-                        color: cor.color,
-                        name: switch (cor) {
-                          GridLineColor.white => l10n.gridLinesWhite,
-                          GridLineColor.black => l10n.gridLinesBlack,
-                          GridLineColor.red => l10n.gridLinesRed,
-                          GridLineColor.green => l10n.gridLinesGreen,
-                          GridLineColor.pink => l10n.gridLinesPink,
-                        },
-                      ),
-                  ],
-                  selectedIndex: corDasLinhas.index,
-                  onChanged: (i) => ref
-                      .read(gridLineColorProvider.notifier)
-                      .set(GridLineColor.values[i]),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: SfColorButton(
+                    icon: LucideIcons.grid3x3,
+                    color: corDasLinhas.color,
+                    tooltip: switch (corDasLinhas) {
+                      GridLineColor.white => l10n.gridLinesWhite,
+                      GridLineColor.black => l10n.gridLinesBlack,
+                      GridLineColor.red => l10n.gridLinesRed,
+                    },
+                    onPressed: ref.read(gridLineColorProvider.notifier).next,
+                  ),
                 ),
               ],
             ),
