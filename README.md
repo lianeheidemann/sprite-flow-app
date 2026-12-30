@@ -115,7 +115,8 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
   </tbody>
 </table>
 
+
 #### Resultado:
 
-<img width="305" height="281" alt="1000484321" src="https://github.com/user-attachments/assets/8bc04298-1609-4d1e-92a7-dc8d2c0ed8bb" />
+<img width="305" height="281" alt="1000484321" src="https://github.com/user-attachments/assets/sprites/sprite-1-result-svg-motion-gallery-v1.webp" />
 
