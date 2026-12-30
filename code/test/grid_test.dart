@@ -15,7 +15,7 @@ import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
 import 'package:spriteflow/features/grid/presentation/frames_controller.dart';
 import 'package:spriteflow/features/grid/presentation/grid_controller.dart';
-import 'package:spriteflow/features/grid/presentation/grid_line_color.dart';
+import 'package:spriteflow/features/grid/presentation/grid_colors.dart';
 import 'package:spriteflow/features/grid/presentation/widgets/grid_preview.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
@@ -114,13 +114,18 @@ Future<ProviderContainer> pumpGrade(
   GridDetection? chute = _grade4x4,
   SpriteSlicer? slicer,
   SharedPreferences? preferencias,
+  bool transparente = false,
 }) async {
   final container = ProviderContainer(
     overrides: [
       preferencesProvider.overrideWithValue(preferencias),
       spriteSheetSourceProvider.overrideWithValue(_FonteFixa(folha)),
       sheetPixelsReaderProvider.overrideWithValue(
-        (_) async => (rgba: Uint8List(4), width: 1, height: 1),
+        (_) async => (
+          rgba: Uint8List.fromList([0, 0, 0, if (transparente) 0 else 255]),
+          width: 1,
+          height: 1,
+        ),
       ),
       gridDetectorProvider.overrideWithValue((_) async => chute),
       if (slicer != null) spriteSlicerProvider.overrideWithValue(slicer),
@@ -287,6 +292,53 @@ void main() {
     );
     addTearDown(outra.dispose);
     expect(outra.read(gridLineColorProvider), GridLineColor.black);
+  });
+
+  testWidgets('o fundo muda e fica guardado, em folha transparente', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferencias = await SharedPreferences.getInstance();
+    await pumpGrade(
+      tester,
+      folha: folhaExemplo,
+      preferencias: preferencias,
+      transparente: true,
+    );
+    Color? fundo() =>
+        tester.widget<GridPreview>(find.byType(GridPreview)).background;
+    expect(fundo(), isNull);
+    // O ícone das linhas continua no canto.
+    expect(
+      tester.getCenter(find.byIcon(LucideIcons.paintBucket)).dx,
+      lessThan(tester.getCenter(find.byIcon(LucideIcons.grid3x3)).dx),
+    );
+
+    for (final (nome, esperado) in [
+      ('Fundo branco', GridBackground.white),
+      ('Fundo preto', GridBackground.black),
+      ('Fundo padrão', GridBackground.standard),
+      ('Fundo branco', GridBackground.white),
+    ]) {
+      await tester.tap(find.byIcon(LucideIcons.paintBucket));
+      await tester.pumpAndSettle();
+      expect(fundo(), esperado.color);
+      expect(find.byTooltip(nome), findsOneWidget);
+    }
+
+    final outra = ProviderContainer(
+      overrides: [preferencesProvider.overrideWithValue(preferencias)],
+    );
+    addTearDown(outra.dispose);
+    expect(outra.read(gridBackgroundProvider), GridBackground.white);
+  });
+
+  testWidgets('folha sem transparência não mostra o ícone de fundo', (
+    tester,
+  ) async {
+    await pumpGrade(tester, folha: folhaExemplo);
+    expect(find.byIcon(LucideIcons.paintBucket), findsNothing);
+    expect(find.byIcon(LucideIcons.grid3x3), findsOneWidget);
   });
 
   testWidgets('as duas setas ficam no canto direito, mesmo em tela estreita', (

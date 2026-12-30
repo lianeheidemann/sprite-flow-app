@@ -39,7 +39,7 @@ As imagens são anteriores a estas decisões, que valem sobre elas:
 - não existem os ícones de compartilhar e de tema;
 - as setas de voltar e ir ficam no canto superior direito;
 - a grade não mostra o nome do arquivo nem os botões `−` e `+` nas bordas da prévia;
-- a prévia da grade tem cantos retos e, abaixo dela, à direita, um ícone que troca a cor das linhas: branco, preto e vermelho;
+- a prévia da grade tem cantos retos e, abaixo dela, à direita, os ícones que trocam a cor do fundo (padrão, branco e preto; só em folhas com transparência) e a das linhas (branco, preto e vermelho);
 - "Espaçamento" altera o vão entre os quadros.
 
 ## Fonte
@@ -80,6 +80,7 @@ O app tem **só o tema escuro**. Tokens em `app_colors.dart`; na tela, use `colo
 | Linha do tempo: trilho e botão | `scrubTrack`, `scrubThumb` | `#303747`, `#777777` |
 | Alça do painel inferior | `panelHandle` | `#5B6986` |
 | Linhas da grade, à escolha | `gridWhite`, `gridBlack`, `gridRed` | `#E9F1FF`, `#000000`, `#FF3B3B` |
+| Fundo da grade, à escolha | nenhum, `gridBackgroundWhite`, `gridBlack` | o do card, `#FFFFFF`, `#000000` |
 | Fundo xadrez (transparência) | `checkerDark`, `checkerLight` | `#454545`, `#555555` |
 
 ## Espaçamento
@@ -149,7 +150,7 @@ Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Contin
 | Chip informativo | `SfCountChip` | resumo curto, sem toque |
 | Pílula | `SfPill` | quais quadros serão alterados: "Todos" ou "Quadro 4" |
 | Chip de escolha | `SfChoiceChip` | uma opção entre várias; ✓ na escolhida |
-| Ícone que troca de cor | `SfColorButton` | pintado com a cor em uso; cada toque passa para a próxima |
+| Ícone que troca de cor | `SfColorButton` | mostra a cor em uso, no ícone ou no fundo; cada toque passa para a próxima |
 | Abas | `SfSegmentedTabs` | seções da mesma tela |
 | Linha do tempo | `SfScrubBar` | arrastar troca de quadro |
 | Painel inferior | `SfBottomPanel` | preso ao rodapé; a alça recolhe e abre |

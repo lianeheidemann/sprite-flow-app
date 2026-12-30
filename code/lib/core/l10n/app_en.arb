@@ -105,5 +105,8 @@
   "settingsInterfaceSize": "Interface size",
   "gridLinesWhite": "White lines",
   "gridLinesBlack": "Black lines",
-  "gridLinesRed": "Red lines"
+  "gridLinesRed": "Red lines",
+  "gridBackgroundStandard": "Default background",
+  "gridBackgroundWhite": "White background",
+  "gridBackgroundBlack": "Black background"
 }

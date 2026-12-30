@@ -217,5 +217,8 @@
   "settingsInterfaceSize": "Tamanho da interface",
   "gridLinesWhite": "Linhas brancas",
   "gridLinesBlack": "Linhas pretas",
-  "gridLinesRed": "Linhas vermelhas"
+  "gridLinesRed": "Linhas vermelhas",
+  "gridBackgroundStandard": "Fundo padrão",
+  "gridBackgroundWhite": "Fundo branco",
+  "gridBackgroundBlack": "Fundo preto"
 }

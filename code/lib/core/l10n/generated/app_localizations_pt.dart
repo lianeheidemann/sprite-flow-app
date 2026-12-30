@@ -351,4 +351,13 @@ class AppL10nPt extends AppL10n {
 
   @override
   String get gridLinesRed => 'Linhas vermelhas';
+
+  @override
+  String get gridBackgroundStandard => 'Fundo padrão';
+
+  @override
+  String get gridBackgroundWhite => 'Fundo branco';
+
+  @override
+  String get gridBackgroundBlack => 'Fundo preto';
 }

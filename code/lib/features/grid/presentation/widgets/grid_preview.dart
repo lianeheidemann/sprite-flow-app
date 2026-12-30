@@ -12,11 +12,15 @@ class GridPreview extends StatelessWidget {
     required this.sheet,
     required this.spec,
     required this.lineColor,
+    this.background,
   });
 
   final SpriteSheet sheet;
   final SliceSpec spec;
   final Color lineColor;
+
+  /// Aparece nas partes transparentes. `null` deixa ver o card.
+  final Color? background;
 
   /// Folhas altas param aqui; as largas usam só a altura de que precisam.
   static const _alturaMaxima = 220.0;
@@ -42,6 +46,7 @@ class GridPreview extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
+                if (background case final cor?) ColoredBox(color: cor),
                 Image.memory(
                   sheet.bytes,
                   fit: BoxFit.fill,
