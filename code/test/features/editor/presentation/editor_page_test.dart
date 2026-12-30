@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:spriteflow/app/app.dart';
-import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/editor/presentation/controllers/editor_controller.dart';
@@ -12,26 +10,17 @@ import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart'
 import 'package:spriteflow/features/editor/presentation/widgets/playback_card.dart';
 import 'package:spriteflow/features/grid/presentation/controllers/frames_controller.dart';
 
-import 'helpers/editor_frames.dart';
+import '../../../helpers/editor_frames.dart';
+import '../../../helpers/pump_app.dart';
 
 Future<ProviderContainer> pumpEditor(
   WidgetTester tester, {
   int frames = 16,
-  Size size = const Size(425, 871),
+  Size size = phoneSize,
 }) async {
-  await tester.binding.setSurfaceSize(size);
-  addTearDown(() => tester.binding.setSurfaceSize(null));
   final container = editorContainer(frames: frames);
-  addTearDown(container.dispose);
   await container.read(framesControllerProvider.future);
-  container.read(routerProvider).go(AppRoute.editor.path);
-  await tester.pumpWidget(
-    UncontrolledProviderScope(
-      container: container,
-      child: const SpriteFlowApp(),
-    ),
-  );
-  await tester.pumpAndSettle();
+  await pumpApp(tester, container, size: size, route: AppRoute.editor);
   return container;
 }
 
@@ -108,22 +97,22 @@ void main() {
     controller.select(0);
   });
 
-  for (final largura in [320.0, 425.0]) {
-    testWidgets('as opções de alinhar ficam no centro, em $largura', (
+  for (final width in [320.0, 425.0]) {
+    testWidgets('as opções de alinhar ficam no centro, em $width', (
       tester,
     ) async {
-      await pumpEditor(tester, size: Size(largura, 871));
+      await pumpEditor(tester, size: Size(width, 871));
       await tester.tap(find.text('Alinhar'));
       await tester.pumpAndSettle();
-      final meio = tester.getCenter(find.byType(SfBottomPanel)).dx;
-      for (final opcao in [
+      final middle = tester.getCenter(find.byType(SfBottomPanel)).dx;
+      for (final option in [
         'Centralizar na horizontal',
         'Centralizar na vertical',
       ]) {
         expect(
-          tester.getCenter(find.byTooltip(opcao)).dx,
-          closeTo(meio, 0.5),
-          reason: opcao,
+          tester.getCenter(find.byTooltip(option)).dx,
+          closeTo(middle, 0.5),
+          reason: option,
         );
       }
     });
@@ -232,8 +221,8 @@ void main() {
       testWidgets('$size: as áreas nunca se sobrepõem', (tester) async {
         await pumpEditor(tester, size: size, frames: 120);
         Rect? upper;
-        for (final aba in ['Mover', 'Alinhar']) {
-          final tab = find.text(aba);
+        for (final label in ['Mover', 'Alinhar']) {
+          final tab = find.text(label);
           await tester.ensureVisible(tab);
           await tester.tap(tab);
           await tester.pumpAndSettle();

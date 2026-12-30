@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:spriteflow/app/app.dart';
 import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/preferences/saved_choice.dart';
@@ -13,16 +12,15 @@ import 'package:spriteflow/features/editor/presentation/controllers/editor_contr
 import 'package:spriteflow/features/export/presentation/controllers/export_controller.dart';
 import 'package:spriteflow/features/grid/presentation/controllers/frames_controller.dart';
 
-import 'helpers/editor_frames.dart';
+import '../../helpers/editor_frames.dart';
+import '../../helpers/pump_app.dart';
 
 Future<ProviderContainer> _pump(
   WidgetTester tester, {
   AppRoute route = AppRoute.settings,
-  Size size = const Size(425, 871),
+  Size size = phoneSize,
   SharedPreferences? preferences,
 }) async {
-  await tester.binding.setSurfaceSize(size);
-  addTearDown(() => tester.binding.setSurfaceSize(null));
   final container = ProviderContainer(
     overrides: [
       preferencesProvider.overrideWithValue(preferences),
@@ -30,16 +28,8 @@ Future<ProviderContainer> _pump(
       animationExporterProvider.overrideWithValue((_) async => Uint8List(1)),
     ],
   );
-  addTearDown(container.dispose);
   await container.read(framesControllerProvider.future);
-  container.read(routerProvider).go(route.path);
-  await tester.pumpWidget(
-    UncontrolledProviderScope(
-      container: container,
-      child: const SpriteFlowApp(),
-    ),
-  );
-  await tester.pumpAndSettle();
+  await pumpApp(tester, container, size: size, route: route);
   return container;
 }
 

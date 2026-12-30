@@ -6,7 +6,7 @@ import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 import 'package:spriteflow/features/grid/domain/sprite_cut.dart';
 import 'package:spriteflow/features/grid/domain/sprite_islands.dart';
 
-import 'helpers/test_sheets.dart';
+import '../../../helpers/test_sheets.dart';
 
 /// O quadro recortado de [cell] com folga [padding].
 SheetPixels _cut(img.Image image, PixelRect cell, int padding) {

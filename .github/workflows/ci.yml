@@ -62,7 +62,6 @@ jobs:
           fi
 
       - name: Testes
-        # test/render_screens.dart fica de fora de propósito: não tem sufixo
-        # `_test` porque são goldens, que dependem da rasterização da
-        # plataforma e são gerados no Windows.
+        # As capturas, em tool/screenshots, ficam de fora: a rasterização varia
+        # entre máquinas.
         run: flutter test --reporter expanded

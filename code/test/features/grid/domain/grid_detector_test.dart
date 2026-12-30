@@ -6,31 +6,31 @@ import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 
 /// Monta uma folha sintética: fundo uniforme com um bloco opaco centralizado
 /// em cada célula da grade.
-SheetPixels folha({
+SheetPixels buildPixels({
   required int width,
   required int height,
   required int columns,
   required int rows,
-  required (int, int, int, int) fundo,
-  int blocoW = 18,
-  int blocoH = 24,
+  required (int, int, int, int) background,
+  int blockWidth = 18,
+  int blockHeight = 24,
 }) {
   final rgba = Uint8List(width * height * 4);
   for (var i = 0; i < width * height; i++) {
-    rgba[i * 4] = fundo.$1;
-    rgba[i * 4 + 1] = fundo.$2;
-    rgba[i * 4 + 2] = fundo.$3;
-    rgba[i * 4 + 3] = fundo.$4;
+    rgba[i * 4] = background.$1;
+    rgba[i * 4 + 1] = background.$2;
+    rgba[i * 4 + 2] = background.$3;
+    rgba[i * 4 + 3] = background.$4;
   }
 
-  final celulaW = width ~/ columns;
-  final celulaH = height ~/ rows;
+  final cellWidth = width ~/ columns;
+  final cellHeight = height ~/ rows;
   for (var r = 0; r < rows; r++) {
     for (var c = 0; c < columns; c++) {
-      final x0 = c * celulaW + (celulaW - blocoW) ~/ 2;
-      final y0 = r * celulaH + (celulaH - blocoH) ~/ 2;
-      for (var y = y0; y < y0 + blocoH; y++) {
-        for (var x = x0; x < x0 + blocoW; x++) {
+      final x0 = c * cellWidth + (cellWidth - blockWidth) ~/ 2;
+      final y0 = r * cellHeight + (cellHeight - blockHeight) ~/ 2;
+      for (var y = y0; y < y0 + blockHeight; y++) {
+        for (var x = x0; x < x0 + blockWidth; x++) {
           final i = (y * width + x) * 4;
           rgba[i] = 220;
           rgba[i + 1] = 60;
@@ -46,71 +46,71 @@ SheetPixels folha({
 void main() {
   group('detectGridSync', () {
     test('acha 4 x 4 numa folha de fundo cinza opaco', () {
-      final chute = detectGridSync(
-        folha(
+      final detection = detectGridSync(
+        buildPixels(
           width: 296,
           height: 200,
           columns: 4,
           rows: 4,
-          fundo: (128, 128, 128, 255),
+          background: (128, 128, 128, 255),
         ),
       );
 
-      expect(chute, isNotNull);
-      expect(chute!.spec.columns, 4);
-      expect(chute.spec.rows, 4);
+      expect(detection, isNotNull);
+      expect(detection!.spec.columns, 4);
+      expect(detection.spec.rows, 4);
     });
 
     test('acha 4 x 4 numa folha de fundo transparente', () {
-      final chute = detectGridSync(
-        folha(
+      final detection = detectGridSync(
+        buildPixels(
           width: 296,
           height: 200,
           columns: 4,
           rows: 4,
-          fundo: (0, 0, 0, 0),
+          background: (0, 0, 0, 0),
         ),
       );
 
-      expect(chute?.spec.columns, 4);
-      expect(chute?.spec.rows, 4);
+      expect(detection?.spec.columns, 4);
+      expect(detection?.spec.rows, 4);
     });
 
     test('o chute leva a quadros de 74 x 50, como o chip do Figma anuncia', () {
-      final chute = detectGridSync(
-        folha(
+      final detection = detectGridSync(
+        buildPixels(
           width: 296,
           height: 200,
           columns: 4,
           rows: 4,
-          fundo: (128, 128, 128, 255),
+          background: (128, 128, 128, 255),
         ),
       )!;
 
-      final spec = chute.spec;
-      final tamanho = spec.frameSizeIn(296, 200);
+      final spec = detection.spec;
+      final size = spec.frameSizeIn(296, 200);
 
       expect(spec.frameCount, 16);
-      expect(tamanho.width, 74);
-      expect(tamanho.height, 50);
+      expect(size.width, 74);
+      expect(size.height, 50);
     });
 
     test('um fundo opaco com ruído leve continua sendo fundo', () {
-      final sheet = folha(
+      final sheet = buildPixels(
         width: 296,
         height: 200,
         columns: 4,
         rows: 4,
-        fundo: (128, 128, 128, 255),
+        background: (128, 128, 128, 255),
       );
       for (var i = 0; i < 296 * 200; i += 7) {
         if (sheet.rgba[i * 4] == 128) sheet.rgba[i * 4] = 148;
       }
 
-      final chute = detectGridSync(sheet);
+      final detection = detectGridSync(sheet);
 
-      expect(chute?.spec, const SliceSpec(columns: 4, rows: 4));
-      expect(chute?.confidence, DetectionConfidence.high);
+      expect(detection?.spec, const SliceSpec(columns: 4, rows: 4));
+      expect(detection?.confidence, DetectionConfidence.high);
     });
 
     test('desiste quando a folha é toda fundo', () {
@@ -121,20 +121,20 @@ void main() {
     });
 
     test('uma única coluna continua sendo 1 x 1', () {
-      final chute = detectGridSync(
-        folha(
+      final detection = detectGridSync(
+        buildPixels(
           width: 64,
           height: 64,
           columns: 1,
           rows: 1,
-          fundo: (0, 0, 0, 0),
-          blocoW: 20,
-          blocoH: 20,
+          background: (0, 0, 0, 0),
+          blockWidth: 20,
+          blockHeight: 20,
         ),
       );
 
-      expect(chute?.spec.columns, 1);
-      expect(chute?.spec.rows, 1);
+      expect(detection?.spec.columns, 1);
+      expect(detection?.spec.rows, 1);
     });
   });
 
@@ -168,7 +168,7 @@ void main() {
     });
 
     test('margem e espaçamento encolhem o quadro', () {
-      const comAjuste = SliceSpec(
+      const adjusted = SliceSpec(
         columns: 4,
         rows: 4,
         margin: 2,
@@ -176,14 +176,14 @@ void main() {
         spacingY: 4,
       );
       // 296 - 2*2 = 292 de área; menos 3 calhas de 4 = 280; / 4 = 70.
-      expect(comAjuste.frameSizeIn(296, 200).width, 70);
-      expect(comAjuste.frameRect(0, 296, 200).left, 2);
-      expect(comAjuste.frameRect(1, 296, 200).left, 2 + 70 + 4);
+      expect(adjusted.frameSizeIn(296, 200).width, 70);
+      expect(adjusted.frameRect(0, 296, 200).left, 2);
+      expect(adjusted.frameRect(1, 296, 200).left, 2 + 70 + 4);
     });
 
     test('as bordas por lado se somam à margem', () {
-      const comBorda = SliceSpec(columns: 2, rows: 1, margin: 1, insetLeft: 9);
-      expect(comBorda.frameRect(0, 100, 50).left, 10);
+      const bordered = SliceSpec(columns: 2, rows: 1, margin: 1, insetLeft: 9);
+      expect(bordered.frameRect(0, 100, 50).left, 10);
     });
 
     test('fitsIn reprova um ajuste que zera o quadro', () {
@@ -195,29 +195,29 @@ void main() {
     });
 
     test('as guias caem entre os quadros', () {
-      List<int> cortes(List<({int start, int end})> vaos) => [
-        for (final v in vaos) ...{v.start, v.end},
+      List<int> cuts(List<({int start, int end})> gaps) => [
+        for (final v in gaps) ...{v.start, v.end},
       ];
-      expect(cortes(spec.columnGaps(296, 200)), [74, 148, 222]);
-      expect(cortes(spec.rowGaps(296, 200)), [50, 100, 150]);
+      expect(cuts(spec.columnGaps(296, 200)), [74, 148, 222]);
+      expect(cuts(spec.rowGaps(296, 200)), [50, 100, 150]);
     });
 
     test('o espaçamento abre um vão entre os quadros', () {
       const spec = SliceSpec(columns: 6, rows: 2, spacingX: 60, spacingY: 60);
-      final colunas = spec.columnGaps(2172, 724);
-      expect(colunas, hasLength(5));
-      expect(colunas.first, (start: 312, end: 372));
-      expect([for (final v in colunas) v.end - v.start], everyElement(60));
+      final columns = spec.columnGaps(2172, 724);
+      expect(columns, hasLength(5));
+      expect(columns.first, (start: 312, end: 372));
+      expect([for (final v in columns) v.end - v.start], everyElement(60));
       expect(spec.rowGaps(2172, 724), [(start: 332, end: 392)]);
     });
 
     test('o limite do espaçamento é o último valor que cabe', () {
       const spec = SliceSpec(columns: 6, rows: 2);
-      final limite = spec.maxSpacingIn(2172, 724);
-      expect(limite, 433);
-      SliceSpec com(int v) => spec.copyWith(spacingX: v, spacingY: v);
-      expect(com(limite).fitsIn(2172, 724), isTrue);
-      expect(com(limite + 1).fitsIn(2172, 724), isFalse);
+      final limit = spec.maxSpacingIn(2172, 724);
+      expect(limit, 433);
+      SliceSpec withSettings(int v) => spec.copyWith(spacingX: v, spacingY: v);
+      expect(withSettings(limit).fitsIn(2172, 724), isTrue);
+      expect(withSettings(limit + 1).fitsIn(2172, 724), isFalse);
       expect(const SliceSpec(columns: 1, rows: 1).maxSpacingIn(2172, 724), 0);
     });
   });

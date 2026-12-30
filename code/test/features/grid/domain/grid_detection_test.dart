@@ -8,7 +8,7 @@ import 'package:spriteflow/features/grid/domain/grid_detector.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 import 'package:spriteflow/features/grid/domain/sprite_islands.dart';
 
-import 'helpers/test_sheets.dart';
+import '../../../helpers/test_sheets.dart';
 
 GridDetection? detectSpriteGrid(img.Image image) =>
     detectGridSync(pixelsOf(image));

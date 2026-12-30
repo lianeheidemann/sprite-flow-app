@@ -1,68 +1,29 @@
-import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:spriteflow/app/app.dart';
 import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
 import 'package:spriteflow/features/import/presentation/controllers/import_controller.dart';
 
-/// PNG 1 x 1 válido — só precisa decodificar; as dimensões exibidas vêm do
-/// modelo, não dos bytes.
-final pngMinimo = base64Decode(
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk'
-  '+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
-);
-
-final folhaExemplo = SpriteSheet(
-  name: 'sprite_sheet.png',
-  bytes: pngMinimo,
-  width: 296,
-  height: 200,
-);
-
-/// Fonte controlada pelo teste, no lugar do seletor nativo.
-class FonteFalsa implements SpriteSheetSource {
-  FonteFalsa({this.resultado, this.erro});
-
-  SpriteSheet? resultado;
-  Object? erro;
-  int chamadas = 0;
-
-  @override
-  Future<SpriteSheet?> pick() async {
-    chamadas++;
-    final erro = this.erro;
-    if (erro != null) throw erro;
-    return resultado;
-  }
-}
+import '../../../helpers/pump_app.dart';
 
 Future<ProviderContainer> pumpImport(
   WidgetTester tester,
-  SpriteSheetSource fonte,
+  SpriteSheetSource source,
 ) async {
   final container = ProviderContainer(
-    overrides: [spriteSheetSourceProvider.overrideWithValue(fonte)],
+    overrides: [spriteSheetSourceProvider.overrideWithValue(source)],
   );
-  addTearDown(container.dispose);
-  await tester.pumpWidget(
-    UncontrolledProviderScope(
-      container: container,
-      child: const SpriteFlowApp(),
-    ),
-  );
-  await tester.pumpAndSettle();
+  await pumpApp(tester, container);
   return container;
 }
 
 void main() {
   testWidgets('tela vazia mostra o alvo de adicionar imagem', (tester) async {
-    await pumpImport(tester, FonteFalsa());
+    await pumpImport(tester, FakeSheetSource());
 
     expect(find.text('Adicionar imagem'), findsOneWidget);
     expect(find.text('PNG ou JPG'), findsOneWidget);
@@ -71,13 +32,13 @@ void main() {
   testWidgets('escolher um PNG mostra o preview com nome e dimensões', (
     tester,
   ) async {
-    final fonte = FonteFalsa(resultado: folhaExemplo);
-    await pumpImport(tester, fonte);
+    final source = FakeSheetSource(sheet: sampleSheet);
+    await pumpImport(tester, source);
 
     await tester.tap(find.text('Adicionar imagem'));
     await tester.pumpAndSettle();
 
-    expect(fonte.chamadas, 1);
+    expect(source.calls, 1);
     expect(find.text('sprite_sheet.png · 296 × 200 px'), findsOneWidget);
     expect(find.text('Escolher outro arquivo'), findsOneWidget);
     expect(find.text('Continuar'), findsOneWidget);
@@ -87,38 +48,38 @@ void main() {
   testWidgets('cancelar o seletor não descarta a folha já carregada', (
     tester,
   ) async {
-    final fonte = FonteFalsa(resultado: folhaExemplo);
-    final container = await pumpImport(tester, fonte);
+    final source = FakeSheetSource(sheet: sampleSheet);
+    final container = await pumpImport(tester, source);
 
     await tester.tap(find.text('Adicionar imagem'));
     await tester.pumpAndSettle();
 
     // Segunda escolha: o usuário cancela.
-    fonte.resultado = null;
+    source.sheet = null;
     await tester.tap(find.text('Escolher outro arquivo'));
     await tester.pumpAndSettle();
 
-    expect(fonte.chamadas, 2);
-    expect(container.read(importControllerProvider).value, folhaExemplo);
+    expect(source.calls, 2);
+    expect(container.read(importControllerProvider).value, sampleSheet);
     expect(find.text('sprite_sheet.png · 296 × 200 px'), findsOneWidget);
   });
 
   testWidgets('arquivo ilegível mostra o erro e permite tentar de novo', (
     tester,
   ) async {
-    final fonte = FonteFalsa(
-      erro: const SpriteSheetException(SpriteSheetErrorKind.notAnImage),
+    final source = FakeSheetSource(
+      error: const SpriteSheetException(SpriteSheetErrorKind.notAnImage),
     );
-    await pumpImport(tester, fonte);
+    await pumpImport(tester, source);
 
     await tester.tap(find.text('Adicionar imagem'));
     await tester.pumpAndSettle();
 
     expect(find.text('Não foi possível ler essa imagem'), findsOneWidget);
 
-    fonte
-      ..erro = null
-      ..resultado = folhaExemplo;
+    source
+      ..error = null
+      ..sheet = sampleSheet;
     await tester.tap(find.text('Tentar de novo'));
     await tester.pumpAndSettle();
 
@@ -128,7 +89,7 @@ void main() {
   testWidgets('"Continuar" leva para a grade', (tester) async {
     final container = await pumpImport(
       tester,
-      FonteFalsa(resultado: folhaExemplo),
+      FakeSheetSource(sheet: sampleSheet),
     );
 
     await tester.tap(find.text('Adicionar imagem'));
@@ -146,7 +107,7 @@ void main() {
   ) async {
     final container = await pumpImport(
       tester,
-      FonteFalsa(resultado: folhaExemplo),
+      FakeSheetSource(sheet: sampleSheet),
     );
     expect(find.byIcon(LucideIcons.chevronRight), findsNothing);
 
@@ -160,7 +121,7 @@ void main() {
   });
 
   testWidgets('a legenda acompanha o idioma', (tester) async {
-    await pumpImport(tester, FonteFalsa(resultado: folhaExemplo));
+    await pumpImport(tester, FakeSheetSource(sheet: sampleSheet));
 
     await tester.tap(find.text('Adicionar imagem'));
     await tester.pumpAndSettle();
@@ -175,13 +136,15 @@ void main() {
 
   test('o controller começa vazio', () {
     final container = ProviderContainer(
-      overrides: [spriteSheetSourceProvider.overrideWithValue(FonteFalsa())],
+      overrides: [
+        spriteSheetSourceProvider.overrideWithValue(FakeSheetSource()),
+      ],
     );
     addTearDown(container.dispose);
 
     expect(container.read(importControllerProvider).value, isNull);
     expect(
-      listEquals(folhaExemplo.bytes, pngMinimo),
+      listEquals(sampleSheet.bytes, tinyPng),
       isTrue,
       reason: 'os bytes originais não podem ser recomprimidos',
     );

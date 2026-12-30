@@ -2,33 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:spriteflow/app/app.dart';
 import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/l10n/locale_controller.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
 
-import 'helpers/editor_frames.dart';
+import '../helpers/editor_frames.dart';
+import '../helpers/pump_app.dart';
 
-/// Monta o app com um container próprio, para poder ler o estado depois.
-Future<ProviderContainer> pumpApp(
-  WidgetTester tester, {
+Future<ProviderContainer> _open(
+  WidgetTester tester, [
   ProviderContainer? container,
-}) async {
+]) async {
   container ??= ProviderContainer();
-  addTearDown(container.dispose);
-  await tester.pumpWidget(
-    UncontrolledProviderScope(
-      container: container,
-      child: const SpriteFlowApp(),
-    ),
-  );
-  await tester.pumpAndSettle();
+  await pumpApp(tester, container);
   return container;
 }
 
 void main() {
   testWidgets('abre em /import com a AppBar montada', (tester) async {
-    final container = await pumpApp(tester);
+    final container = await _open(tester);
 
     expect(find.text('SpriteFlow'), findsOneWidget);
     expect(find.text('Adicionar imagem'), findsOneWidget);
@@ -36,7 +28,7 @@ void main() {
   });
 
   testWidgets('cada rota monta e mostra o seu conteúdo', (tester) async {
-    final container = await pumpApp(tester);
+    final container = await _open(tester);
     final router = container.read(routerProvider);
 
     for (final route in AppRoute.values) {
@@ -66,12 +58,12 @@ void main() {
   });
 
   testWidgets('nenhuma tela mostra o ícone de compartilhar', (tester) async {
-    final container = await pumpApp(tester);
+    final container = await _open(tester);
 
-    for (final rota in AppRoute.values) {
-      container.read(routerProvider).go(rota.path);
+    for (final route in AppRoute.values) {
+      container.read(routerProvider).go(route.path);
       await tester.pumpAndSettle();
-      expect(find.byIcon(LucideIcons.share2), findsNothing, reason: rota.name);
+      expect(find.byIcon(LucideIcons.share2), findsNothing, reason: route.name);
     }
   });
 
@@ -80,21 +72,21 @@ void main() {
   ) async {
     tester.platformDispatcher.platformBrightnessTestValue = Brightness.light;
     addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
-    final container = await pumpApp(tester);
+    final container = await _open(tester);
 
-    for (final rota in AppRoute.values) {
-      container.read(routerProvider).go(rota.path);
+    for (final route in AppRoute.values) {
+      container.read(routerProvider).go(route.path);
       await tester.pumpAndSettle();
-      final tema = Theme.of(tester.element(find.byType(Scaffold).last));
-      expect(tema.brightness, Brightness.dark, reason: rota.name);
-      expect(find.byIcon(LucideIcons.sun), findsNothing, reason: rota.name);
+      final theme = Theme.of(tester.element(find.byType(Scaffold).last));
+      expect(theme.brightness, Brightness.dark, reason: route.name);
+      expect(find.byIcon(LucideIcons.sun), findsNothing, reason: route.name);
     }
   });
 
   testWidgets('o ícone de globo troca o idioma e os textos acompanham', (
     tester,
   ) async {
-    final container = await pumpApp(tester);
+    final container = await _open(tester);
 
     expect(container.read(localeControllerProvider), defaultLocale);
     expect(find.text('Adicionar imagem'), findsOneWidget);
@@ -109,7 +101,7 @@ void main() {
   testWidgets('o editor mostra só configurações e download na AppBar', (
     tester,
   ) async {
-    final container = await pumpApp(tester);
+    final container = await _open(tester);
 
     container.read(routerProvider).go(AppRoute.editor.path);
     await tester.pumpAndSettle();
@@ -121,17 +113,17 @@ void main() {
   });
 
   testWidgets('a tela inicial não mostra a seta de voltar', (tester) async {
-    await pumpApp(tester);
+    await _open(tester);
 
     expect(find.byIcon(LucideIcons.chevronLeft), findsNothing);
   });
 
   testWidgets('cada seta só aparece onde há para onde ir', (tester) async {
-    final container = await pumpApp(tester);
+    final container = await _open(tester);
     final router = container.read(routerProvider);
 
     // (voltar, avançar), sem nenhuma folha importada.
-    const esperado = {
+    const expected = {
       AppRoute.import: (false, false),
       AppRoute.grid: (true, false),
       AppRoute.editor: (true, false),
@@ -139,25 +131,25 @@ void main() {
       AppRoute.preview: (true, false),
       AppRoute.settings: (true, false),
     };
-    for (final MapEntry(key: rota, value: (voltar, avancar))
-        in esperado.entries) {
-      router.go(rota.path);
+    for (final MapEntry(key: route, value: (back, forward))
+        in expected.entries) {
+      router.go(route.path);
       await tester.pumpAndSettle();
       expect(
         find.byIcon(LucideIcons.chevronLeft),
-        voltar ? findsOneWidget : findsNothing,
-        reason: 'voltar em ${rota.name}',
+        back ? findsOneWidget : findsNothing,
+        reason: 'voltar em ${route.name}',
       );
       expect(
         find.byIcon(LucideIcons.chevronRight),
-        avancar ? findsOneWidget : findsNothing,
-        reason: 'avançar em ${rota.name}',
+        forward ? findsOneWidget : findsNothing,
+        reason: 'avançar em ${route.name}',
       );
     }
   });
 
   testWidgets('a seta de avançar leva do editor à exportação', (tester) async {
-    final container = await pumpApp(tester, container: editorContainer());
+    final container = await _open(tester, editorContainer());
     final router = container.read(routerProvider);
     router.go(AppRoute.editor.path);
     await tester.pumpAndSettle();
@@ -170,13 +162,13 @@ void main() {
   testWidgets('a seta de voltar leva à etapa anterior do fluxo', (
     tester,
   ) async {
-    final container = await pumpApp(tester);
+    final container = await _open(tester);
     final router = container.read(routerProvider);
 
     router.go(AppRoute.preview.path);
     await tester.pumpAndSettle();
 
-    for (final esperado in [
+    for (final expected in [
       AppRoute.export,
       AppRoute.editor,
       AppRoute.grid,
@@ -184,7 +176,7 @@ void main() {
     ]) {
       await tester.tap(find.byIcon(LucideIcons.chevronLeft));
       await tester.pumpAndSettle();
-      expect(router.state.uri.path, esperado.path);
+      expect(router.state.uri.path, expected.path);
     }
     expect(find.byIcon(LucideIcons.chevronLeft), findsNothing);
   });
@@ -192,7 +184,7 @@ void main() {
   testWidgets('voltar de configurações retorna à tela de onde se veio', (
     tester,
   ) async {
-    final container = await pumpApp(tester);
+    final container = await _open(tester);
     final router = container.read(routerProvider);
 
     router.go(AppRoute.editor.path);
@@ -208,7 +200,7 @@ void main() {
   });
 
   testWidgets('o voltar do sistema também volta uma etapa', (tester) async {
-    final container = await pumpApp(tester);
+    final container = await _open(tester);
     final router = container.read(routerProvider);
 
     router.go(AppRoute.editor.path);

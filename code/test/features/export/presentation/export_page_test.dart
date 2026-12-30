@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:spriteflow/app/app.dart';
 import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
@@ -16,7 +15,8 @@ import 'package:spriteflow/features/export/domain/export_settings.dart';
 import 'package:spriteflow/features/export/presentation/controllers/export_controller.dart';
 import 'package:spriteflow/features/grid/presentation/controllers/frames_controller.dart';
 
-import 'helpers/editor_frames.dart';
+import '../../../helpers/editor_frames.dart';
+import '../../../helpers/pump_app.dart';
 
 final _file = Uint8List.fromList([1, 2, 3]);
 
@@ -27,12 +27,10 @@ Future<ProviderContainer> _pump(
   // Sem repetição, a animação da prévia termina e o teste não espera para
   // sempre.
   bool loop = false,
-  Size size = const Size(425, 871),
+  Size size = phoneSize,
   Future<Uint8List> Function(ExportJob)? exporter,
   FileSaver? saver,
 }) async {
-  await tester.binding.setSurfaceSize(size);
-  addTearDown(() => tester.binding.setSurfaceSize(null));
   final container = ProviderContainer(
     overrides: [
       framesControllerProvider.overrideWith(
@@ -44,21 +42,11 @@ Future<ProviderContainer> _pump(
       fileSaverProvider.overrideWithValue(saver ?? (_, _, _) async => true),
     ],
   );
-  addTearDown(container.dispose);
   await container.read(framesControllerProvider.future);
   if (!loop) container.read(editorControllerProvider.notifier).toggleLoop();
-  container.read(routerProvider).go(route.path);
-  await tester.pumpWidget(
-    UncontrolledProviderScope(
-      container: container,
-      child: const SpriteFlowApp(),
-    ),
-  );
-  await tester.pumpAndSettle();
+  await pumpApp(tester, container, size: size, route: route);
   return container;
 }
-
-String _path(ProviderContainer c) => c.read(routerProvider).state.uri.path;
 
 void main() {
   testWidgets('o resumo usa a velocidade e a repetição do editor', (
@@ -127,20 +115,20 @@ void main() {
     expect(find.byIcon(LucideIcons.chevronLeft), findsOneWidget);
     await tester.tap(find.byIcon(LucideIcons.chevronRight));
     await tester.pumpAndSettle();
-    expect(_path(container), AppRoute.preview.path);
+    expect(pathOf(container), AppRoute.preview.path);
 
     // A última tela só volta.
     expect(find.byIcon(LucideIcons.chevronRight), findsNothing);
     await tester.tap(find.byIcon(LucideIcons.chevronLeft));
     await tester.pumpAndSettle();
-    expect(_path(container), AppRoute.export.path);
+    expect(pathOf(container), AppRoute.export.path);
   });
 
   testWidgets('o ícone de baixar do editor abre a exportação', (tester) async {
     final container = await _pump(tester, route: AppRoute.editor);
     await tester.tap(find.byIcon(LucideIcons.arrowDownToLine));
     await tester.pumpAndSettle();
-    expect(_path(container), AppRoute.export.path);
+    expect(pathOf(container), AppRoute.export.path);
   });
 
   testWidgets('salvar leva à prévia, e voltar mantém as escolhas', (
@@ -152,12 +140,12 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Salvar'));
     await tester.pumpAndSettle();
-    expect(_path(container), AppRoute.preview.path);
+    expect(pathOf(container), AppRoute.preview.path);
     expect(find.text('meu_gato.webp · 60 × 40 px'), findsOneWidget);
 
     await tester.tap(find.text('Voltar'));
     await tester.pumpAndSettle();
-    expect(_path(container), AppRoute.export.path);
+    expect(pathOf(container), AppRoute.export.path);
     expect(find.text('meu/gato'), findsOneWidget);
     expect(find.text('.webp'), findsOneWidget);
   });

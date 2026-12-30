@@ -7,7 +7,7 @@ import 'package:spriteflow/core/imaging/pixels.dart';
 import 'package:spriteflow/features/grid/domain/content_reader.dart';
 import 'package:spriteflow/features/grid/domain/sprite_islands.dart';
 
-import 'helpers/test_sheets.dart';
+import '../../../helpers/test_sheets.dart';
 
 img.Image _blank(int width, int height) =>
     img.Image(width: width, height: height, numChannels: 4);

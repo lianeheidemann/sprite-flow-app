@@ -22,8 +22,9 @@ As interfaces são **sempre minimalistas, modernas e intuitivas, com o mínimo d
 4. **Todo texto visível** fica em `code/lib/core/l10n/`, em português e inglês. Botão só com ícone precisa de `tooltip`.
 5. **Teste em larguras de 320, 360 e 425**, e em 320 com a interface a 120%. Nada pode ser cortado.
 6. **Nas capturas das telas**, use a folha `assets/sprites/sprite-1-svg-motion-gallery-v1 .png`. A ferramenta em `code/tool/screenshots/` já a usa.
-7. **Antes do commit**, siga "Antes de enviar" em [`code/README.md`](code/README.md#antes-de-enviar).
-8. **Trabalhe só na branch `develop`.** A `main` recebe as mudanças quando a responsável pelo projeto pedir.
+7. **Respeite as dependências** entre as pastas, descritas em [`code/README.md`](code/README.md#dependências).
+8. **Antes do commit**, siga "Antes de enviar" em [`code/README.md`](code/README.md#antes-de-enviar).
+9. **Trabalhe só na branch `develop`.** A `main` recebe as mudanças quando a responsável pelo projeto pedir.
 
 ## Versão
 
@@ -144,7 +145,7 @@ Toda borda tem **1 px**. Não use sombra: a separação vem da cor de fundo e da
 | Chave | 48 × 23 | em `SfToggle` |
 | Controle deslizante | trilho de 3, botão de 16 | em `SfSliderRow` |
 
-Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Continuar" tem 51.
+Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Continuar" tem 51 (`importContinueHeight`).
 
 ## Componentes
 
@@ -159,6 +160,9 @@ Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Contin
 | Ícone que liga e desliga | `SfIconToggle` | sem fundo; claro ligado, apagado desligado |
 | Contador | `SfStepper` | rótulo em cima; `−`, valor, `+` |
 | Controle deslizante | `SfSliderRow` | rótulo em cima, valor ou campo à direita dele; `−` e `+` nas pontas só no editor; azul e com marcas em Tamanho da interface |
+| Medida em pixels | `SfPixelSlider` | `SfSliderRow` com pixels inteiros, a partir de zero |
+| Conteúdo com botões no fundo | `SfPageBody` | os cards rolam; os botões ficam sempre visíveis |
+| Aviso curto | `showSfMessage` | no pé da tela, no lugar do anterior; pode ter um botão, como "Desfazer" |
 | Chave | `SfToggle` | ligar e desligar uma opção |
 | Ajuda | `SfHelpIcon` | interrogação ao lado do título; o toque mostra o texto |
 | Chip informativo | `SfCountChip` | resumo curto, sem toque |

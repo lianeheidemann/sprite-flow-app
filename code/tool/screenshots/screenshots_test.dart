@@ -12,7 +12,6 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:spriteflow/app/app.dart';
 import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/features/editor/presentation/controllers/editor_controller.dart';
@@ -27,16 +26,16 @@ import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
 import 'package:spriteflow/features/grid/presentation/controllers/frames_controller.dart';
 import 'package:spriteflow/features/grid/presentation/controllers/grid_controller.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
-import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
 import 'package:spriteflow/features/import/presentation/controllers/import_controller.dart';
 
+import '../../test/helpers/pump_app.dart';
+
 /// A folha usada em todas as capturas. O espaço antes de `.png` é do arquivo.
-const _folhaDeTeste = '../assets/sprites/sprite-1-svg-motion-gallery-v1 .png';
+const _testSheet = '../assets/sprites/sprite-1-svg-motion-gallery-v1 .png';
 
 const _logo = 'assets/images/spriteflow_logo.png';
 
 /// Tamanho do frame do Figma, renderizado em 2x.
-const _tamanho = Size(425, 871);
 const _pixelRatio = 2.0;
 
 /// Carrega as fontes reais — sem isso o flutter_test desenha todo texto como
@@ -82,80 +81,65 @@ Future<void> warmImage(ImageProvider provider) async {
   await done.future;
 }
 
-/// Entrega sempre a mesma folha, no lugar do seletor de arquivos.
-class _FonteFixa implements SpriteSheetSource {
-  const _FonteFixa(this.folha);
+class _FixedSlicer implements SpriteSlicer {
+  const _FixedSlicer(this.frames);
 
-  final SpriteSheet folha;
-
-  @override
-  Future<SpriteSheet?> pick() async => folha;
-}
-
-class _RecorteFixo implements SpriteSlicer {
-  const _RecorteFixo(this.quadros);
-
-  final List<SpriteFrame> quadros;
+  final List<SpriteFrame> frames;
 
   @override
   Future<List<SpriteFrame>> slice(
     Uint8List bytes,
     SliceSpec spec, {
     int cutPadding = 0,
-  }) async => quadros;
+  }) async => frames;
 }
 
-Future<void> _capturar(
+Future<void> _capture(
   WidgetTester tester,
-  String nome, {
-  bool importar = false,
-  AppRoute rota = AppRoute.import,
-  Future<void> Function()? preparar,
+  String name, {
+  bool import = false,
+  AppRoute route = AppRoute.import,
+  Future<void> Function()? prepare,
 }) async {
   tester.view
-    ..physicalSize = _tamanho * _pixelRatio
+    ..physicalSize = phoneSize * _pixelRatio
     ..devicePixelRatio = _pixelRatio;
   addTearDown(tester.view.reset);
 
   // Folha, pixels e grade são calculados de verdade, mas fora do relógio falso
   // do teste, que não espera o codec nem outro isolate.
-  final (folha, pixels, grade, quadros, imagens) = (await tester.runAsync(
+  final (sheet, pixels, grid, frames, images) = (await tester.runAsync(
     () async {
-      final bytes = await File(_folhaDeTeste).readAsBytes();
+      final bytes = await File(_testSheet).readAsBytes();
       final pixels = await readSheetPixels(bytes);
-      final folha = SpriteSheet(
+      final sheet = SpriteSheet(
         name: 'sprite-1-svg-motion-gallery-v1.png',
         bytes: bytes,
         width: pixels.width,
         height: pixels.height,
       );
-      final grade = (await detectGrid(pixels))!;
-      final quadros = await const ImageSpriteSlicer().slice(bytes, grade.spec);
-      return (folha, pixels, grade, quadros, await decodeFrames(quadros));
+      final grid = (await detectGrid(pixels))!;
+      final frames = await const ImageSpriteSlicer().slice(bytes, grid.spec);
+      return (sheet, pixels, grid, frames, await decodeFrames(frames));
     },
   ))!;
 
   final container = ProviderContainer(
     overrides: [
-      spriteSheetSourceProvider.overrideWithValue(_FonteFixa(folha)),
+      spriteSheetSourceProvider.overrideWithValue(
+        FakeSheetSource(sheet: sheet),
+      ),
       sheetPixelsReaderProvider.overrideWithValue((_) async => pixels),
-      gridDetectorProvider.overrideWithValue((_) async => grade),
-      frameImagesProvider.overrideWith((_) async => imagens),
-      spriteSlicerProvider.overrideWithValue(_RecorteFixo(quadros)),
-      animationExporterProvider.overrideWithValue((_) async => folha.bytes),
+      gridDetectorProvider.overrideWithValue((_) async => grid),
+      frameImagesProvider.overrideWith((_) async => images),
+      spriteSlicerProvider.overrideWithValue(_FixedSlicer(frames)),
+      animationExporterProvider.overrideWithValue((_) async => sheet.bytes),
     ],
   );
-  addTearDown(container.dispose);
 
-  await tester.pumpWidget(
-    UncontrolledProviderScope(
-      container: container,
-      child: const SpriteFlowApp(),
-    ),
-  );
-  await tester.pumpAndSettle();
+  await pumpApp(tester, container);
 
-  if (importar) {
+  if (import) {
     await container.read(importControllerProvider.notifier).pick();
     await tester.pumpAndSettle();
   }
@@ -163,41 +147,41 @@ Future<void> _capturar(
     AppRoute.editor,
     AppRoute.export,
     AppRoute.preview,
-  }.contains(rota)) {
+  }.contains(route)) {
     await container.read(gridControllerProvider.future);
     await container.read(framesControllerProvider.notifier).slice();
   }
   // Com repetição, a animação da prévia nunca termina. Assim, ela para no
   // último quadro.
-  if (rota == AppRoute.preview) {
+  if (route == AppRoute.preview) {
     container.read(editorControllerProvider.notifier).toggleLoop();
   }
   // Sempre o mesmo nome, em vez do sorteado.
   container
       .read(exportControllerProvider.notifier)
       .setFileName('SpriteFlow_248259');
-  container.read(routerProvider).go(rota.path);
+  container.read(routerProvider).go(route.path);
   await tester.pumpAndSettle();
 
   await tester.runAsync(() async {
     await warmImage(const AssetImage(_logo));
-    await warmImage(MemoryImage(folha.bytes));
+    await warmImage(MemoryImage(sheet.bytes));
   });
   await tester.pumpAndSettle();
-  await preparar?.call();
+  await prepare?.call();
   await tester.pumpAndSettle();
 
   // captureImage do golden ignora o devicePixelRatio da view; por isso a
   // imagem é gerada aqui, já em 2x.
-  final camada = tester.binding.renderViews.first.debugLayer! as OffsetLayer;
-  final imagem = await tester.runAsync(
-    () => camada.toImage(Offset.zero & (_tamanho * _pixelRatio)),
+  final layer = tester.binding.renderViews.first.debugLayer! as OffsetLayer;
+  final image = await tester.runAsync(
+    () => layer.toImage(Offset.zero & (phoneSize * _pixelRatio)),
   );
   await expectLater(
-    Future<ui.Image>.value(imagem),
-    matchesGoldenFile('../../../docs/screenshots/$nome.png'),
+    Future<ui.Image>.value(image),
+    matchesGoldenFile('../../../docs/screenshots/$name.png'),
   );
-  imagem!.dispose();
+  image!.dispose();
 }
 
 void main() {
@@ -206,49 +190,49 @@ void main() {
     await loadFonts();
   });
 
-  testWidgets('importar', (tester) => _capturar(tester, 'import'));
+  testWidgets('importar', (tester) => _capture(tester, 'import'));
 
   testWidgets(
     'importar com prévia',
-    (tester) => _capturar(tester, 'import_preview', importar: true),
+    (tester) => _capture(tester, 'import_preview', import: true),
   );
 
   testWidgets(
     'grade',
-    (tester) => _capturar(tester, 'grid', importar: true, rota: AppRoute.grid),
+    (tester) => _capture(tester, 'grid', import: true, route: AppRoute.grid),
   );
 
   testWidgets(
     'mover',
     (tester) =>
-        _capturar(tester, 'editor_move', importar: true, rota: AppRoute.editor),
+        _capture(tester, 'editor_move', import: true, route: AppRoute.editor),
   );
 
   testWidgets(
     'alinhar',
-    (tester) => _capturar(
+    (tester) => _capture(
       tester,
       'editor_align',
-      importar: true,
-      rota: AppRoute.editor,
-      preparar: () => tester.tap(find.text('Alinhar')),
+      import: true,
+      route: AppRoute.editor,
+      prepare: () => tester.tap(find.text('Alinhar')),
     ),
   );
 
   testWidgets(
     'exportar',
     (tester) =>
-        _capturar(tester, 'export', importar: true, rota: AppRoute.export),
+        _capture(tester, 'export', import: true, route: AppRoute.export),
   );
 
   testWidgets(
     'pré-visualizar',
     (tester) =>
-        _capturar(tester, 'preview', importar: true, rota: AppRoute.preview),
+        _capture(tester, 'preview', import: true, route: AppRoute.preview),
   );
 
   testWidgets(
     'configurações',
-    (tester) => _capturar(tester, 'settings', rota: AppRoute.settings),
+    (tester) => _capture(tester, 'settings', route: AppRoute.settings),
   );
 }
