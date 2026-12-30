@@ -1,0 +1,169 @@
+// Gera os prints da interface usados no README, em docs/screenshots/.
+//
+//   flutter test tool/screenshots --update-goldens
+//
+// Fica fora de `test/` de propósito: goldens variam entre máquinas (fontes,
+// antialiasing), então não entram no `flutter test` do CI.
+import 'dart:async';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:spriteflow/app.dart';
+import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/features/grid/data/sheet_pixels_reader.dart';
+import 'package:spriteflow/features/grid/domain/grid_detector.dart';
+import 'package:spriteflow/features/grid/presentation/grid_controller.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
+import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
+import 'package:spriteflow/features/import/presentation/import_controller.dart';
+
+import 'sample_sprite.dart';
+
+const _logo = 'assets/images/spriteflow_logo.png';
+
+/// Tamanho do frame do Figma, renderizado em 2x.
+const _tamanho = Size(425, 871);
+const _pixelRatio = 2.0;
+
+/// Carrega as fontes reais — sem isso o flutter_test desenha todo texto como
+/// retângulos e a comparação visual com o Figma não vale nada.
+Future<void> loadFonts() async {
+  Future<void> load(String family, List<String> assets) async {
+    final loader = FontLoader(family);
+    for (final asset in assets) {
+      loader.addFont(rootBundle.load(asset));
+    }
+    await loader.load();
+  }
+
+  await load('Inter', [
+    'assets/fonts/Inter-Regular.ttf',
+    'assets/fonts/Inter-Medium.ttf',
+    'assets/fonts/Inter-SemiBold.ttf',
+  ]);
+  // Os IconData do lucide usam fontPackage, então a família efetiva leva o
+  // prefixo `packages/<pacote>/`.
+  await load('packages/lucide_icons_flutter/Lucide', [
+    'packages/lucide_icons_flutter/assets/lucide.ttf',
+  ]);
+}
+
+/// Resolve uma imagem fora do relógio falso do teste, para que ela já esteja no
+/// cache quando o frame for capturado.
+Future<void> warmImage(ImageProvider provider) async {
+  final done = Completer<void>();
+  final stream = provider.resolve(ImageConfiguration.empty);
+  late final ImageStreamListener listener;
+  listener = ImageStreamListener(
+    (_, _) {
+      if (!done.isCompleted) done.complete();
+      stream.removeListener(listener);
+    },
+    onError: (_, _) {
+      if (!done.isCompleted) done.complete();
+      stream.removeListener(listener);
+    },
+  );
+  stream.addListener(listener);
+  await done.future;
+}
+
+/// Entrega sempre a mesma folha, no lugar do seletor de arquivos.
+class _FonteFixa implements SpriteSheetSource {
+  const _FonteFixa(this.folha);
+
+  final SpriteSheet folha;
+
+  @override
+  Future<SpriteSheet?> pick() async => folha;
+}
+
+Future<void> _capturar(
+  WidgetTester tester,
+  String nome, {
+  bool importar = false,
+  AppRoute rota = AppRoute.import,
+}) async {
+  tester.view
+    ..physicalSize = _tamanho * _pixelRatio
+    ..devicePixelRatio = _pixelRatio;
+  addTearDown(tester.view.reset);
+
+  // Folha, pixels e grade são calculados de verdade, mas fora do relógio falso
+  // do teste, que não espera o codec nem outro isolate.
+  final (folha, pixels, grade) = (await tester.runAsync(() async {
+    final bytes = await buildSampleSpriteSheet();
+    final pixels = await readSheetPixels(bytes);
+    final folha = SpriteSheet(
+      name: 'morcego_voando.png',
+      bytes: bytes,
+      width: pixels.width,
+      height: pixels.height,
+    );
+    return (folha, pixels, await detectGrid(pixels));
+  }))!;
+
+  final container = ProviderContainer(
+    overrides: [
+      spriteSheetSourceProvider.overrideWithValue(_FonteFixa(folha)),
+      sheetPixelsReaderProvider.overrideWithValue((_) async => pixels),
+      gridDetectorProvider.overrideWithValue((_) async => grade),
+    ],
+  );
+  addTearDown(container.dispose);
+
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: const SpriteFlowApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+
+  if (importar) {
+    await container.read(importControllerProvider.notifier).pick();
+    await tester.pumpAndSettle();
+  }
+  container.read(routerProvider).go(rota.path);
+  await tester.pumpAndSettle();
+
+  await tester.runAsync(() async {
+    await warmImage(const AssetImage(_logo));
+    await warmImage(MemoryImage(folha.bytes));
+  });
+  await tester.pumpAndSettle();
+
+  // captureImage do golden ignora o devicePixelRatio da view; por isso a
+  // imagem é gerada aqui, já em 2x.
+  final camada = tester.binding.renderViews.first.debugLayer! as OffsetLayer;
+  final imagem = await tester.runAsync(
+    () => camada.toImage(Offset.zero & (_tamanho * _pixelRatio)),
+  );
+  await expectLater(
+    Future<ui.Image>.value(imagem),
+    matchesGoldenFile('../../docs/screenshots/$nome.png'),
+  );
+  imagem!.dispose();
+}
+
+void main() {
+  setUpAll(() async {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    await loadFonts();
+  });
+
+  testWidgets('importar', (tester) => _capturar(tester, 'import'));
+
+  testWidgets(
+    'importar com prévia',
+    (tester) => _capturar(tester, 'import_preview', importar: true),
+  );
+
+  testWidgets(
+    'grade',
+    (tester) => _capturar(tester, 'grid', importar: true, rota: AppRoute.grid),
+  );
+}

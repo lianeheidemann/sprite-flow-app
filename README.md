@@ -4,6 +4,14 @@ App Flutter (Android/iOS) que importa uma sprite sheet, fatia em quadros, permit
 
 Design: [Figma — SpriteFlow UI Editável](https://www.figma.com/design/d3fjN04qLjZZJda3atwFol/SpriteFlow-%E2%80%94-UI-Edit%C3%A1vel)
 
+## Interface
+
+| Importar | Prévia da sprite sheet | Grade |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/import.png" width="240" alt="Tela Importar, com o botão Adicionar imagem"> | <img src="docs/screenshots/import_preview.png" width="240" alt="Tela Importar com a prévia da sprite sheet escolhida"> | <img src="docs/screenshots/grid.png" width="240" alt="Tela da grade, com a sprite sheet dividida em 8 quadros"> |
+
+As telas de edição, exportação e configurações ainda estão em construção.
+
 ## Rodando
 
 ```bash
@@ -22,6 +30,7 @@ Requer Flutter **3.47.6** (a mesma versão usada no CI).
 | `dart format lib test` | formatação — o CI reprova se houver diferença |
 | `flutter test test/render_screens.dart` | compara os renders das telas com os goldens |
 | `flutter test test/render_screens.dart --update-goldens` | regera os goldens |
+| `flutter test tool/screenshots --update-goldens` | regera as capturas deste README |
 
 Os goldens vivem em `test/goldens/` e servem para conferir fidelidade ao Figma. Como dependem da rasterização da plataforma e são gerados no Windows, o arquivo `test/render_screens.dart` **não** tem sufixo `_test` — assim fica fora do `flutter test` padrão e do CI, e só roda quando você pede.
 
