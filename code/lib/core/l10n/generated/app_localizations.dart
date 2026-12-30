@@ -121,6 +121,12 @@ abstract class AppL10n {
   /// **'Tentar de novo'**
   String get commonRetry;
 
+  /// No description provided for @commonOk.
+  ///
+  /// In pt, this message translates to:
+  /// **'OK'**
+  String get commonOk;
+
   /// No description provided for @commonUndo.
   ///
   /// In pt, this message translates to:
@@ -472,7 +478,7 @@ abstract class AppL10n {
   /// No description provided for @colorTitle.
   ///
   /// In pt, this message translates to:
-  /// **'Cor'**
+  /// **'Cor do pincel'**
   String get colorTitle;
 
   /// No description provided for @colorCode.
@@ -499,11 +505,11 @@ abstract class AppL10n {
   /// **'Brilho'**
   String get colorBrightness;
 
-  /// No description provided for @colorUse.
+  /// No description provided for @colorCustom.
   ///
   /// In pt, this message translates to:
-  /// **'Usar'**
-  String get colorUse;
+  /// **'Outra cor'**
+  String get colorCustom;
 
   /// Toggle que deriva colunas e linhas da imagem
   ///

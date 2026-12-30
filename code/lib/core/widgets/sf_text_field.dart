@@ -11,6 +11,7 @@ class SfTextField extends StatelessWidget {
     super.key,
     this.controller,
     this.hintText,
+    this.prefixText,
     this.suffixText,
     this.onChanged,
     this.onDone,
@@ -25,6 +26,9 @@ class SfTextField extends StatelessWidget {
 
   final TextEditingController? controller;
   final String? hintText;
+
+  /// Parte fixa antes do texto, sempre visível.
+  final String? prefixText;
   final String? suffixText;
   final ValueChanged<String>? onChanged;
 
@@ -74,13 +78,29 @@ class SfTextField extends StatelessWidget {
         hintStyle: theme.textTheme.labelMedium?.copyWith(
           color: sf.onSurfaceMuted,
         ),
+        prefixIcon: prefixText == null
+            ? null
+            : Padding(
+                padding: const EdgeInsets.only(left: AppDimens.gapSm),
+                child: Text(
+                  prefixText!,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: sf.onSurfaceMuted,
+                  ),
+                ),
+              ),
+        prefixIconConstraints: const BoxConstraints(),
         suffixText: suffixText,
         suffixStyle: theme.textTheme.labelMedium?.copyWith(
           color: sf.onSurfaceMuted,
         ),
         isDense: true,
         contentPadding: EdgeInsets.symmetric(
-          horizontal: dense ? AppDimens.gapSm : AppDimens.gapMd,
+          horizontal: prefixText != null
+              ? AppDimens.gapXs
+              : dense
+              ? AppDimens.gapSm
+              : AppDimens.gapMd,
           vertical: dense ? AppDimens.gapSm : AppDimens.gapMd,
         ),
         border: border,

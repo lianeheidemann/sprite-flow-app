@@ -24,6 +24,9 @@ class AppL10nEn extends AppL10n {
   String get commonRetry => 'Try again';
 
   @override
+  String get commonOk => 'OK';
+
+  @override
   String get commonUndo => 'Undo';
 
   @override
@@ -208,7 +211,7 @@ class AppL10nEn extends AppL10n {
   String get eraserFailed => 'Could not erase';
 
   @override
-  String get colorTitle => 'Color';
+  String get colorTitle => 'Brush color';
 
   @override
   String get colorCode => 'Color code';
@@ -223,7 +226,7 @@ class AppL10nEn extends AppL10n {
   String get colorBrightness => 'Brightness';
 
   @override
-  String get colorUse => 'Use';
+  String get colorCustom => 'Other color';
 
   @override
   String get gridAutoFit => 'Auto fit';

@@ -21,6 +21,7 @@ export 'sf_scrub_bar.dart';
 export 'sf_segmented_tabs.dart';
 export 'sf_slider_row.dart';
 export 'sf_stepper.dart';
+export 'sf_swatch.dart';
 export 'sf_text_field.dart';
 export 'sf_toggle.dart';
 export 'sf_watermark.dart';

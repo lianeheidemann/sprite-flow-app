@@ -11,7 +11,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/theme/interface_scale.dart';
-import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/grid/domain/grid_detector.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 import 'package:spriteflow/features/grid/presentation/controllers/grid_controller.dart';
@@ -145,47 +144,70 @@ void main() {
     await _pump(tester);
     await _open(tester);
     // Sem o pincel, não há cor para escolher.
-    expect(find.byTooltip('Cor'), findsNothing);
+    expect(find.byTooltip('Cor do pincel'), findsNothing);
     await _tapTip(tester, 'Pintar com uma cor');
     expect(_view(tester).color, _red);
 
-    await _tapTip(tester, 'Cor');
+    await _tapTip(tester, 'Cor do pincel');
     expect(find.text('C81E28'), findsOneWidget);
-    await tester.enterText(find.byType(TextField), '00ff7f');
+    // Só vale um código inteiro, e só no OK.
+    await tester.enterText(find.byType(TextField), '00ff');
     await tester.pumpAndSettle();
-    await _tapText(tester, 'Usar');
+    await _tapText(tester, 'OK');
+    expect(find.text('OK'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '#00ff7f');
+    await tester.pumpAndSettle();
+    expect(_view(tester).color, _red);
+    await _tapText(tester, 'OK');
+    expect(find.text('OK'), findsNothing);
     expect(_view(tester).color, 0x00FF7F);
     await _dab(tester);
     expect(_view(tester).strokes.single.color, 0x00FF7F);
 
     // Na folha, a cor original; em cima do traço, a dele.
-    await _tapTip(tester, 'Pegar cor da imagem');
-    await _dab(tester, const Offset(60, 0));
+    Future<void> pickAt(Offset by) async {
+      await _tapTip(tester, 'Cor do pincel');
+      await _tapTip(tester, 'Pegar cor da imagem');
+      expect(find.byIcon(LucideIcons.pipette), findsOneWidget);
+      await _dab(tester, by);
+      expect(find.byIcon(LucideIcons.pipette), findsNothing);
+    }
+
+    await pickAt(const Offset(60, 0));
     expect(_view(tester).color, _red);
-    await _tapTip(tester, 'Pegar cor da imagem');
-    await _dab(tester);
+    await pickAt(Offset.zero);
     expect(_view(tester).color, 0x00FF7F);
     expect(_view(tester).strokes, hasLength(1));
   });
 
-  testWidgets('as barras mudam a cor, e desistir mantém a anterior', (
-    tester,
-  ) async {
+  testWidgets('um toque na paleta ou uma barra já muda a cor', (tester) async {
     await _pump(tester);
     await _open(tester);
     await _tapTip(tester, 'Pintar com uma cor');
-    await _tapTip(tester, 'Cor');
+    await _tapTip(tester, 'Cor do pincel');
     final sliders = find.descendant(
-      of: find.byType(SfDialog),
+      of: find.byType(BottomSheet),
       matching: find.byType(Slider),
     );
+    // Uma cor da paleta esconde as barras; o círculo colorido as abre.
+    await _tapTip(tester, '#FFD54F');
+    expect(_view(tester).color, 0xFFD54F);
+    expect(find.text('FFD54F'), findsOneWidget);
+    expect(sliders, findsNothing);
+    await _tapTip(tester, 'Outra cor');
     expect(sliders, findsNWidgets(3));
+    expect(_view(tester).color, 0xFFD54F);
     // Brilho em zero: preto.
     await tester.tapAt(tester.getRect(sliders.last).centerLeft);
     await tester.pumpAndSettle();
-    expect(find.text('000000'), findsOneWidget);
-    await _tapText(tester, 'Cancelar');
-    expect(_view(tester).color, _red);
+    expect(_view(tester).color, 0);
+
+    // Fechar tocando fora mantém a escolha, sem desenhar.
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsNothing);
+    expect(_view(tester).color, 0);
+    expect(_view(tester).strokes, isEmpty);
   });
 
   testWidgets('desfazer tira um traço por vez, mesmo depois de aplicar', (
@@ -317,9 +339,21 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('Aplicar').hitTestable(), findsOneWidget);
       expect(find.byTooltip('Desfazer').hitTestable(), findsOneWidget);
-      await _tapTip(tester, 'Cor');
+      // As barras abertas, porque a cor da folha não está na paleta.
+      await _tapTip(tester, 'Cor do pincel');
       expect(tester.takeException(), isNull);
-      expect(find.text('Usar').hitTestable(), findsOneWidget);
+      expect(find.text('OK').hitTestable(), findsOneWidget);
+      for (final tip in ['#FFFFFF', 'Pegar cor da imagem']) {
+        expect(find.byTooltip(tip).hitTestable(), findsOneWidget);
+      }
+      // Com o teclado, o campo e o OK continuam ao alcance.
+      tester.view.viewInsets = const FakeViewPadding(bottom: 280);
+      addTearDown(tester.view.resetViewInsets);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('OK'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.text('OK').hitTestable(), findsOneWidget);
     });
   }
 

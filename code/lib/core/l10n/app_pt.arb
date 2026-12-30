@@ -21,6 +21,7 @@
   },
   "commonCancel": "Cancelar",
   "commonRetry": "Tentar de novo",
+  "commonOk": "OK",
   "commonUndo": "Desfazer",
   "commonPixels": "{value} px",
   "@commonPixels": {
@@ -127,12 +128,12 @@
   "eraserSize": "Tamanho",
   "eraserApply": "Aplicar",
   "eraserFailed": "Não foi possível apagar",
-  "colorTitle": "Cor",
+  "colorTitle": "Cor do pincel",
   "colorCode": "Código da cor",
   "colorHue": "Matiz",
   "colorSaturation": "Saturação",
   "colorBrightness": "Brilho",
-  "colorUse": "Usar",
+  "colorCustom": "Outra cor",
   "gridAutoFit": "Ajuste automático",
   "@gridAutoFit": {
     "description": "Toggle que deriva colunas e linhas da imagem"

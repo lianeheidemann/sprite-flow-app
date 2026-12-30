@@ -11,7 +11,7 @@ import 'package:spriteflow/features/import/domain/eraser_stroke.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
 import 'package:spriteflow/features/import/presentation/controllers/eraser_image.dart';
 import 'package:spriteflow/features/import/presentation/controllers/import_controller.dart';
-import 'package:spriteflow/features/import/presentation/widgets/color_dialog.dart';
+import 'package:spriteflow/features/import/presentation/widgets/color_sheet.dart';
 import 'package:spriteflow/features/import/presentation/widgets/eraser_view.dart';
 
 /// Apaga partes da folha importada, ou pinta por cima delas.
@@ -82,12 +82,13 @@ class _EraserBodyState extends ConsumerState<_EraserBody> {
   });
 
   Future<void> _chooseColor() async {
-    final color = await askColor(context, initial: _color);
-    if (color == null || !mounted) return;
-    setState(() {
-      _color = color;
-      _picking = false;
-    });
+    setState(() => _picking = false);
+    final pick = await showColorSheet(
+      context,
+      initial: _color,
+      onChanged: (color) => setState(() => _color = color),
+    );
+    if (pick && mounted) setState(() => _picking = true);
   }
 
   /// A cor que aparece em [point], já com os traços. Um ponto transparente não
@@ -169,21 +170,16 @@ class _EraserBodyState extends ConsumerState<_EraserBody> {
                         tooltip: l10n.eraserPaint,
                         onPressed: () => _setPainting(true),
                       ),
-                      if (_painting) ...[
+                      if (_painting)
                         SfColorButton(
-                          icon: LucideIcons.palette,
+                          // Com o conta-gotas, o próximo toque pega a cor.
+                          icon: _picking
+                              ? LucideIcons.pipette
+                              : LucideIcons.palette,
                           background: Color(0xFF000000 | _color),
                           tooltip: l10n.colorTitle,
                           onPressed: _chooseColor,
                         ),
-                        SfIconButton(
-                          icon: LucideIcons.pipette,
-                          size: AppDimens.colorButtonSize,
-                          selected: _picking,
-                          tooltip: l10n.eraserPick,
-                          onPressed: () => setState(() => _picking = !_picking),
-                        ),
-                      ],
                       const Spacer(),
                       SfIconButton(
                         icon: LucideIcons.undo2,

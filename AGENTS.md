@@ -96,6 +96,7 @@ O app tem **só o tema escuro**. Tokens em `app_colors.dart`; na tela, use `colo
 | Alça do painel inferior | `panelHandle` | `#5B6986` |
 | Linhas da grade, à escolha | `gridWhite`, `gridBlack`, `gridRed` | `#E9F1FF`, `#000000`, `#FF3B3B` |
 | Fundo da grade, à escolha | nenhum, `gridBackgroundWhite`, `gridBlack` | o do card, `#FFFFFF`, `#000000` |
+| Cores prontas do pincel | `brushPalette` | dez cores |
 | Fundo xadrez (transparência) | `checkerDark`, `checkerLight` | `#454545`, `#555555` |
 
 ## Espaçamento
@@ -122,7 +123,7 @@ Tokens em `app_dimens.dart`.
 
 A prévia da grade tem **cantos retos**, para mostrar o contorno inteiro.
 
-Toda borda tem **1 px**. Não use sombra: a separação vem da cor de fundo e da borda.
+Toda borda tem **1 px**, menos a do círculo escolhido na paleta. Não use sombra: a separação vem da cor de fundo e da borda.
 
 ## Tamanhos
 
@@ -139,6 +140,7 @@ Toda borda tem **1 px**. Não use sombra: a separação vem da cor de fundo e da
 | Chip informativo e pílula | 17 de altura | `chipHeight` |
 | Chip de escolha | 34 de altura | `buttonHeight` |
 | Ícone que troca de cor | 18, em botão de 34 × 34 | `colorButtonIconSize`, `colorButtonSize` |
+| Círculo de paleta | 38; borda de 3 no escolhido | `swatchSize`, `swatchSelectedBorder` |
 | Campo só com números | 92 de largura; 72 para `%` | `numberFieldWidth`, `percentFieldWidth` |
 | Miniatura do resumo, em Exportar | 64 × 64 | `exportThumbSize` |
 | Área da imagem, em Pré-visualizar | 230 de altura | `previewHeight` |
@@ -164,6 +166,7 @@ Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Contin
 | Medida em pixels | `SfPixelSlider` | `SfSliderRow` com pixels inteiros, a partir de zero |
 | Conteúdo com botões no fundo | `SfPageBody` | os cards rolam; os botões ficam sempre visíveis |
 | Menu | `showSfMenu` | abre abaixo do elemento segurado; ícone e uma palavra por opção |
+| Círculo de paleta | `SfSwatch` | cor, degradê ou ícone; ✓ e borda `primary` no escolhido |
 | Janela | `SfDialog` | no meio da tela, com até 360 de largura; a ação principal à direita |
 | Aviso curto | `showSfMessage` | no pé da tela, no lugar do anterior; pode ter um botão, como "Desfazer" |
 | Chave | `SfToggle` | ligar e desligar uma opção |
@@ -227,8 +230,9 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 ### Borracha
 
 - Um dedo desenha; dois aproximam e movem a imagem. Aparece só a parte recortada.
-- Abaixo da imagem: borracha (transparente) ou pincel (cor), e desfazer à direita. A cor e o conta-gotas só aparecem com o pincel.
-- A cor começa na do canto da imagem e é trocada em uma janela, com três barras e o código.
+- Abaixo da imagem: borracha (transparente) ou pincel (cor), e desfazer à direita. A cor só aparece com o pincel.
+- A cor começa na do canto da imagem e é trocada em um painel que sobe do rodapé: dez cores prontas, o círculo colorido (abre três barras), o conta-gotas e o código com OK.
+- Um toque em uma cor, ou uma barra, vale na hora; o código digitado, só no OK. Fechar o painel mantém a cor.
 - "Aplicar" salva e volta; a seta de voltar sai sem salvar. Os traços aplicados ainda podem ser desfeitos ao abrir de novo.
 - Apagar não muda a grade ajustada à mão, mas descarta os quadros já editados.
 

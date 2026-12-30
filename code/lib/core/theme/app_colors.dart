@@ -56,6 +56,20 @@ abstract final class AppColors {
   static const gridBlack = Color(0xFF000000);
   static const gridRed = Color(0xFFFF3B3B);
 
+  /// Cores prontas do pincel, em `0xRRGGBB`.
+  static const brushPalette = [
+    0xFFFFFF,
+    0x000000,
+    0xF0F2F8,
+    0x6076A5,
+    0x40243A,
+    0xE57373,
+    0x58C98C,
+    0xFFD54F,
+    0x64B5F6,
+    0xE6A15C,
+  ];
+
   /// Alça do painel inferior.
   static const panelHandle = Color(0xFF5B6986);
 }

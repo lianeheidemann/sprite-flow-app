@@ -24,6 +24,9 @@ class AppL10nPt extends AppL10n {
   String get commonRetry => 'Tentar de novo';
 
   @override
+  String get commonOk => 'OK';
+
+  @override
   String get commonUndo => 'Desfazer';
 
   @override
@@ -208,7 +211,7 @@ class AppL10nPt extends AppL10n {
   String get eraserFailed => 'Não foi possível apagar';
 
   @override
-  String get colorTitle => 'Cor';
+  String get colorTitle => 'Cor do pincel';
 
   @override
   String get colorCode => 'Código da cor';
@@ -223,7 +226,7 @@ class AppL10nPt extends AppL10n {
   String get colorBrightness => 'Brilho';
 
   @override
-  String get colorUse => 'Usar';
+  String get colorCustom => 'Outra cor';
 
   @override
   String get gridAutoFit => 'Ajuste automático';

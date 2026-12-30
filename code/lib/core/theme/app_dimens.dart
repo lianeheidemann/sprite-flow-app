@@ -108,6 +108,10 @@ abstract final class AppDimens {
   static const colorButtonSize = 34.0;
   static const colorButtonIconSize = 18.0;
 
+  /// Círculo da paleta de cores.
+  static const swatchSize = 38.0;
+  static const swatchSelectedBorder = 3.0;
+
   // Exportar
   static const exportThumbSize = 64.0;
   static const previewHeight = 230.0;
