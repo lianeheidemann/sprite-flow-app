@@ -19,6 +19,12 @@ Para instalar, baixe o APK mais recente em [Releases](https://github.com/lianehe
 
 Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04qLjZZJda3atwFol/SpriteFlow-%E2%80%94-UI-Edit%C3%A1vel)
 
+
+
+<p align="center">
+  <img width="400" src="assets/interface/interface-animation-v1.webp" alt="Demonstração animada da interface do SpriteFlow">
+</p>
+
 </div>
 
 ## O que o app faz
@@ -33,10 +39,6 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 | Configurações: tamanho da interface | pronto |
 
 ## Interface
-
-<p align="center">
-  <img src="assets/interface/interface-animation-v1.webp" alt="Demonstração animada da interface do SpriteFlow">
-</p>
 
 | Importar | Prévia da sprite sheet | Grade |
 | :---: | :---: | :---: |
