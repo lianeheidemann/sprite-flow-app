@@ -1,5 +1,11 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/icon/spriteflow-app-icon-v2-night.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/icon/spriteflow-app-icon-v2-light.png">
+  <img src="assets/icon/spriteflow-app-icon-v2-light.png" alt="Ícone do SpriteFlow" width="128">
+</picture>
+
 # SpriteFlow (Versão Beta)
 
 [![Release](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/release.yml/badge.svg)](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/release.yml)
