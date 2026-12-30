@@ -6,6 +6,7 @@
   "commonRetry": "Try again",
   "commonOk": "OK",
   "commonUndo": "Undo",
+  "commonRedo": "Redo",
   "commonPixels": "{value} px",
   "commonFramesChip": "{count} frames · {width} × {height} px each",
   "commonSpacing": "Spacing",

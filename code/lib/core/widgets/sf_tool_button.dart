@@ -6,6 +6,7 @@ import 'package:spriteflow/core/widgets/sf_buttons.dart';
 
 /// Ferramenta com uma opção própria, como o pincel e a cor dele. Em uso, cresce
 /// e mostra [option] saindo de trás dela; fora de uso, é um botão comum.
+/// Em telas estreitas, a ferramenta em uso perde largura, para caber.
 class SfToolButton extends StatelessWidget {
   const SfToolButton({
     super.key,
@@ -34,6 +35,18 @@ class SfToolButton extends StatelessWidget {
         onPressed: onPressed,
       );
     }
+    return LayoutBuilder(
+      builder: (context, constraints) => _tool(
+        context,
+        (constraints.maxWidth - AppDimens.compactColorWidth).clamp(
+          AppDimens.toolMinWidth,
+          AppDimens.toolWidth,
+        ),
+      ),
+    );
+  }
+
+  Widget _tool(BuildContext context, double width) {
     final scheme = Theme.of(context).colorScheme;
     final shape = BorderRadius.circular(AppDimens.radiusTool);
     return Stack(
@@ -42,8 +55,8 @@ class SfToolButton extends StatelessWidget {
         Container(
           height: AppDimens.colorButtonSize,
           // A metade da esquerda fica escondida atrás da ferramenta.
-          margin: const EdgeInsets.only(left: AppDimens.toolWidth / 2),
-          padding: const EdgeInsets.only(left: AppDimens.toolWidth / 2),
+          margin: EdgeInsets.only(left: width / 2),
+          padding: EdgeInsets.only(left: width / 2),
           decoration: BoxDecoration(
             color: context.sf.surfaceInput,
             borderRadius: shape,
@@ -79,7 +92,7 @@ class SfToolButton extends StatelessWidget {
                   onTap: onPressed,
                   borderRadius: shape,
                   child: SizedBox(
-                    width: AppDimens.toolWidth,
+                    width: width,
                     height: AppDimens.toolHeight,
                     child: Icon(
                       icon,

@@ -30,6 +30,9 @@ class AppL10nPt extends AppL10n {
   String get commonUndo => 'Desfazer';
 
   @override
+  String get commonRedo => 'Refazer';
+
+  @override
   String commonPixels(int value) {
     return '$value px';
   }

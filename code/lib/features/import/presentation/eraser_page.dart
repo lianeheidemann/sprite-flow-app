@@ -68,6 +68,9 @@ class _EraserBodyState extends ConsumerState<_EraserBody> {
   late final int _maxSize = math.max(_smallestMax, _longest ~/ 4);
 
   late final List<EraserStroke> _strokes = [...widget.sheet.strokes];
+
+  /// Os traços desfeitos, do último ao primeiro a refazer.
+  final _undone = <EraserStroke>[];
   late int _size = math.max(1, _longest ~/ 40);
 
   /// A cor do pincel. Começa na do canto da folha, que costuma ser o fundo.
@@ -80,6 +83,16 @@ class _EraserBodyState extends ConsumerState<_EraserBody> {
     _painting = painting;
     _picking = false;
   });
+
+  /// Um traço novo muda o caminho: os desfeitos não voltam mais.
+  void _draw(EraserStroke stroke) => setState(() {
+    _strokes.add(stroke);
+    _undone.clear();
+  });
+
+  void _undo() => setState(() => _undone.add(_strokes.removeLast()));
+
+  void _redo() => setState(() => _strokes.add(_undone.removeLast()));
 
   Future<void> _chooseColor() async {
     setState(() => _picking = false);
@@ -147,8 +160,7 @@ class _EraserBodyState extends ConsumerState<_EraserBody> {
                       strokes: _strokes,
                       size: _size,
                       color: _painting ? _color : null,
-                      onStroke: (stroke) =>
-                          setState(() => _strokes.add(stroke)),
+                      onStroke: _draw,
                       onPick: _picking ? _pick : null,
                       enabled: !_busy,
                     ),
@@ -166,30 +178,48 @@ class _EraserBodyState extends ConsumerState<_EraserBody> {
                           tooltip: l10n.eraserTransparent,
                           onPressed: () => _setPainting(false),
                         ),
-                        SfToolButton(
-                          icon: LucideIcons.paintbrush,
-                          selected: _painting,
-                          tooltip: l10n.eraserPaint,
-                          onPressed: () => _setPainting(true),
-                          option: SfColorButton(
-                            compact: true,
-                            // Com o conta-gotas, o próximo toque pega a cor.
-                            icon: _picking
-                                ? LucideIcons.pipette
-                                : LucideIcons.palette,
-                            background: Color(0xFF000000 | _color),
-                            tooltip: l10n.colorTitle,
-                            onPressed: _chooseColor,
+                        Expanded(
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: SfToolButton(
+                              icon: LucideIcons.paintbrush,
+                              selected: _painting,
+                              tooltip: l10n.eraserPaint,
+                              onPressed: () => _setPainting(true),
+                              option: SfColorButton(
+                                compact: true,
+                                // Com o conta-gotas, o próximo toque pega a cor.
+                                icon: _picking
+                                    ? LucideIcons.pipette
+                                    : LucideIcons.palette,
+                                background: Color(0xFF000000 | _color),
+                                tooltip: l10n.colorTitle,
+                                onPressed: _chooseColor,
+                              ),
+                            ),
                           ),
                         ),
-                        const Spacer(),
-                        SfIconButton(
-                          icon: LucideIcons.undo2,
-                          size: AppDimens.colorButtonSize,
-                          tooltip: l10n.commonUndo,
-                          onPressed: _busy || _strokes.isEmpty
-                              ? null
-                              : () => setState(_strokes.removeLast),
+
+                        Row(
+                          spacing: AppDimens.gapXs,
+                          children: [
+                            SfIconButton(
+                              icon: LucideIcons.undo2,
+                              size: AppDimens.colorButtonSize,
+                              tooltip: l10n.commonUndo,
+                              onPressed: _busy || _strokes.isEmpty
+                                  ? null
+                                  : _undo,
+                            ),
+                            SfIconButton(
+                              icon: LucideIcons.redo2,
+                              size: AppDimens.colorButtonSize,
+                              tooltip: l10n.commonRedo,
+                              onPressed: _busy || _undone.isEmpty
+                                  ? null
+                                  : _redo,
+                            ),
+                          ],
                         ),
                       ],
                     ),

@@ -133,6 +133,12 @@ abstract class AppL10n {
   /// **'Desfazer'**
   String get commonUndo;
 
+  /// No description provided for @commonRedo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Refazer'**
+  String get commonRedo;
+
   /// No description provided for @commonPixels.
   ///
   /// In pt, this message translates to:

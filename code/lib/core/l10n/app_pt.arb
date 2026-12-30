@@ -23,6 +23,7 @@
   "commonRetry": "Tentar de novo",
   "commonOk": "OK",
   "commonUndo": "Desfazer",
+  "commonRedo": "Refazer",
   "commonPixels": "{value} px",
   "@commonPixels": {
     "placeholders": {

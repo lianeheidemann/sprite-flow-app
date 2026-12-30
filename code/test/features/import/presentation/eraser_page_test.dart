@@ -287,6 +287,64 @@ void main() {
     expect(_sheet(app), same(sampleSheet));
   });
 
+  testWidgets('refazer devolve os traços, até haver um novo', (tester) async {
+    final app = await _pump(tester);
+    await _open(tester);
+    List<EraserStroke> strokes() => [..._view(tester).strokes];
+    void expectEnabled({required bool undo, required bool redo}) {
+      bool enabled(String tip) =>
+          tester
+              .widget<SfIconButton>(
+                find.ancestor(
+                  of: find.byTooltip(tip),
+                  matching: find.byType(SfIconButton),
+                ),
+              )
+              .onPressed !=
+          null;
+      expect((enabled('Desfazer'), enabled('Refazer')), (undo, redo));
+    }
+
+    expectEnabled(undo: false, redo: false);
+    await _dab(tester);
+    await _tapTip(tester, 'Pintar com uma cor');
+    await _dab(tester, const Offset(30, 0));
+    final drawn = strokes();
+    expect([for (final s in drawn) s.color], [null, _red]);
+    expectEnabled(undo: true, redo: false);
+
+    await _tapTip(tester, 'Desfazer');
+    expect(strokes(), [drawn.first]);
+    expectEnabled(undo: true, redo: true);
+    await _tapTip(tester, 'Desfazer');
+    expect(strokes(), isEmpty);
+    expectEnabled(undo: false, redo: true);
+    await _tapTip(tester, 'Refazer');
+    expect(strokes(), [drawn.first]);
+    await _tapTip(tester, 'Refazer');
+    expect(strokes(), drawn);
+    expectEnabled(undo: true, redo: false);
+
+    // Um traço novo apaga o que podia ser refeito.
+    await _tapTip(tester, 'Desfazer');
+    await _dab(tester, const Offset(-30, 0));
+    expectEnabled(undo: true, redo: false);
+    final kept = strokes();
+
+    // Só vai para o arquivo o que está na tela.
+    await _dab(tester, const Offset(0, 20));
+    await _tapTip(tester, 'Desfazer');
+    await _tapText(tester, 'Aplicar');
+    expect(_sheet(app).strokes, kept);
+
+    // Um traço já aplicado também pode ser desfeito e refeito.
+    await _open(tester);
+    expectEnabled(undo: true, redo: false);
+    await _tapTip(tester, 'Desfazer');
+    await _tapTip(tester, 'Refazer');
+    expect(strokes(), kept);
+  });
+
   testWidgets('voltar não salva', (tester) async {
     final app = await _pump(tester);
     await _open(tester);
@@ -400,7 +458,18 @@ void main() {
         lessThanOrEqualTo(bottom),
       );
       expect(find.text('Aplicar').hitTestable(), findsOneWidget);
-      expect(find.byTooltip('Desfazer').hitTestable(), findsOneWidget);
+      final card = tester.getRect(find.byType(SfCard)).deflate(1);
+      for (final tip in [
+        'Deixar transparente',
+        'Pintar com uma cor',
+        'Cor do pincel',
+        'Desfazer',
+        'Refazer',
+      ]) {
+        final button = find.byTooltip(tip).hitTestable();
+        expect(button, findsOneWidget);
+        expect(tester.getRect(button).right, lessThan(card.right));
+      }
       // A área aberta, porque a cor da folha não está na paleta.
       await _tapTip(tester, 'Cor do pincel');
       expect(tester.takeException(), isNull);

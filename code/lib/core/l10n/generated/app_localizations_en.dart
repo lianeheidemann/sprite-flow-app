@@ -30,6 +30,9 @@ class AppL10nEn extends AppL10n {
   String get commonUndo => 'Undo';
 
   @override
+  String get commonRedo => 'Redo';
+
+  @override
   String commonPixels(int value) {
     return '$value px';
   }

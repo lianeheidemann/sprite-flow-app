@@ -116,6 +116,7 @@ abstract final class AppDimens {
 
   /// Ferramenta em uso que mostra uma opção própria.
   static const toolWidth = 64.0;
+  static const toolMinWidth = 44.0;
   static const toolHeight = 40.0;
   static const toolIconSize = 23.0;
   static const toolBorder = 2.0;

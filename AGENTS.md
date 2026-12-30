@@ -141,7 +141,7 @@ Toda borda tem **1 px**, menos a do círculo escolhido na paleta e a da ferramen
 | Chip informativo e pílula | 17 de altura | `chipHeight` |
 | Chip de escolha | 34 de altura | `buttonHeight` |
 | Ícone que troca de cor | 18, em botão de 34 × 34 | `colorButtonIconSize`, `colorButtonSize` |
-| Ferramenta em uso | 64 × 40; borda de 2; raio 14 | `toolWidth`, `toolHeight`, `toolBorder`, `radiusTool` |
+| Ferramenta em uso | 64 × 40, com mínimo de 44 em telas estreitas; borda de 2; raio 14 | `toolWidth`, `toolMinWidth`, `toolHeight`, `toolBorder`, `radiusTool` |
 | Cor dentro da ferramenta | 28 × 22, em área de toque de 40 × 34 | `compactColorChipWidth`, `compactColorChipHeight`, `compactColorWidth` |
 | Círculo de paleta | 38; borda de 3 no escolhido | `swatchSize`, `swatchSelectedBorder` |
 | Área de cor: retângulo, faixa e seus botões | 140 e 10 de altura; 18 e 24 | `colorAreaHeight`, `hueBarHeight`, `colorCursorSize`, `hueThumbSize` |
@@ -236,7 +236,7 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 ### Borracha
 
 - Um dedo desenha; dois aproximam e movem a imagem. Aparece só a parte recortada.
-- Abaixo da imagem: borracha (transparente) ou pincel (cor), e desfazer à direita. O pincel em uso cresce, e a cor sai de trás dele, para mostrar que é uma opção dele. Com a borracha, a cor não aparece.
+- Abaixo da imagem: borracha (transparente) ou pincel (cor), e desfazer e refazer à direita, apagados quando não há o que fazer. Um traço novo descarta o que podia ser refeito. O pincel em uso cresce, e a cor sai de trás dele, para mostrar que é uma opção dele. Com a borracha, a cor não aparece.
 - A cor começa na do canto da imagem e é trocada em um painel que sobe do rodapé: dez cores prontas, o círculo colorido, o conta-gotas e o código com OK.
 - O círculo colorido abre, abaixo do código, a área de cor e a faixa de matizes. Uma cor pronta as fecha.
 - Escolher uma cor vale na hora; o código digitado, só no OK. Fechar o painel mantém a cor.
