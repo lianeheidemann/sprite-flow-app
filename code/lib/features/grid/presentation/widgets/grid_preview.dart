@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/l10n/generated/app_localizations.dart';
-import '../../../../core/theme/app_dimens.dart';
 import '../../../../core/theme/sf_colors.dart';
 import '../../../import/domain/sprite_sheet.dart';
 import '../../domain/slice_spec.dart';
@@ -98,33 +97,31 @@ class _Tela extends StatelessWidget {
         final altura = sheet.height * escala;
 
         return Center(
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppDimens.radiusControl),
-            child: SizedBox(
-              width: largura,
-              height: altura,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  Image.memory(
-                    sheet.bytes,
-                    fit: BoxFit.fill,
-                    // Pixel art: interpolar borraria os quadros.
-                    filterQuality: FilterQuality.none,
+          // Cantos retos: arredondar cortaria o contorno da grade.
+          child: SizedBox(
+            width: largura,
+            height: altura,
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Image.memory(
+                  sheet.bytes,
+                  fit: BoxFit.fill,
+                  // Pixel art: interpolar borraria os quadros.
+                  filterQuality: FilterQuality.none,
+                ),
+                CustomPaint(
+                  painter: _LinhasDaGrade(
+                    spec: spec,
+                    sheetWidth: sheet.width,
+                    sheetHeight: sheet.height,
+                    escala: escala,
+                    cor: Theme.of(context).colorScheme.onSurface,
+                    corDoVao: Theme.of(context).scaffoldBackgroundColor
+                        .withValues(alpha: 0.75),
                   ),
-                  CustomPaint(
-                    painter: _LinhasDaGrade(
-                      spec: spec,
-                      sheetWidth: sheet.width,
-                      sheetHeight: sheet.height,
-                      escala: escala,
-                      cor: Theme.of(context).colorScheme.onSurface,
-                      corDoVao: Theme.of(context).scaffoldBackgroundColor
-                          .withValues(alpha: 0.75),
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
         );

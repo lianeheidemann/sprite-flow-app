@@ -99,6 +99,8 @@ Tokens em `app_dimens.dart`.
 | `radiusControl` | 8 | contador, aba, miniatura, campo e área da imagem |
 | `radiusChip` | 6 | chip |
 
+A prévia da grade tem **cantos retos**, para mostrar o contorno inteiro.
+
 Toda borda tem **1 px**. Não use sombra: a separação vem da cor de fundo e da borda.
 
 ## Tamanhos
