@@ -196,6 +196,8 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 | Miniatura de quadro | 52 × 66, com 8 entre elas | número no alto; segue os estados acima |
 | Botão reproduzir | 42 × 28 | estado selecionado |
 | Botões anterior e próximo | 38 × 23 | estado normal |
+| Fundo, contorno, repetição e velocidade | ícones de 15 | à esquerda, abaixo da contagem de quadros, na linha da pílula |
+| Barra de velocidade | 200 de largura, de 25% a 200%, de 25 em 25 | abre abaixo do ícone; um toque fora fecha |
 | Barra de abas | 42 de altura | fundo `divider`, presa ao rodapé |
 | Painel inferior | largura do card | cantos superiores com raio 12; alça de 52 × 2 |
 

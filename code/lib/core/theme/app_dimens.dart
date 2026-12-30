@@ -89,13 +89,13 @@ abstract final class AppDimens {
   static const toggleHeight = 28.0;
   static const toggleIconSize = 15.0;
 
+  /// Barra que o ícone da velocidade abre.
+  static const speedSliderWidth = 200.0;
+
   /// Área de toque da interrogação de ajuda.
   static const helpButtonSize = 32.0;
   static const alignButtonSize = 40.0;
   static const alignIconSize = 22.0;
-
-  /// Menor largura da legenda ao lado dos botões de reprodução.
-  static const captionMinWidth = 28.0;
 
   /// Botão que troca de cor a cada toque.
   static const colorButtonSize = 34.0;

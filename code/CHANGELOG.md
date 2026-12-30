@@ -6,6 +6,8 @@ O que muda para quem usa o app, da versão mais nova para a mais antiga. O forma
 
 ### Alterado
 
+- O ícone de velocidade abre uma barra, de 25% a 200%, em vez de trocar a cada toque.
+- No editor, os ícones de fundo, contorno, repetição e velocidade ficam abaixo da contagem de quadros, à esquerda.
 - A pré-visualização mostra só o que o formato gera: a animação em GIF, APNG e WebP; os quadros em sprite sheet e PNG (ZIP).
 - O código foi reorganizado, sem mudar as outras telas nem as funções.
 

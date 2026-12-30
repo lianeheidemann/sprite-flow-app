@@ -66,6 +66,7 @@
   "gridBackgroundBlack": "Black background",
   "editorMove": "Move",
   "editorAlign": "Align",
+  "editorSpeed": "Speed",
   "editorPositionX": "Position X",
   "editorPositionY": "Position Y",
   "editorFrame": "Frame {number}",

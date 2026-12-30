@@ -1,8 +1,11 @@
 /// Quadros por segundo com a velocidade em 100%.
 const playbackFps = 12;
 
-/// Velocidades da prévia, em porcentagem.
-const playbackSpeeds = [25, 50, 100, 200];
+/// Velocidade da animação, em porcentagem. O passo sempre dá um número inteiro
+/// de quadros por segundo.
+const minPlaybackSpeed = 25;
+const maxPlaybackSpeed = 200;
+const playbackSpeedStep = 25;
 
 /// Anda pelos quadros conforme o tempo passa. A velocidade pode mudar no meio.
 class PlaybackClock {

@@ -8,6 +8,7 @@ import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/editor/presentation/controllers/editor_controller.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/frame_stage.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/playback_controls.dart';
+import 'package:spriteflow/features/editor/presentation/widgets/playback_options.dart';
 
 /// A prévia da animação e os seus controles.
 class PlaybackCard extends StatelessWidget {
@@ -96,14 +97,26 @@ class PlaybackCard extends StatelessWidget {
               state: state,
               index: index,
               playing: playing,
-              controller: controller,
               onPlayPause: onPlayPause,
               onSeek: onSeek,
             ),
           ),
           SizedBox(
             height: AppDimens.pillTouchHeight,
-            child: Align(alignment: Alignment.centerRight, child: scope),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                // Alinha o primeiro ícone, e não a área de toque, à legenda.
+                Transform.translate(
+                  offset: const Offset(
+                    (AppDimens.toggleIconSize - AppDimens.toggleWidth) / 2,
+                    0,
+                  ),
+                  child: PlaybackOptions(state: state, controller: controller),
+                ),
+                scope,
+              ],
+            ),
           ),
         ],
       ),

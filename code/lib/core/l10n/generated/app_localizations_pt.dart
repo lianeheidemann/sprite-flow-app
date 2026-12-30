@@ -219,6 +219,9 @@ class AppL10nPt extends AppL10n {
   String get editorAlign => 'Alinhar';
 
   @override
+  String get editorSpeed => 'Velocidade';
+
+  @override
   String get editorPositionX => 'Posição X';
 
   @override

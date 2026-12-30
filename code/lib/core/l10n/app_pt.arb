@@ -117,6 +117,7 @@
   "gridBackgroundBlack": "Fundo preto",
   "editorMove": "Mover",
   "editorAlign": "Alinhar",
+  "editorSpeed": "Velocidade",
   "editorPositionX": "Posição X",
   "editorPositionY": "Posição Y",
   "editorFrame": "Quadro {number}",

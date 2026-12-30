@@ -58,7 +58,7 @@ void main() {
     expect(find.text('16 · 1,33 s'), findsOneWidget);
 
     container.read(editorControllerProvider.notifier)
-      ..nextSpeed()
+      ..setSpeed(200)
       ..toggleLoop();
     await tester.pumpAndSettle();
     expect(find.text('24 FPS'), findsOneWidget);
