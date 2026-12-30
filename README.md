@@ -134,8 +134,9 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
   </tbody>
 </table>
 
+<h4 align="center">Resultado</h4>
 
-#### Resultado:
-
-<img width="305" height="281" alt="Animação gerada a partir da sprite sheet" src="assets/sprites/sprite-1-result-svg-motion-gallery-v1.webp" />
+<p align="center">
+  <img width="305" height="281" alt="Animação gerada a partir da sprite sheet" src="assets/sprites/sprite-1-result-svg-motion-gallery-v1.webp" />
+</p>
 
