@@ -13,13 +13,18 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 | --- | --- |
 | Importar um PNG | pronto |
 | Dividir em quadros, com grade automática ou manual | pronto |
-| Editar, exportar e configurações | em construção |
+| Editar: reproduzir, reordenar, mover e alinhar | pronto |
+| Exportar e configurações | em construção |
 
 ## Interface
 
 | Importar | Prévia da sprite sheet | Grade |
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/import.png" width="240" alt="Tela Importar, com o botão Adicionar imagem"> | <img src="docs/screenshots/import_preview.png" width="240" alt="Tela Importar com a prévia da sprite sheet escolhida"> | <img src="docs/screenshots/grid.png" width="240" alt="Tela da grade, com a sprite sheet dividida em 8 quadros"> |
+
+| Editor: mover | Editor: alinhar |
+| :---: | :---: |
+| <img src="docs/screenshots/editor_move.png" width="240" alt="Editor com a prévia, as miniaturas e o painel Mover"> | <img src="docs/screenshots/editor_align.png" width="240" alt="Editor com o painel Alinhar"> |
 
 ## Repositório
 

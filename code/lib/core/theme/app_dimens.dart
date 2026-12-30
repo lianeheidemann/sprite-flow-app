@@ -40,6 +40,33 @@ abstract final class AppDimens {
   /// Largura dos botões − e + do stepper.
   static const stepperButtonWidth = 38.0;
 
+  // Editor
+  /// Altura da área da imagem. Em telas baixas, diminui até [stageMinHeight].
+  static const stageHeight = 165.0;
+  static const stageMinHeight = 72.0;
+  static const scrubHeight = 16.0;
+  static const playButtonWidth = 42.0;
+  static const playButtonHeight = 28.0;
+
+  /// Área de toque da pílula "Todos", que tem [chipHeight] de altura.
+  static const pillTouchHeight = 28.0;
+  static const pillMinWidth = 84.0;
+  static const frameTileWidth = 52.0;
+  static const frameTileHeight = 66.0;
+  static const tabBarHeight = 42.0;
+  static const panelHandleArea = 28.0;
+  static const panelHandleWidth = 52.0;
+
+  /// O painel inferior nunca tem menos que isso disponível.
+  static const panelMinHeight = 150.0;
+
+  /// Ícones que ligam e desligam: área de toque e desenho.
+  static const toggleWidth = 22.0;
+  static const toggleHeight = 28.0;
+  static const toggleIconSize = 15.0;
+  static const alignButtonSize = 40.0;
+  static const alignIconSize = 22.0;
+
   /// Opacidade da marca d'água do logo na tela de importação.
   static const watermarkOpacity = 0.07;
 }

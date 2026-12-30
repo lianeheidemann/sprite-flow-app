@@ -19,6 +19,8 @@ class SfColors extends ThemeExtension<SfColors> {
     required this.scrubThumb,
     required this.checkerDark,
     required this.checkerLight,
+    required this.stageDark,
+    required this.panelHandle,
   });
 
   final Color surfaceInput;
@@ -34,6 +36,12 @@ class SfColors extends ThemeExtension<SfColors> {
   final Color checkerDark;
   final Color checkerLight;
 
+  /// Fundo escuro opcional da prévia, no lugar do xadrez.
+  final Color stageDark;
+
+  /// Alça do painel inferior.
+  final Color panelHandle;
+
   @override
   SfColors copyWith({
     Color? surfaceInput,
@@ -48,6 +56,8 @@ class SfColors extends ThemeExtension<SfColors> {
     Color? scrubThumb,
     Color? checkerDark,
     Color? checkerLight,
+    Color? stageDark,
+    Color? panelHandle,
   }) {
     return SfColors(
       surfaceInput: surfaceInput ?? this.surfaceInput,
@@ -62,6 +72,8 @@ class SfColors extends ThemeExtension<SfColors> {
       scrubThumb: scrubThumb ?? this.scrubThumb,
       checkerDark: checkerDark ?? this.checkerDark,
       checkerLight: checkerLight ?? this.checkerLight,
+      stageDark: stageDark ?? this.stageDark,
+      panelHandle: panelHandle ?? this.panelHandle,
     );
   }
 
@@ -81,6 +93,8 @@ class SfColors extends ThemeExtension<SfColors> {
       scrubThumb: Color.lerp(scrubThumb, other.scrubThumb, t)!,
       checkerDark: Color.lerp(checkerDark, other.checkerDark, t)!,
       checkerLight: Color.lerp(checkerLight, other.checkerLight, t)!,
+      stageDark: Color.lerp(stageDark, other.stageDark, t)!,
+      panelHandle: Color.lerp(panelHandle, other.panelHandle, t)!,
     );
   }
 }

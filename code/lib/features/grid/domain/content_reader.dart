@@ -46,6 +46,22 @@ final class ContentReader {
         (_bytes[i + 2] - _blue).abs() > _colorTolerance;
   }
 
+  /// Quais pixels de [rgba], um pedaço recortado desta folha, são conteúdo.
+  /// 1 para sim, 0 para não.
+  Uint8List maskOf(Uint8List rgba) {
+    final mask = Uint8List(rgba.length ~/ 4);
+    for (var p = 0; p < mask.length; p++) {
+      final i = p * 4;
+      final content = usesAlpha
+          ? rgba[i + 3] > _alphaThreshold
+          : (rgba[i] - _red).abs() > _colorTolerance ||
+                (rgba[i + 1] - _green).abs() > _colorTolerance ||
+                (rgba[i + 2] - _blue).abs() > _colorTolerance;
+      if (content) mask[p] = 1;
+    }
+    return mask;
+  }
+
   static bool _hasTransparency(Uint8List rgba) {
     for (var i = 3; i < rgba.length; i += 4) {
       if (rgba[i] < 255) return true;

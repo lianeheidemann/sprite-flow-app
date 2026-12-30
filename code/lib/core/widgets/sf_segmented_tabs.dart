@@ -65,7 +65,12 @@ class _Tab extends StatelessWidget {
     final shape = BorderRadius.circular(AppDimens.radiusControl);
     return Material(
       color: selected ? context.sf.selected : Colors.transparent,
-      borderRadius: shape,
+      shape: RoundedRectangleBorder(
+        borderRadius: shape,
+        side: selected
+            ? BorderSide(color: theme.colorScheme.primary)
+            : BorderSide.none,
+      ),
       child: InkWell(
         onTap: onPressed,
         borderRadius: shape,

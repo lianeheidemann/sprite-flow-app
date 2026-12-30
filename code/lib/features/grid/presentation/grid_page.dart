@@ -31,7 +31,11 @@ class GridPage extends ConsumerWidget {
       showForward: folha != null,
       onForward: _acaoEditarFrames(context, ref),
       body: switch ((folha, grade)) {
-        (null, _) => const _SemFolha(),
+        (null, _) => SfEmptyState(
+          message: AppL10n.of(context).gridNoSheet,
+          action: AppL10n.of(context).gridGoToImport,
+          onPressed: () => context.goNamed(AppRoute.import.routeName),
+        ),
         (_, AsyncValue(isLoading: true, hasValue: false)) => Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -70,35 +74,6 @@ VoidCallback? _acaoEditarFrames(BuildContext context, WidgetRef ref) {
     final ok = await ref.read(framesControllerProvider.notifier).slice();
     if (ok) router.goNamed(AppRoute.editor.routeName);
   };
-}
-
-class _SemFolha extends StatelessWidget {
-  const _SemFolha();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppL10n.of(context);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppDimens.gutter),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              l10n.gridNoSheet,
-              style: Theme.of(context).textTheme.titleMedium,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: AppDimens.gapLg),
-            SfPrimaryButton(
-              label: l10n.gridGoToImport,
-              onPressed: () => context.goNamed(AppRoute.import.routeName),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 }
 
 class _Conteudo extends ConsumerWidget {

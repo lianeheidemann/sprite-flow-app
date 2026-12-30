@@ -103,5 +103,63 @@
         "type": "String"
       }
     }
-  }
+  },
+  "editorMove": "Mover",
+  "editorAlign": "Alinhar",
+  "editorPositionX": "Posição X",
+  "editorPositionY": "Posição Y",
+  "editorFrame": "Quadro {number}",
+  "@editorFrame": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "editorFrameOf": "Quadro {number} de {count}",
+  "@editorFrameOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editorAll": "Todos",
+  "editorFrameDeleted": "Quadro excluído",
+  "editorUndo": "Desfazer",
+  "editorNoFrames": "Defina a grade primeiro",
+  "editorGoToGrid": "Ir para a grade",
+  "a11yPlay": "Reproduzir",
+  "a11yPause": "Pausar",
+  "a11yPreviousFrame": "Quadro anterior",
+  "a11yNextFrame": "Próximo quadro",
+  "a11yDarkBackground": "Fundo escuro",
+  "a11yFrameBounds": "Contorno do quadro",
+  "a11yLoop": "Repetir",
+  "a11ySpeed": "Velocidade: {percent}%",
+  "@a11ySpeed": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "a11yMoreFrames": "Ver mais quadros",
+  "a11yDeleteFrame": "Excluir quadro",
+  "a11yDuplicateFrame": "Duplicar quadro",
+  "a11yMoveFrameBack": "Mover para trás",
+  "a11yMoveFrameForward": "Mover para a frente",
+  "a11yResetFrame": "Desfazer ajustes do quadro",
+  "a11yHidePanel": "Recolher painel",
+  "a11yShowPanel": "Abrir painel",
+  "a11yAlignScope": "Alinhar todos ou só um",
+  "a11yAlignLeft": "Alinhar à esquerda",
+  "a11yAlignCenterX": "Centralizar na horizontal",
+  "a11yAlignRight": "Alinhar à direita",
+  "a11yAlignTop": "Alinhar ao topo",
+  "a11yAlignCenterY": "Centralizar na vertical",
+  "a11yAlignBottom": "Alinhar à base"
 }

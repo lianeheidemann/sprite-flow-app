@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+import '../../../../core/l10n/generated/app_localizations.dart';
+import '../../../../core/theme/app_dimens.dart';
+import '../../../../core/widgets/widgets.dart';
+import '../../domain/frame_alignment.dart';
+import '../editor_controller.dart';
+
+/// Aba "Alinhar". Fica aceso o alinhamento em que os quadros já estão.
+class AlignPanel extends StatelessWidget {
+  const AlignPanel({super.key, required this.state, required this.controller});
+
+  final EditorState state;
+  final EditorController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppL10n.of(context);
+
+    Widget option(FrameAlignment alignment, IconData icon, String tooltip) =>
+        SfIconToggle(
+          icon: icon,
+          size: AppDimens.alignButtonSize,
+          iconSize: AppDimens.alignIconSize,
+          value: isAligned(state.alignTargets, alignment),
+          tooltip: tooltip,
+          onPressed: () => controller.align(alignment),
+        );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      spacing: AppDimens.gapSm,
+      children: [
+        Row(
+          spacing: AppDimens.gapMd,
+          children: [
+            option(
+              FrameAlignment.left,
+              LucideIcons.alignStartVertical,
+              l10n.a11yAlignLeft,
+            ),
+            option(
+              FrameAlignment.centerX,
+              LucideIcons.alignCenterVertical,
+              l10n.a11yAlignCenterX,
+            ),
+            option(
+              FrameAlignment.right,
+              LucideIcons.alignEndVertical,
+              l10n.a11yAlignRight,
+            ),
+          ],
+        ),
+        Row(
+          spacing: AppDimens.gapMd,
+          children: [
+            option(
+              FrameAlignment.top,
+              LucideIcons.alignStartHorizontal,
+              l10n.a11yAlignTop,
+            ),
+            option(
+              FrameAlignment.centerY,
+              LucideIcons.alignCenterHorizontal,
+              l10n.a11yAlignCenterY,
+            ),
+            option(
+              FrameAlignment.bottom,
+              LucideIcons.alignEndHorizontal,
+              l10n.a11yAlignBottom,
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}

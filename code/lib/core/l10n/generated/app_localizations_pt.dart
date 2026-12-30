@@ -156,4 +156,112 @@ class AppL10nPt extends AppL10n {
   String a11yGridDecrease(String side) {
     return 'Diminuir $side';
   }
+
+  @override
+  String get editorMove => 'Mover';
+
+  @override
+  String get editorAlign => 'Alinhar';
+
+  @override
+  String get editorPositionX => 'Posição X';
+
+  @override
+  String get editorPositionY => 'Posição Y';
+
+  @override
+  String editorFrame(int number) {
+    return 'Quadro $number';
+  }
+
+  @override
+  String editorFrameOf(int number, int count) {
+    return 'Quadro $number de $count';
+  }
+
+  @override
+  String get editorAll => 'Todos';
+
+  @override
+  String get editorFrameDeleted => 'Quadro excluído';
+
+  @override
+  String get editorUndo => 'Desfazer';
+
+  @override
+  String get editorNoFrames => 'Defina a grade primeiro';
+
+  @override
+  String get editorGoToGrid => 'Ir para a grade';
+
+  @override
+  String get a11yPlay => 'Reproduzir';
+
+  @override
+  String get a11yPause => 'Pausar';
+
+  @override
+  String get a11yPreviousFrame => 'Quadro anterior';
+
+  @override
+  String get a11yNextFrame => 'Próximo quadro';
+
+  @override
+  String get a11yDarkBackground => 'Fundo escuro';
+
+  @override
+  String get a11yFrameBounds => 'Contorno do quadro';
+
+  @override
+  String get a11yLoop => 'Repetir';
+
+  @override
+  String a11ySpeed(int percent) {
+    return 'Velocidade: $percent%';
+  }
+
+  @override
+  String get a11yMoreFrames => 'Ver mais quadros';
+
+  @override
+  String get a11yDeleteFrame => 'Excluir quadro';
+
+  @override
+  String get a11yDuplicateFrame => 'Duplicar quadro';
+
+  @override
+  String get a11yMoveFrameBack => 'Mover para trás';
+
+  @override
+  String get a11yMoveFrameForward => 'Mover para a frente';
+
+  @override
+  String get a11yResetFrame => 'Desfazer ajustes do quadro';
+
+  @override
+  String get a11yHidePanel => 'Recolher painel';
+
+  @override
+  String get a11yShowPanel => 'Abrir painel';
+
+  @override
+  String get a11yAlignScope => 'Alinhar todos ou só um';
+
+  @override
+  String get a11yAlignLeft => 'Alinhar à esquerda';
+
+  @override
+  String get a11yAlignCenterX => 'Centralizar na horizontal';
+
+  @override
+  String get a11yAlignRight => 'Alinhar à direita';
+
+  @override
+  String get a11yAlignTop => 'Alinhar ao topo';
+
+  @override
+  String get a11yAlignCenterY => 'Centralizar na vertical';
+
+  @override
+  String get a11yAlignBottom => 'Alinhar à base';
 }

@@ -35,6 +35,8 @@ abstract final class AppTheme {
         scrubThumb: AppColors.scrubThumb,
         checkerDark: AppColors.checkerDark,
         checkerLight: AppColors.checkerLight,
+        stageDark: AppColors.background,
+        panelHandle: AppColors.panelHandle,
       ),
     );
   }
@@ -72,6 +74,8 @@ abstract final class AppTheme {
         scrubThumb: Color(0xFF8A8A8A),
         checkerDark: AppColors.checkerDark,
         checkerLight: AppColors.checkerLight,
+        stageDark: AppColors.background,
+        panelHandle: Color(0xFFA9B4C6),
       ),
     );
   }

@@ -13,8 +13,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spriteflow/app.dart';
 import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/features/editor/presentation/frame_images.dart';
+import 'package:spriteflow/features/grid/data/image_sprite_slicer.dart';
 import 'package:spriteflow/features/grid/data/sheet_pixels_reader.dart';
 import 'package:spriteflow/features/grid/domain/grid_detector.dart';
+import 'package:spriteflow/features/grid/domain/slice_spec.dart';
+import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
+import 'package:spriteflow/features/grid/presentation/frames_controller.dart';
 import 'package:spriteflow/features/grid/presentation/grid_controller.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
@@ -81,11 +86,25 @@ class _FonteFixa implements SpriteSheetSource {
   Future<SpriteSheet?> pick() async => folha;
 }
 
+class _RecorteFixo implements SpriteSlicer {
+  const _RecorteFixo(this.quadros);
+
+  final List<SpriteFrame> quadros;
+
+  @override
+  Future<List<SpriteFrame>> slice(
+    Uint8List bytes,
+    SliceSpec spec, {
+    int cutPadding = 0,
+  }) async => quadros;
+}
+
 Future<void> _capturar(
   WidgetTester tester,
   String nome, {
   bool importar = false,
   AppRoute rota = AppRoute.import,
+  Future<void> Function()? preparar,
 }) async {
   tester.view
     ..physicalSize = _tamanho * _pixelRatio
@@ -94,23 +113,29 @@ Future<void> _capturar(
 
   // Folha, pixels e grade são calculados de verdade, mas fora do relógio falso
   // do teste, que não espera o codec nem outro isolate.
-  final (folha, pixels, grade) = (await tester.runAsync(() async {
-    final bytes = await buildSampleSpriteSheet();
-    final pixels = await readSheetPixels(bytes);
-    final folha = SpriteSheet(
-      name: 'morcego_voando.png',
-      bytes: bytes,
-      width: pixels.width,
-      height: pixels.height,
-    );
-    return (folha, pixels, await detectGrid(pixels));
-  }))!;
+  final (folha, pixels, grade, quadros, imagens) = (await tester.runAsync(
+    () async {
+      final bytes = await buildSampleSpriteSheet();
+      final pixels = await readSheetPixels(bytes);
+      final folha = SpriteSheet(
+        name: 'morcego_voando.png',
+        bytes: bytes,
+        width: pixels.width,
+        height: pixels.height,
+      );
+      final grade = (await detectGrid(pixels))!;
+      final quadros = await const ImageSpriteSlicer().slice(bytes, grade.spec);
+      return (folha, pixels, grade, quadros, await decodeFrames(quadros));
+    },
+  ))!;
 
   final container = ProviderContainer(
     overrides: [
       spriteSheetSourceProvider.overrideWithValue(_FonteFixa(folha)),
       sheetPixelsReaderProvider.overrideWithValue((_) async => pixels),
       gridDetectorProvider.overrideWithValue((_) async => grade),
+      frameImagesProvider.overrideWith((_) async => imagens),
+      spriteSlicerProvider.overrideWithValue(_RecorteFixo(quadros)),
     ],
   );
   addTearDown(container.dispose);
@@ -127,6 +152,10 @@ Future<void> _capturar(
     await container.read(importControllerProvider.notifier).pick();
     await tester.pumpAndSettle();
   }
+  if (rota == AppRoute.editor) {
+    await container.read(gridControllerProvider.future);
+    await container.read(framesControllerProvider.notifier).slice();
+  }
   container.read(routerProvider).go(rota.path);
   await tester.pumpAndSettle();
 
@@ -134,6 +163,8 @@ Future<void> _capturar(
     await warmImage(const AssetImage(_logo));
     await warmImage(MemoryImage(folha.bytes));
   });
+  await tester.pumpAndSettle();
+  await preparar?.call();
   await tester.pumpAndSettle();
 
   // captureImage do golden ignora o devicePixelRatio da view; por isso a
@@ -165,5 +196,22 @@ void main() {
   testWidgets(
     'grade',
     (tester) => _capturar(tester, 'grid', importar: true, rota: AppRoute.grid),
+  );
+
+  testWidgets(
+    'mover',
+    (tester) =>
+        _capturar(tester, 'editor_move', importar: true, rota: AppRoute.editor),
+  );
+
+  testWidgets(
+    'alinhar',
+    (tester) => _capturar(
+      tester,
+      'editor_align',
+      importar: true,
+      rota: AppRoute.editor,
+      preparar: () => tester.tap(find.text('Alinhar')),
+    ),
   );
 }

@@ -70,9 +70,10 @@ class SfSliderRow extends StatelessWidget {
           Row(
             children: [
               _RoundStep(symbol: SfGlyphs.minus, onPressed: onDecrement),
-              const SizedBox(width: AppDimens.gapSm),
+              // O botão do controle passa 8 px das pontas do trilho.
+              const SizedBox(width: AppDimens.gapMd),
               Expanded(child: slider),
-              const SizedBox(width: AppDimens.gapSm),
+              const SizedBox(width: AppDimens.gapMd),
               _RoundStep(symbol: SfGlyphs.plus, onPressed: onIncrement),
             ],
           ),
@@ -92,7 +93,7 @@ class _RoundStep extends StatelessWidget {
     final theme = Theme.of(context);
     return Material(
       color: context.sf.surfaceInput,
-      shape: const CircleBorder(),
+      shape: CircleBorder(side: BorderSide(color: theme.colorScheme.outline)),
       child: InkWell(
         onTap: onPressed,
         customBorder: const CircleBorder(),

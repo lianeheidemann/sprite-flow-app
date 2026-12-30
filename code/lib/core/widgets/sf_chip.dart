@@ -30,6 +30,63 @@ class SfCountChip extends StatelessWidget {
   }
 }
 
+/// Pílula que mostra o que será alterado: "Todos" ou "Quadro 4". Com
+/// [onPressed], alterna.
+class SfPill extends StatelessWidget {
+  const SfPill({
+    super.key,
+    required this.label,
+    this.selected = false,
+    this.tooltip,
+    this.onPressed,
+  });
+
+  final String label;
+  final bool selected;
+  final String? tooltip;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final pill = GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: onPressed,
+      child: SizedBox(
+        height: AppDimens.pillTouchHeight,
+        child: Center(
+          widthFactor: 1,
+          child: Container(
+            height: AppDimens.chipHeight,
+            constraints: const BoxConstraints(minWidth: AppDimens.pillMinWidth),
+            padding: const EdgeInsets.symmetric(horizontal: AppDimens.gapSm),
+            decoration: ShapeDecoration(
+              color: selected ? context.sf.selected : context.sf.surfaceInput,
+              shape: StadiumBorder(
+                side: BorderSide(
+                  color: selected
+                      ? theme.colorScheme.primary
+                      : theme.colorScheme.outline,
+                ),
+              ),
+            ),
+            child: Center(
+              widthFactor: 1,
+              child: Text(label, style: theme.textTheme.labelSmall),
+            ),
+          ),
+        ),
+      ),
+    );
+    final tooltip = this.tooltip;
+    if (tooltip == null) return pill;
+    return Tooltip(
+      message: tooltip,
+      child: Semantics(button: true, child: pill),
+    );
+  }
+}
+
 /// Chip selecionável — formatos de exportação (GIF, APNG, Sprite sheet, ...).
 class SfChoiceChip extends StatelessWidget {
   const SfChoiceChip({

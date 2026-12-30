@@ -7,9 +7,14 @@ import 'package:spriteflow/core/l10n/locale_controller.dart';
 import 'package:spriteflow/core/router/app_router.dart';
 import 'package:spriteflow/core/theme/theme_controller.dart';
 
+import 'helpers/editor_frames.dart';
+
 /// Monta o app com um container próprio, para poder ler o estado depois.
-Future<ProviderContainer> pumpApp(WidgetTester tester) async {
-  final container = ProviderContainer();
+Future<ProviderContainer> pumpApp(
+  WidgetTester tester, {
+  ProviderContainer? container,
+}) async {
+  container ??= ProviderContainer();
   addTearDown(container.dispose);
   await tester.pumpWidget(
     UncontrolledProviderScope(
@@ -49,8 +54,9 @@ void main() {
       expect(
         find.text(switch (route) {
           AppRoute.import => 'Adicionar imagem',
-          // Sem folha importada, a grade pede a importação antes.
-          AppRoute.grid => 'Importe uma sprite sheet primeiro',
+          // Sem folha importada, grade e editor pedem a importação antes.
+          AppRoute.grid ||
+          AppRoute.editor => 'Importe uma sprite sheet primeiro',
           _ => 'Em construção',
         }),
         findsOneWidget,
@@ -126,7 +132,7 @@ void main() {
     const esperado = {
       AppRoute.import: (false, false),
       AppRoute.grid: (true, false),
-      AppRoute.editor: (true, true),
+      AppRoute.editor: (true, false),
       AppRoute.export: (true, false),
       AppRoute.settings: (true, false),
     };
@@ -148,12 +154,12 @@ void main() {
   });
 
   testWidgets('a seta de avançar leva do editor à exportação', (tester) async {
-    final container = await pumpApp(tester);
+    final container = await pumpApp(tester, container: editorContainer());
     final router = container.read(routerProvider);
     router.go(AppRoute.editor.path);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(LucideIcons.chevronRight));
+    await tester.tap(find.byTooltip('Ir para a próxima tela'));
     await tester.pumpAndSettle();
     expect(router.state.uri.path, AppRoute.export.path);
   });

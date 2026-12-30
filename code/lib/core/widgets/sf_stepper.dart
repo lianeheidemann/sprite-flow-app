@@ -75,7 +75,10 @@ class _StepperButton extends StatelessWidget {
     final shape = BorderRadius.circular(AppDimens.radiusControl);
     return Material(
       color: context.sf.surfaceInput,
-      borderRadius: shape,
+      shape: RoundedRectangleBorder(
+        borderRadius: shape,
+        side: BorderSide(color: theme.colorScheme.outline),
+      ),
       child: InkWell(
         onTap: onPressed,
         borderRadius: shape,
@@ -109,8 +112,13 @@ class _StepperValue extends StatelessWidget {
       decoration: BoxDecoration(
         color: context.sf.surfaceInput,
         borderRadius: BorderRadius.circular(AppDimens.radiusControl),
+        border: Border.all(color: theme.colorScheme.outline),
       ),
-      child: Text(value, style: theme.textTheme.labelMedium),
+      // Em telas estreitas, um valor longo encolhe em vez de ser cortado.
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(value, style: theme.textTheme.labelMedium),
+      ),
     );
   }
 }

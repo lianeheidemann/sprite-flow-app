@@ -68,7 +68,7 @@ class SfSecondaryButton extends StatelessWidget {
   }
 }
 
-/// Botão de ícone quadrado sobre [SfColors.surfaceInput] — steppers, controles
+/// Botão de ícone sobre [SfColors.surfaceInput] — steppers, controles
 /// de reprodução e os `circle-plus`/`circle-minus` das bordas da grade.
 class SfIconButton extends StatelessWidget {
   const SfIconButton({
@@ -76,13 +76,17 @@ class SfIconButton extends StatelessWidget {
     required this.icon,
     this.onPressed,
     this.size = AppDimens.controlHeight,
+    this.width,
     this.selected = false,
     this.tooltip,
   });
 
   final IconData icon;
   final VoidCallback? onPressed;
+
+  /// Altura; a largura também, se [width] não vier.
   final double size;
+  final double? width;
   final bool selected;
   final String? tooltip;
 
@@ -91,14 +95,72 @@ class SfIconButton extends StatelessWidget {
     final theme = Theme.of(context);
     final button = _SfButtonSurface(
       height: size,
-      width: size,
+      width: width ?? size,
       radius: AppDimens.radiusControl,
       color: selected ? context.sf.selected : context.sf.surfaceInput,
+      borderColor: selected
+          ? theme.colorScheme.primary
+          : theme.colorScheme.outline,
       onPressed: onPressed,
-      child: Icon(icon, size: size * 0.55, color: theme.colorScheme.onSurface),
+      child: Icon(
+        icon,
+        size: size * 0.55,
+        color: theme.colorScheme.onSurface.withValues(
+          alpha: onPressed == null ? 0.5 : 1,
+        ),
+      ),
     );
     final tooltip = this.tooltip;
     return tooltip == null ? button : Tooltip(message: tooltip, child: button);
+  }
+}
+
+/// Ícone solto que liga e desliga: claro quando ligado, apagado quando não.
+class SfIconToggle extends StatelessWidget {
+  const SfIconToggle({
+    super.key,
+    required this.icon,
+    required this.value,
+    required this.tooltip,
+    required this.onPressed,
+    this.size,
+    this.iconSize = AppDimens.toggleIconSize,
+  });
+
+  final IconData icon;
+  final bool value;
+  final String tooltip;
+  final VoidCallback? onPressed;
+
+  /// Lado da área de toque. `null` usa a medida dos controles da prévia.
+  final double? size;
+  final double iconSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = value
+        ? Theme.of(context).colorScheme.onSurface
+        : context.sf.onSurfaceMuted;
+    return Tooltip(
+      message: tooltip,
+      child: Semantics(
+        button: true,
+        toggled: value,
+        child: InkResponse(
+          onTap: onPressed,
+          radius: (size ?? AppDimens.toggleHeight) / 2,
+          child: SizedBox(
+            width: size ?? AppDimens.toggleWidth,
+            height: size ?? AppDimens.toggleHeight,
+            child: Icon(
+              icon,
+              size: iconSize,
+              color: color.withValues(alpha: onPressed == null ? 0.5 : 1),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -138,12 +200,16 @@ class _SfButtonSurface extends StatelessWidget {
     required this.child,
     this.width,
     this.radius = AppDimens.radiusButton,
+    this.borderColor,
     this.onPressed,
   });
 
   final double height;
   final double? width;
   final double radius;
+
+  /// `null` não desenha a borda.
+  final Color? borderColor;
   final Color color;
   final Widget child;
   final VoidCallback? onPressed;
@@ -151,9 +217,15 @@ class _SfButtonSurface extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final shape = BorderRadius.circular(radius);
+    final borderColor = this.borderColor;
     return Material(
       color: onPressed == null ? color.withValues(alpha: 0.5) : color,
-      borderRadius: shape,
+      shape: RoundedRectangleBorder(
+        borderRadius: shape,
+        side: borderColor == null
+            ? BorderSide.none
+            : BorderSide(color: borderColor),
+      ),
       child: InkWell(
         onTap: onPressed,
         borderRadius: shape,

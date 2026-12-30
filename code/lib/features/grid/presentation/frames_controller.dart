@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../import/presentation/import_controller.dart';
 import '../data/image_sprite_slicer.dart';
+import '../domain/slice_spec.dart';
 import '../domain/sprite_slicer.dart';
 import 'grid_controller.dart';
 
@@ -11,13 +12,17 @@ final spriteSlicerProvider = Provider<SpriteSlicer>(
   (ref) => const ImageSpriteSlicer(),
 );
 
-/// Os quadros recortados, que a ETAPA 3 vai editar.
+/// Os quadros recortados, que o editor usa.
 ///
 /// Começa vazio e só é preenchido quando o usuário toca em "Editar frames" —
 /// recortar a cada mexida de slider seria desperdício.
 class FramesController extends AsyncNotifier<List<SpriteFrame>> {
+  /// O pedido que gerou os quadros atuais.
+  ({SliceSpec spec, int cutPadding})? _done;
+
   @override
   Future<List<SpriteFrame>> build() async {
+    _done = null;
     // Trocar de folha invalida qualquer recorte anterior.
     ref.watch(importControllerProvider);
     return const [];
@@ -33,17 +38,20 @@ class FramesController extends AsyncNotifier<List<SpriteFrame>> {
       return false;
     }
 
+    final request = (
+      spec: grade.spec,
+      cutPadding: grade.spriteCut
+          ? grade.cutPadding(folha.width, folha.height)
+          : 0,
+    );
+    // A mesma grade dá os mesmos quadros: mantê-los preserva as edições.
+    if (request == _done) return true;
+
     state = const AsyncValue<List<SpriteFrame>>.loading();
     state = await AsyncValue.guard(
       () => ref
           .read(spriteSlicerProvider)
-          .slice(
-            folha.bytes,
-            grade.spec,
-            cutPadding: grade.spriteCut
-                ? grade.cutPadding(folha.width, folha.height)
-                : 0,
-          ),
+          .slice(folha.bytes, request.spec, cutPadding: request.cutPadding),
     );
     return state.hasValue && state.value!.isNotEmpty;
   }

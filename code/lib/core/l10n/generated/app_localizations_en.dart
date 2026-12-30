@@ -156,4 +156,112 @@ class AppL10nEn extends AppL10n {
   String a11yGridDecrease(String side) {
     return 'Decrease $side';
   }
+
+  @override
+  String get editorMove => 'Move';
+
+  @override
+  String get editorAlign => 'Align';
+
+  @override
+  String get editorPositionX => 'Position X';
+
+  @override
+  String get editorPositionY => 'Position Y';
+
+  @override
+  String editorFrame(int number) {
+    return 'Frame $number';
+  }
+
+  @override
+  String editorFrameOf(int number, int count) {
+    return 'Frame $number of $count';
+  }
+
+  @override
+  String get editorAll => 'All';
+
+  @override
+  String get editorFrameDeleted => 'Frame deleted';
+
+  @override
+  String get editorUndo => 'Undo';
+
+  @override
+  String get editorNoFrames => 'Set the grid first';
+
+  @override
+  String get editorGoToGrid => 'Go to grid';
+
+  @override
+  String get a11yPlay => 'Play';
+
+  @override
+  String get a11yPause => 'Pause';
+
+  @override
+  String get a11yPreviousFrame => 'Previous frame';
+
+  @override
+  String get a11yNextFrame => 'Next frame';
+
+  @override
+  String get a11yDarkBackground => 'Dark background';
+
+  @override
+  String get a11yFrameBounds => 'Frame outline';
+
+  @override
+  String get a11yLoop => 'Loop';
+
+  @override
+  String a11ySpeed(int percent) {
+    return 'Speed: $percent%';
+  }
+
+  @override
+  String get a11yMoreFrames => 'See more frames';
+
+  @override
+  String get a11yDeleteFrame => 'Delete frame';
+
+  @override
+  String get a11yDuplicateFrame => 'Duplicate frame';
+
+  @override
+  String get a11yMoveFrameBack => 'Move back';
+
+  @override
+  String get a11yMoveFrameForward => 'Move forward';
+
+  @override
+  String get a11yResetFrame => 'Reset frame';
+
+  @override
+  String get a11yHidePanel => 'Hide panel';
+
+  @override
+  String get a11yShowPanel => 'Show panel';
+
+  @override
+  String get a11yAlignScope => 'Align all or just one';
+
+  @override
+  String get a11yAlignLeft => 'Align left';
+
+  @override
+  String get a11yAlignCenterX => 'Center horizontally';
+
+  @override
+  String get a11yAlignRight => 'Align right';
+
+  @override
+  String get a11yAlignTop => 'Align top';
+
+  @override
+  String get a11yAlignCenterY => 'Center vertically';
+
+  @override
+  String get a11yAlignBottom => 'Align bottom';
 }

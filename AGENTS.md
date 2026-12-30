@@ -4,6 +4,15 @@ Regras para quem altera este repositório, pessoa ou agente de IA. O foco é man
 
 Como rodar e como o código funciona: [`code/README.md`](code/README.md).
 
+## Princípio
+
+As interfaces são **sempre minimalistas, modernas e intuitivas, com o mínimo de texto possível**.
+
+- Prefira um ícone conhecido a uma palavra, e uma palavra a uma frase. O nome completo vai no `tooltip`.
+- Não escreva instruções na tela. Se um controle precisa de explicação, simplifique o controle.
+- Mostre só o que funciona. Nada de botões ou abas para recursos que ainda não existem.
+- A v1 é referência de **funcionamento**, nunca de interface.
+
 ## Regras gerais
 
 1. **O pedido mais recente da responsável pelo projeto vale** sobre este guia, as imagens e o Figma. Quando ele mudar um padrão, atualize este arquivo no mesmo commit.
@@ -38,7 +47,7 @@ As imagens são anteriores a duas decisões, que valem sobre elas:
 | Título de card | 14 | 500 | `titleMedium` |
 | Legenda e rótulo de controle | 13 | 400 | `bodyMedium` |
 | Contador, aba e botão secundário | 12 | 500 | `labelMedium` |
-| Texto auxiliar ("Quadro 1 / 16") | 11 | 400 | `bodySmall` |
+| Texto auxiliar ("1 / 16", "100%") | 11 | 400 | `bodySmall` |
 | Chip | 10 | 500 | `labelSmall` |
 
 ## Cores
@@ -63,6 +72,7 @@ Tema escuro, o padrão. Tokens em `app_colors.dart`; na tela, use `colorScheme` 
 | Controle deslizante: parte ativa e botão | `sliderActive` | `#FFFFFF` |
 | Controle deslizante: trilho | `sliderTrack` | `#4C4757` |
 | Linha do tempo: trilho e botão | `scrubTrack`, `scrubThumb` | `#303747`, `#777777` |
+| Alça do painel inferior | `panelHandle` | `#5B6986` |
 | Fundo xadrez (transparência) | `checkerDark`, `checkerLight` | `#454545`, `#555555` |
 
 O tema claro é provisório: ainda não tem desenho próprio. Use sempre os tokens, para que ele funcione sem mexer nas telas.
@@ -118,13 +128,19 @@ Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Contin
 | Card | `SfCard` | título à esquerda; chave ou seta de recolher à direita |
 | Botão principal | `SfPrimaryButton` | largura toda; a ação que leva adiante |
 | Botão secundário | `SfSecondaryButton` | alternativa à ação principal |
-| Botão de ícone | `SfIconButton` | quadrado, sobre `surfaceInput` |
+| Botão de ícone | `SfIconButton` | sobre `surfaceInput`; quadrado ou com largura própria |
+| Ícone que liga e desliga | `SfIconToggle` | sem fundo; claro ligado, apagado desligado |
 | Contador | `SfStepper` | rótulo em cima; `−`, valor, `+` |
 | Controle deslizante | `SfSliderRow` | rótulo em cima; `−` e `+` nas pontas só no editor |
 | Chave | `SfToggle` | ligar e desligar uma opção |
 | Chip informativo | `SfCountChip` | resumo curto, sem toque |
+| Pílula | `SfPill` | quais quadros serão alterados: "Todos" ou "Quadro 4" |
 | Chip de escolha | `SfChoiceChip` | uma opção entre várias |
 | Abas | `SfSegmentedTabs` | seções da mesma tela |
+| Linha do tempo | `SfScrubBar` | arrastar troca de quadro |
+| Painel inferior | `SfBottomPanel` | preso ao rodapé; a alça recolhe e abre |
+| Tela sem conteúdo | `SfEmptyState` | uma frase curta e um botão |
+| Fundo xadrez | `SfCheckerboard` | indica transparência |
 | Campo de texto | `SfTextField` | borda `outline`; `primary` ao digitar |
 
 Os ícones vêm do pacote `lucide_icons_flutter`.
@@ -133,21 +149,27 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 
 | Estado | Aparência |
 | --- | --- |
-| Normal | fundo `surfaceInput`, texto `onSurface` |
+| Normal | fundo `surfaceInput`, borda `outline`, texto `onSurface` |
 | Selecionado | fundo `selected`, borda `primary`, texto `onSurface` |
 | Não selecionado, em abas | sem fundo, texto `onSurfaceMuted` |
 | Desabilitado | a mesma cor, com 50% de opacidade |
 
-### Peças do editor, ainda não construídas
+### Peças do editor
 
 | Peça | Medida | Padrão |
 | --- | --- | --- |
-| Área da imagem | ≈ 369 × 165 | fundo xadrez, raio 8 |
-| Miniatura de quadro | ≈ 52 × 66, com 8 entre elas | número no alto; segue os estados acima |
-| Botão reproduzir | ≈ 42 × 28 | estado selecionado |
-| Botões anterior e próximo | ≈ 38 × 21 | estado normal |
-| Barra de abas | ≈ 42 de altura | fundo `divider`, presa ao rodapé |
-| Painel inferior | largura do card | cantos superiores com raio 12; alça de ≈ 52 × 2 em `#5B6986` |
+| Área da imagem | 165 de altura; até 72 em telas baixas | fundo xadrez, raio 8 |
+| Miniatura de quadro | 52 × 66, com 8 entre elas | número no alto; segue os estados acima |
+| Botão reproduzir | 42 × 28 | estado selecionado |
+| Botões anterior e próximo | 38 × 23 | estado normal |
+| Barra de abas | 42 de altura | fundo `divider`, presa ao rodapé |
+| Painel inferior | largura do card | cantos superiores com raio 12; alça de 52 × 2 |
+
+### O que cada aba altera
+
+- **Mover:** só o quadro selecionado, sempre.
+- **Alinhar:** todos os quadros ou só o selecionado. A pílula do card de reprodução alterna.
+- As abas Canvas, Cor e Fundo só aparecem quando forem construídas.
 
 ### Layout do editor
 
@@ -182,7 +204,6 @@ A tela tem duas áreas, que **nunca se sobrepõem**:
 
 Diferenças conhecidas entre o app e as imagens. Remova da lista ao corrigir.
 
-- [ ] Contadores, botões pequenos e itens selecionados não têm a borda de 1 px.
 - [ ] O chip da grade ocupa a linha inteira; deveria ter a largura do texto (≈ 170).
 - [ ] O chip usa `accentChip` sem borda e raio 6; nas imagens, usa as cores de item selecionado e pontas redondas.
 - [ ] Os botões + e − das bordas da grade ficam fora da prévia; deveriam ficar sobre a borda dela.

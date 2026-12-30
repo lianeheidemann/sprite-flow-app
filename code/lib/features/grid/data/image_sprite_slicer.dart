@@ -31,7 +31,7 @@ List<SpriteFrame> _recortar(
   final (:bytes, :spec, :cutPadding) = pedido;
   final folha = _decodificar(bytes);
 
-  final porSprite = cutPadding > 0 ? _RecortePorSprite(folha) : null;
+  final leitura = _Folha(folha);
 
   final quadros = <SpriteFrame>[];
   for (var i = 0; i < spec.frameCount; i++) {
@@ -40,40 +40,41 @@ List<SpriteFrame> _recortar(
       throw SliceException('o quadro $i ficou sem área');
     }
 
-    final recorte =
-        porSprite?.recortar(r, cutPadding) ??
-        img.copyCrop(
-          folha,
-          x: r.left,
-          y: r.top,
-          width: r.width,
-          height: r.height,
-        );
+    final recorte = cutPadding > 0
+        ? leitura.recortar(r, cutPadding)
+        : img.copyCrop(
+            folha,
+            x: r.left,
+            y: r.top,
+            width: r.width,
+            height: r.height,
+          );
     quadros.add(
       SpriteFrame(
         index: i,
         width: recorte.width,
         height: recorte.height,
         pngBytes: img.encodePng(recorte),
+        contentMask: leitura.conteudo(recorte),
       ),
     );
   }
   return quadros;
 }
 
+Uint8List _rgba(img.Image imagem) =>
+    imagem.convert(format: img.Format.uint8, numChannels: 4).toUint8List();
+
 /// A folha em RGBA, lida uma vez só para todos os quadros.
-class _RecortePorSprite {
-  _RecortePorSprite(img.Image folha)
-    : _folha = (
-        rgba: folha
-            .convert(format: img.Format.uint8, numChannels: 4)
-            .toUint8List(),
-        width: folha.width,
-        height: folha.height,
-      );
+class _Folha {
+  _Folha(img.Image folha)
+    : _folha = (rgba: _rgba(folha), width: folha.width, height: folha.height);
 
   final SheetPixels _folha;
   late final _leitor = ContentReader(_folha);
+
+  /// Onde há sprite em [recorte], pelo mesmo critério da detecção da grade.
+  Uint8List conteudo(img.Image recorte) => _leitor.maskOf(_rgba(recorte));
 
   img.Image recortar(PixelRect celula, int folga) {
     final quadro = cutSprite(_folha, _leitor, celula, folga);

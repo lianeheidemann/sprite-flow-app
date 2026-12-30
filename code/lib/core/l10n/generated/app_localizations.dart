@@ -366,6 +366,210 @@ abstract class AppL10n {
   /// In pt, this message translates to:
   /// **'Diminuir {side}'**
   String a11yGridDecrease(String side);
+
+  /// No description provided for @editorMove.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mover'**
+  String get editorMove;
+
+  /// No description provided for @editorAlign.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alinhar'**
+  String get editorAlign;
+
+  /// No description provided for @editorPositionX.
+  ///
+  /// In pt, this message translates to:
+  /// **'Posição X'**
+  String get editorPositionX;
+
+  /// No description provided for @editorPositionY.
+  ///
+  /// In pt, this message translates to:
+  /// **'Posição Y'**
+  String get editorPositionY;
+
+  /// No description provided for @editorFrame.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quadro {number}'**
+  String editorFrame(int number);
+
+  /// No description provided for @editorFrameOf.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quadro {number} de {count}'**
+  String editorFrameOf(int number, int count);
+
+  /// No description provided for @editorAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos'**
+  String get editorAll;
+
+  /// No description provided for @editorFrameDeleted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quadro excluído'**
+  String get editorFrameDeleted;
+
+  /// No description provided for @editorUndo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer'**
+  String get editorUndo;
+
+  /// No description provided for @editorNoFrames.
+  ///
+  /// In pt, this message translates to:
+  /// **'Defina a grade primeiro'**
+  String get editorNoFrames;
+
+  /// No description provided for @editorGoToGrid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ir para a grade'**
+  String get editorGoToGrid;
+
+  /// No description provided for @a11yPlay.
+  ///
+  /// In pt, this message translates to:
+  /// **'Reproduzir'**
+  String get a11yPlay;
+
+  /// No description provided for @a11yPause.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pausar'**
+  String get a11yPause;
+
+  /// No description provided for @a11yPreviousFrame.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quadro anterior'**
+  String get a11yPreviousFrame;
+
+  /// No description provided for @a11yNextFrame.
+  ///
+  /// In pt, this message translates to:
+  /// **'Próximo quadro'**
+  String get a11yNextFrame;
+
+  /// No description provided for @a11yDarkBackground.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fundo escuro'**
+  String get a11yDarkBackground;
+
+  /// No description provided for @a11yFrameBounds.
+  ///
+  /// In pt, this message translates to:
+  /// **'Contorno do quadro'**
+  String get a11yFrameBounds;
+
+  /// No description provided for @a11yLoop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Repetir'**
+  String get a11yLoop;
+
+  /// No description provided for @a11ySpeed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Velocidade: {percent}%'**
+  String a11ySpeed(int percent);
+
+  /// No description provided for @a11yMoreFrames.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ver mais quadros'**
+  String get a11yMoreFrames;
+
+  /// No description provided for @a11yDeleteFrame.
+  ///
+  /// In pt, this message translates to:
+  /// **'Excluir quadro'**
+  String get a11yDeleteFrame;
+
+  /// No description provided for @a11yDuplicateFrame.
+  ///
+  /// In pt, this message translates to:
+  /// **'Duplicar quadro'**
+  String get a11yDuplicateFrame;
+
+  /// No description provided for @a11yMoveFrameBack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mover para trás'**
+  String get a11yMoveFrameBack;
+
+  /// No description provided for @a11yMoveFrameForward.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mover para a frente'**
+  String get a11yMoveFrameForward;
+
+  /// No description provided for @a11yResetFrame.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer ajustes do quadro'**
+  String get a11yResetFrame;
+
+  /// No description provided for @a11yHidePanel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recolher painel'**
+  String get a11yHidePanel;
+
+  /// No description provided for @a11yShowPanel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Abrir painel'**
+  String get a11yShowPanel;
+
+  /// No description provided for @a11yAlignScope.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alinhar todos ou só um'**
+  String get a11yAlignScope;
+
+  /// No description provided for @a11yAlignLeft.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alinhar à esquerda'**
+  String get a11yAlignLeft;
+
+  /// No description provided for @a11yAlignCenterX.
+  ///
+  /// In pt, this message translates to:
+  /// **'Centralizar na horizontal'**
+  String get a11yAlignCenterX;
+
+  /// No description provided for @a11yAlignRight.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alinhar à direita'**
+  String get a11yAlignRight;
+
+  /// No description provided for @a11yAlignTop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alinhar ao topo'**
+  String get a11yAlignTop;
+
+  /// No description provided for @a11yAlignCenterY.
+  ///
+  /// In pt, this message translates to:
+  /// **'Centralizar na vertical'**
+  String get a11yAlignCenterY;
+
+  /// No description provided for @a11yAlignBottom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alinhar à base'**
+  String get a11yAlignBottom;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

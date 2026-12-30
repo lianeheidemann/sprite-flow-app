@@ -49,4 +49,7 @@ abstract final class AppColors {
   // Fundo xadrez do editor
   static const checkerDark = Color(0xFF454545);
   static const checkerLight = Color(0xFF555555);
+
+  /// Alça do painel inferior.
+  static const panelHandle = Color(0xFF5B6986);
 }
