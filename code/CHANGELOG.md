@@ -4,6 +4,13 @@ O que muda para quem usa o app, da versão mais nova para a mais antiga. O forma
 
 ## [2.1.0] - Não publicada
 
+### Alterado
+
+- A pré-visualização mostra só o que o formato gera: a animação em GIF, APNG e WebP; os quadros em sprite sheet e PNG (ZIP).
+- O código foi reorganizado, sem mudar as outras telas nem as funções.
+
+## [2.0.2] - 2026-12-30
+
 ### Adicionado
 
 - Ícone que troca a cor das linhas da grade: branco, preto e vermelho.
@@ -11,9 +18,7 @@ O que muda para quem usa o app, da versão mais nova para a mais antiga. O forma
 
 ### Alterado
 
-- A pré-visualização mostra só o que o formato gera: a animação em GIF, APNG e WebP; os quadros em sprite sheet e PNG (ZIP).
 - As opções de alinhar ficam centralizadas no painel.
-- O código foi reorganizado, sem mudar as telas nem as funções.
 
 ## [2.0.0] - 2026-12-30
 
