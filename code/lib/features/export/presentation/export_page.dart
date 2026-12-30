@@ -3,12 +3,11 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-
+import 'package:spriteflow/core/imaging/pixels.dart';
 import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
-import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/theme/app_dimens.dart';
 import 'package:spriteflow/core/theme/sf_colors.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
@@ -28,7 +27,7 @@ class ExportPage extends ConsumerWidget {
     final hasFrames = ref.watch(
       editorControllerProvider.select((s) => s.frames.isNotEmpty),
     );
-    void next() => context.goNamed(AppRoute.preview.routeName);
+    void next() => context.goToRoute(AppRoute.preview);
     return SfScaffold(
       actions: const [SfAppBarAction.settings],
       showForward: hasFrames,
@@ -252,7 +251,7 @@ class _ScaleCardState extends ConsumerState<_ScaleCard> {
         children: [
           SfSliderRow(
             label: l10n.exportScale,
-            valueLabel: l10n.percent((job.scale * 100).round()),
+            valueLabel: l10n.commonPercent((job.scale * 100).round()),
             value: job.scale,
             min: _step,
             max: sliderMax,

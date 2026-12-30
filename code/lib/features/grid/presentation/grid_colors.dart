@@ -1,9 +1,8 @@
 import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
+import 'package:spriteflow/core/preferences/saved_choice.dart';
 import 'package:spriteflow/core/theme/app_colors.dart';
-import 'package:spriteflow/core/theme/interface_scale.dart';
 
 /// Cores das linhas da grade: sempre há uma que contrasta com a folha.
 enum GridLineColor {
@@ -27,26 +26,6 @@ enum GridBackground {
   const GridBackground(this.color);
 
   final Color? color;
-}
-
-/// Uma escolha que passa para a próxima opção a cada toque e continua a mesma
-/// ao abrir o app de novo.
-class CyclingChoice<T extends Enum> extends Notifier<T> {
-  CyclingChoice(this._key, this._options);
-
-  final String _key;
-  final List<T> _options;
-
-  @override
-  T build() {
-    final saved = ref.watch(preferencesProvider)?.get(_key);
-    return _options.asNameMap()[saved] ?? _options.first;
-  }
-
-  void next() {
-    state = _options[(state.index + 1) % _options.length];
-    ref.read(preferencesProvider)?.setString(_key, state.name).ignore();
-  }
 }
 
 final gridLineColorProvider =

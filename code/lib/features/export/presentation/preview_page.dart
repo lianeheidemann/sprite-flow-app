@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
-import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/theme/app_dimens.dart';
 import 'package:spriteflow/core/theme/sf_colors.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
@@ -135,7 +135,7 @@ class _PreviewState extends ConsumerState<_Preview> {
                       ),
                       const SizedBox(height: AppDimens.gapMd),
                       Text(
-                        l10n.importSheetLabel(
+                        l10n.commonFileLabel(
                           ref.watch(exportFileNameProvider),
                           size.width,
                           size.height,
@@ -145,7 +145,7 @@ class _PreviewState extends ConsumerState<_Preview> {
                       const SizedBox(height: AppDimens.gapXs),
                       IntrinsicWidth(
                         child: SfCountChip(
-                          label: l10n.gridFramesChip(
+                          label: l10n.commonFramesChip(
                             job.frames.length,
                             frame.width,
                             frame.height,
@@ -179,7 +179,7 @@ class _PreviewState extends ConsumerState<_Preview> {
               else ...[
                 Text(l10n.previewFailed, style: texts.titleMedium),
                 SfPrimaryButton(
-                  label: l10n.importRetry,
+                  label: l10n.commonRetry,
                   onPressed: () => ref.invalidate(exportFileProvider),
                 ),
               ],
@@ -187,7 +187,7 @@ class _PreviewState extends ConsumerState<_Preview> {
                 widthFactor: 0.4,
                 child: SfSecondaryButton(
                   label: l10n.previewBack,
-                  onPressed: () => goBack(context),
+                  onPressed: context.goBack,
                 ),
               ),
             ],

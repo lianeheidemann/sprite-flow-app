@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:spriteflow/app.dart';
+import 'package:spriteflow/app/app.dart';
+import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/l10n/locale_controller.dart';
-import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/navigation/app_route.dart';
 
 import 'helpers/editor_frames.dart';
 

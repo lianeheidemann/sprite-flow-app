@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
-import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/theme/app_dimens.dart';
 import 'package:spriteflow/core/theme/sf_colors.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
@@ -32,9 +32,9 @@ class GridPage extends ConsumerWidget {
       onForward: _acaoEditarFrames(context, ref),
       body: switch ((folha, grade)) {
         (null, _) => SfEmptyState(
-          message: AppL10n.of(context).gridNoSheet,
-          action: AppL10n.of(context).gridGoToImport,
-          onPressed: () => context.goNamed(AppRoute.import.routeName),
+          message: AppL10n.of(context).commonNoSheet,
+          action: AppL10n.of(context).commonGoToImport,
+          onPressed: () => context.goToRoute(AppRoute.import),
         ),
         (_, AsyncValue(isLoading: true, hasValue: false)) => Center(
           child: Column(
@@ -220,7 +220,7 @@ class _CardDaGrade extends ConsumerWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: SfCountChip(
-              label: l10n.gridFramesChip(
+              label: l10n.commonFramesChip(
                 spec.frameCount,
                 tamanho.width,
                 tamanho.height,
@@ -326,31 +326,31 @@ class _CardDeAjusteState extends ConsumerState<_CardDeAjuste> {
                   controller.setMargin,
                 ),
                 _slider(
-                  l10n.gridSpacing,
+                  l10n.commonSpacing,
                   math.max(spec.spacingX, spec.spacingY),
                   spec.maxSpacingIn(widget.folha.width, widget.folha.height),
                   controller.setSpacing,
                 ),
                 _slider(
-                  l10n.gridRight,
+                  l10n.commonRight,
                   spec.insetRight,
                   meiaLargura,
                   controller.setInsetRight,
                 ),
                 _slider(
-                  l10n.gridLeft,
+                  l10n.commonLeft,
                   spec.insetLeft,
                   meiaLargura,
                   controller.setInsetLeft,
                 ),
                 _slider(
-                  l10n.gridTop,
+                  l10n.commonTop,
                   spec.insetTop,
                   meiaAltura,
                   controller.setInsetTop,
                 ),
                 _slider(
-                  l10n.gridBottom,
+                  l10n.commonBottom,
                   spec.insetBottom,
                   meiaAltura,
                   controller.setInsetBottom,

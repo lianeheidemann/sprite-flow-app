@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-
+import 'package:spriteflow/core/imaging/pixels.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 
 /// Um quadro recortado da sprite sheet.

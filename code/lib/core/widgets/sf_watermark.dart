@@ -11,7 +11,7 @@ class SfWatermark extends StatelessWidget {
   final Widget? child;
 
   /// 354 / 425 no Figma.
-  static const _larguraRelativa = 0.833;
+  static const _relativeWidth = 0.833;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +26,7 @@ class SfWatermark extends StatelessWidget {
             opacity: AppDimens.watermarkOpacity,
             child: FractionallySizedBox(
               alignment: Alignment.center,
-              widthFactor: _larguraRelativa,
+              widthFactor: _relativeWidth,
               child: Image.asset(
                 'assets/images/spriteflow_logo.png',
                 fit: BoxFit.contain,

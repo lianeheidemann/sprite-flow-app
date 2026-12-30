@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:spriteflow/core/imaging/pixels.dart';
 import 'package:spriteflow/features/editor/domain/editor_frame.dart';
 import 'package:spriteflow/features/editor/domain/frame_alignment.dart';
 import 'package:spriteflow/features/editor/domain/playback_clock.dart';

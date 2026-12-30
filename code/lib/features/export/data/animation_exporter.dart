@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:archive/archive.dart';
 import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
-
+import 'package:spriteflow/core/imaging/pixels.dart';
 import 'package:spriteflow/features/editor/domain/editor_frame.dart';
 import 'package:spriteflow/features/export/domain/export_settings.dart';
 

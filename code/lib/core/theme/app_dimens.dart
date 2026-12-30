@@ -34,12 +34,35 @@ abstract final class AppDimens {
   static const logoWidth = 36.0;
   static const logoHeight = 34.0;
 
+  /// Da borda da tela ao logo, e do logo ao nome.
+  static const appBarStart = 18.0;
+  static const logoGap = 6.0;
+
+  /// Ícone de destaque, no meio de uma tela vazia ou de um aviso.
+  static const largeIconSize = 32.0;
+
+  /// Seta que recolhe um card.
+  static const collapseIconSize = 20.0;
+  static const collapseButtonSize = 28.0;
+
   /// Largura do stepper central (o campo que mostra o valor).
   static const stepperValueWidth = 92.0;
   static const stepperValueMinWidth = 40.0;
 
   /// Largura dos botões − e + do stepper.
   static const stepperButtonWidth = 38.0;
+
+  /// Botões − e + redondos, nas pontas do controle deslizante.
+  static const roundStepSize = 21.0;
+
+  // Importar
+  static const importPreviewHeight = 220.0;
+  static const importActionsGutter = 24.0;
+  static const importContinueHeight = 51.0;
+
+  // Grade
+  /// Folhas altas param aqui; as largas usam só a altura de que precisam.
+  static const gridPreviewMaxHeight = 220.0;
 
   // Editor
   /// Altura da área da imagem. Em telas baixas, diminui até [stageMinHeight].

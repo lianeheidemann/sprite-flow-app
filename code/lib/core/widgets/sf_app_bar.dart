@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
 import 'package:spriteflow/core/l10n/locale_controller.dart';
-import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/theme/app_dimens.dart';
 
 /// Ações da AppBar. O conjunto varia por tela: importar e grade mostram
@@ -43,7 +42,7 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
       automaticallyImplyLeading: false,
       titleSpacing: 0,
       title: Padding(
-        padding: const EdgeInsets.only(left: 18),
+        padding: const EdgeInsets.only(left: AppDimens.appBarStart),
         // Em telas estreitas, o título encolhe para dar lugar às setas.
         child: FittedBox(
           fit: BoxFit.scaleDown,
@@ -56,7 +55,7 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
                 height: AppDimens.logoHeight,
                 fit: BoxFit.contain,
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: AppDimens.logoGap),
               Text(l10n.appTitle),
             ],
           ),
@@ -67,7 +66,7 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
       // Figma.
       actions: [
         Padding(
-          padding: const EdgeInsets.only(right: 8),
+          padding: const EdgeInsets.only(right: AppDimens.gapSm),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -76,9 +75,9 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
                   action: action,
                   onPressed: () => _run(context, ref, action),
                 ),
-              if (canGoBack(context))
+              if (context.canGoBack)
                 IconButton(
-                  onPressed: () => goBack(context),
+                  onPressed: context.goBack,
                   tooltip: l10n.a11yBack,
                   icon: const Icon(
                     LucideIcons.chevronLeft,
@@ -107,11 +106,11 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
     switch (action) {
       case SfAppBarAction.settings:
         // Empilhada, para que voltar devolva à tela de onde se veio.
-        context.pushNamed(AppRoute.settings.routeName);
+        context.pushRoute(AppRoute.settings);
       case SfAppBarAction.language:
         ref.read(localeControllerProvider.notifier).next();
       case SfAppBarAction.download:
-        context.goNamed(AppRoute.export.routeName);
+        context.goToRoute(AppRoute.export);
     }
   }
 }

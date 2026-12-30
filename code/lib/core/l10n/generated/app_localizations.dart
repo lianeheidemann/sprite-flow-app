@@ -103,35 +103,71 @@ abstract class AppL10n {
   /// **'SpriteFlow'**
   String get appTitle;
 
-  /// No description provided for @navImport.
+  /// Legenda do preview: nome do arquivo e dimensões
   ///
   /// In pt, this message translates to:
-  /// **'Importar'**
-  String get navImport;
+  /// **'{name} · {width} × {height} px'**
+  String commonFileLabel(String name, int width, int height);
 
-  /// No description provided for @navGrid.
+  /// No description provided for @commonRetry.
   ///
   /// In pt, this message translates to:
-  /// **'Grade'**
-  String get navGrid;
+  /// **'Tentar de novo'**
+  String get commonRetry;
 
-  /// No description provided for @navEditor.
+  /// Chip com a contagem de quadros e o tamanho de cada um
   ///
   /// In pt, this message translates to:
-  /// **'Editor'**
-  String get navEditor;
+  /// **'{count} quadros · {width} × {height} px cada'**
+  String commonFramesChip(int count, int width, int height);
 
-  /// No description provided for @navExport.
+  /// No description provided for @commonSpacing.
   ///
   /// In pt, this message translates to:
-  /// **'Exportar'**
-  String get navExport;
+  /// **'Espaçamento'**
+  String get commonSpacing;
 
-  /// No description provided for @navSettings.
+  /// No description provided for @commonRight.
   ///
   /// In pt, this message translates to:
-  /// **'Configurações'**
-  String get navSettings;
+  /// **'Direita'**
+  String get commonRight;
+
+  /// No description provided for @commonLeft.
+  ///
+  /// In pt, this message translates to:
+  /// **'Esquerda'**
+  String get commonLeft;
+
+  /// No description provided for @commonTop.
+  ///
+  /// In pt, this message translates to:
+  /// **'Superior'**
+  String get commonTop;
+
+  /// No description provided for @commonBottom.
+  ///
+  /// In pt, this message translates to:
+  /// **'Inferior'**
+  String get commonBottom;
+
+  /// No description provided for @commonNoSheet.
+  ///
+  /// In pt, this message translates to:
+  /// **'Importe uma sprite sheet primeiro'**
+  String get commonNoSheet;
+
+  /// No description provided for @commonGoToImport.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ir para a importação'**
+  String get commonGoToImport;
+
+  /// No description provided for @commonPercent.
+  ///
+  /// In pt, this message translates to:
+  /// **'{value}%'**
+  String commonPercent(int value);
 
   /// No description provided for @a11ySettings.
   ///
@@ -162,240 +198,6 @@ abstract class AppL10n {
   /// In pt, this message translates to:
   /// **'Ir para a próxima tela'**
   String get a11yForward;
-
-  /// Alvo da tela vazia de importação
-  ///
-  /// In pt, this message translates to:
-  /// **'Adicionar imagem'**
-  String get importAddImage;
-
-  /// No description provided for @importAddImageHint.
-  ///
-  /// In pt, this message translates to:
-  /// **'PNG ou JPG'**
-  String get importAddImageHint;
-
-  /// Legenda do preview: nome do arquivo e dimensões
-  ///
-  /// In pt, this message translates to:
-  /// **'{name} · {width} × {height} px'**
-  String importSheetLabel(String name, int width, int height);
-
-  /// No description provided for @importChooseAnother.
-  ///
-  /// In pt, this message translates to:
-  /// **'Escolher outro arquivo'**
-  String get importChooseAnother;
-
-  /// No description provided for @importContinue.
-  ///
-  /// In pt, this message translates to:
-  /// **'Continuar'**
-  String get importContinue;
-
-  /// No description provided for @importErrorNotAnImage.
-  ///
-  /// In pt, this message translates to:
-  /// **'Não foi possível ler essa imagem'**
-  String get importErrorNotAnImage;
-
-  /// No description provided for @importErrorUnreadable.
-  ///
-  /// In pt, this message translates to:
-  /// **'Não foi possível abrir o arquivo'**
-  String get importErrorUnreadable;
-
-  /// No description provided for @importErrorUnknown.
-  ///
-  /// In pt, this message translates to:
-  /// **'Algo deu errado na importação'**
-  String get importErrorUnknown;
-
-  /// No description provided for @importRetry.
-  ///
-  /// In pt, this message translates to:
-  /// **'Tentar de novo'**
-  String get importRetry;
-
-  /// Toggle que deriva colunas e linhas da imagem
-  ///
-  /// In pt, this message translates to:
-  /// **'Ajuste automático'**
-  String get gridAutoFit;
-
-  /// No description provided for @gridColumns.
-  ///
-  /// In pt, this message translates to:
-  /// **'Colunas'**
-  String get gridColumns;
-
-  /// No description provided for @gridRows.
-  ///
-  /// In pt, this message translates to:
-  /// **'Linhas'**
-  String get gridRows;
-
-  /// Chip com a contagem de quadros e o tamanho de cada um
-  ///
-  /// In pt, this message translates to:
-  /// **'{count} quadros · {width} × {height} px cada'**
-  String gridFramesChip(int count, int width, int height);
-
-  /// No description provided for @gridAdjust.
-  ///
-  /// In pt, this message translates to:
-  /// **'Ajustar'**
-  String get gridAdjust;
-
-  /// No description provided for @gridMargin.
-  ///
-  /// In pt, this message translates to:
-  /// **'Margem'**
-  String get gridMargin;
-
-  /// No description provided for @gridSpacing.
-  ///
-  /// In pt, this message translates to:
-  /// **'Espaçamento'**
-  String get gridSpacing;
-
-  /// No description provided for @gridRight.
-  ///
-  /// In pt, this message translates to:
-  /// **'Direita'**
-  String get gridRight;
-
-  /// No description provided for @gridLeft.
-  ///
-  /// In pt, this message translates to:
-  /// **'Esquerda'**
-  String get gridLeft;
-
-  /// No description provided for @gridTop.
-  ///
-  /// In pt, this message translates to:
-  /// **'Superior'**
-  String get gridTop;
-
-  /// No description provided for @gridBottom.
-  ///
-  /// In pt, this message translates to:
-  /// **'Inferior'**
-  String get gridBottom;
-
-  /// No description provided for @gridEditFrames.
-  ///
-  /// In pt, this message translates to:
-  /// **'Editar frames'**
-  String get gridEditFrames;
-
-  /// No description provided for @gridNoSheet.
-  ///
-  /// In pt, this message translates to:
-  /// **'Importe uma sprite sheet primeiro'**
-  String get gridNoSheet;
-
-  /// No description provided for @gridGoToImport.
-  ///
-  /// In pt, this message translates to:
-  /// **'Ir para a importação'**
-  String get gridGoToImport;
-
-  /// No description provided for @gridDetecting.
-  ///
-  /// In pt, this message translates to:
-  /// **'Procurando a grade...'**
-  String get gridDetecting;
-
-  /// No description provided for @gridDetectionFailed.
-  ///
-  /// In pt, this message translates to:
-  /// **'Não foi possível detectar a grade. Ajuste colunas e linhas à mão.'**
-  String get gridDetectionFailed;
-
-  /// No description provided for @gridDetectionLow.
-  ///
-  /// In pt, this message translates to:
-  /// **'Detecção incerta: confira a grade na prévia e ajuste se precisar.'**
-  String get gridDetectionLow;
-
-  /// No description provided for @gridSpriteCut.
-  ///
-  /// In pt, this message translates to:
-  /// **'Recorte por sprite'**
-  String get gridSpriteCut;
-
-  /// No description provided for @gridSpriteCutHint.
-  ///
-  /// In pt, this message translates to:
-  /// **'Cada quadro fica com o seu sprite inteiro, sem pedaços dos vizinhos.'**
-  String get gridSpriteCutHint;
-
-  /// No description provided for @editorMove.
-  ///
-  /// In pt, this message translates to:
-  /// **'Mover'**
-  String get editorMove;
-
-  /// No description provided for @editorAlign.
-  ///
-  /// In pt, this message translates to:
-  /// **'Alinhar'**
-  String get editorAlign;
-
-  /// No description provided for @editorPositionX.
-  ///
-  /// In pt, this message translates to:
-  /// **'Posição X'**
-  String get editorPositionX;
-
-  /// No description provided for @editorPositionY.
-  ///
-  /// In pt, this message translates to:
-  /// **'Posição Y'**
-  String get editorPositionY;
-
-  /// No description provided for @editorFrame.
-  ///
-  /// In pt, this message translates to:
-  /// **'Quadro {number}'**
-  String editorFrame(int number);
-
-  /// No description provided for @editorFrameOf.
-  ///
-  /// In pt, this message translates to:
-  /// **'Quadro {number} de {count}'**
-  String editorFrameOf(int number, int count);
-
-  /// No description provided for @editorAll.
-  ///
-  /// In pt, this message translates to:
-  /// **'Todos'**
-  String get editorAll;
-
-  /// No description provided for @editorFrameDeleted.
-  ///
-  /// In pt, this message translates to:
-  /// **'Quadro excluído'**
-  String get editorFrameDeleted;
-
-  /// No description provided for @editorUndo.
-  ///
-  /// In pt, this message translates to:
-  /// **'Desfazer'**
-  String get editorUndo;
-
-  /// No description provided for @editorNoFrames.
-  ///
-  /// In pt, this message translates to:
-  /// **'Defina a grade primeiro'**
-  String get editorNoFrames;
-
-  /// No description provided for @editorGoToGrid.
-  ///
-  /// In pt, this message translates to:
-  /// **'Ir para a grade'**
-  String get editorGoToGrid;
 
   /// No description provided for @a11yPlay.
   ///
@@ -535,6 +337,216 @@ abstract class AppL10n {
   /// **'Alinhar à base'**
   String get a11yAlignBottom;
 
+  /// Alvo da tela vazia de importação
+  ///
+  /// In pt, this message translates to:
+  /// **'Adicionar imagem'**
+  String get importAddImage;
+
+  /// No description provided for @importAddImageHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'PNG ou JPG'**
+  String get importAddImageHint;
+
+  /// No description provided for @importChooseAnother.
+  ///
+  /// In pt, this message translates to:
+  /// **'Escolher outro arquivo'**
+  String get importChooseAnother;
+
+  /// No description provided for @importContinue.
+  ///
+  /// In pt, this message translates to:
+  /// **'Continuar'**
+  String get importContinue;
+
+  /// No description provided for @importErrorNotAnImage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível ler essa imagem'**
+  String get importErrorNotAnImage;
+
+  /// No description provided for @importErrorUnreadable.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível abrir o arquivo'**
+  String get importErrorUnreadable;
+
+  /// No description provided for @importErrorUnknown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Algo deu errado na importação'**
+  String get importErrorUnknown;
+
+  /// Toggle que deriva colunas e linhas da imagem
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajuste automático'**
+  String get gridAutoFit;
+
+  /// No description provided for @gridColumns.
+  ///
+  /// In pt, this message translates to:
+  /// **'Colunas'**
+  String get gridColumns;
+
+  /// No description provided for @gridRows.
+  ///
+  /// In pt, this message translates to:
+  /// **'Linhas'**
+  String get gridRows;
+
+  /// No description provided for @gridAdjust.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ajustar'**
+  String get gridAdjust;
+
+  /// No description provided for @gridMargin.
+  ///
+  /// In pt, this message translates to:
+  /// **'Margem'**
+  String get gridMargin;
+
+  /// No description provided for @gridEditFrames.
+  ///
+  /// In pt, this message translates to:
+  /// **'Editar frames'**
+  String get gridEditFrames;
+
+  /// No description provided for @gridDetecting.
+  ///
+  /// In pt, this message translates to:
+  /// **'Procurando a grade...'**
+  String get gridDetecting;
+
+  /// No description provided for @gridDetectionFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível detectar a grade. Ajuste colunas e linhas à mão.'**
+  String get gridDetectionFailed;
+
+  /// No description provided for @gridDetectionLow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Detecção incerta: confira a grade na prévia e ajuste se precisar.'**
+  String get gridDetectionLow;
+
+  /// No description provided for @gridSpriteCut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recorte por sprite'**
+  String get gridSpriteCut;
+
+  /// No description provided for @gridSpriteCutHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cada quadro fica com o seu sprite inteiro, sem pedaços dos vizinhos.'**
+  String get gridSpriteCutHint;
+
+  /// No description provided for @gridLinesWhite.
+  ///
+  /// In pt, this message translates to:
+  /// **'Linhas brancas'**
+  String get gridLinesWhite;
+
+  /// No description provided for @gridLinesBlack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Linhas pretas'**
+  String get gridLinesBlack;
+
+  /// No description provided for @gridLinesRed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Linhas vermelhas'**
+  String get gridLinesRed;
+
+  /// No description provided for @gridBackgroundStandard.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fundo padrão'**
+  String get gridBackgroundStandard;
+
+  /// No description provided for @gridBackgroundWhite.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fundo branco'**
+  String get gridBackgroundWhite;
+
+  /// No description provided for @gridBackgroundBlack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fundo preto'**
+  String get gridBackgroundBlack;
+
+  /// No description provided for @editorMove.
+  ///
+  /// In pt, this message translates to:
+  /// **'Mover'**
+  String get editorMove;
+
+  /// No description provided for @editorAlign.
+  ///
+  /// In pt, this message translates to:
+  /// **'Alinhar'**
+  String get editorAlign;
+
+  /// No description provided for @editorPositionX.
+  ///
+  /// In pt, this message translates to:
+  /// **'Posição X'**
+  String get editorPositionX;
+
+  /// No description provided for @editorPositionY.
+  ///
+  /// In pt, this message translates to:
+  /// **'Posição Y'**
+  String get editorPositionY;
+
+  /// No description provided for @editorFrame.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quadro {number}'**
+  String editorFrame(int number);
+
+  /// No description provided for @editorFrameOf.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quadro {number} de {count}'**
+  String editorFrameOf(int number, int count);
+
+  /// No description provided for @editorAll.
+  ///
+  /// In pt, this message translates to:
+  /// **'Todos'**
+  String get editorAll;
+
+  /// No description provided for @editorFrameDeleted.
+  ///
+  /// In pt, this message translates to:
+  /// **'Quadro excluído'**
+  String get editorFrameDeleted;
+
+  /// No description provided for @editorUndo.
+  ///
+  /// In pt, this message translates to:
+  /// **'Desfazer'**
+  String get editorUndo;
+
+  /// No description provided for @editorNoFrames.
+  ///
+  /// In pt, this message translates to:
+  /// **'Defina a grade primeiro'**
+  String get editorNoFrames;
+
+  /// No description provided for @editorGoToGrid.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ir para a grade'**
+  String get editorGoToGrid;
+
   /// No description provided for @exportCanvas.
   ///
   /// In pt, this message translates to:
@@ -618,12 +630,6 @@ abstract class AppL10n {
   /// In pt, this message translates to:
   /// **'Escala de saída'**
   String get exportScale;
-
-  /// No description provided for @percent.
-  ///
-  /// In pt, this message translates to:
-  /// **'{value}%'**
-  String percent(int value);
 
   /// No description provided for @exportCustom.
   ///
@@ -714,42 +720,6 @@ abstract class AppL10n {
   /// In pt, this message translates to:
   /// **'Tamanho da interface'**
   String get settingsInterfaceSize;
-
-  /// No description provided for @gridLinesWhite.
-  ///
-  /// In pt, this message translates to:
-  /// **'Linhas brancas'**
-  String get gridLinesWhite;
-
-  /// No description provided for @gridLinesBlack.
-  ///
-  /// In pt, this message translates to:
-  /// **'Linhas pretas'**
-  String get gridLinesBlack;
-
-  /// No description provided for @gridLinesRed.
-  ///
-  /// In pt, this message translates to:
-  /// **'Linhas vermelhas'**
-  String get gridLinesRed;
-
-  /// No description provided for @gridBackgroundStandard.
-  ///
-  /// In pt, this message translates to:
-  /// **'Fundo padrão'**
-  String get gridBackgroundStandard;
-
-  /// No description provided for @gridBackgroundWhite.
-  ///
-  /// In pt, this message translates to:
-  /// **'Fundo branco'**
-  String get gridBackgroundWhite;
-
-  /// No description provided for @gridBackgroundBlack.
-  ///
-  /// In pt, this message translates to:
-  /// **'Fundo preto'**
-  String get gridBackgroundBlack;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

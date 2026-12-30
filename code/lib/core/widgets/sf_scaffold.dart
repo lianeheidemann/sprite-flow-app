@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/widgets/sf_app_bar.dart';
 
 /// Scaffold padrão das telas: fundo do tema, [SfAppBar] no topo e a divisória
@@ -36,11 +36,11 @@ class SfScaffold extends StatelessWidget {
     final actions = this.actions;
     // Só intercepta quando não há nada empilhado: aí o Navigator fecharia o
     // app, e o certo é ir para a etapa anterior.
-    final interceptBack = !context.canPop() && canGoBack(context);
+    final interceptBack = !context.canPop() && context.canGoBack;
     return PopScope(
       canPop: !interceptBack,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) goBack(context);
+        if (!didPop) context.goBack();
       },
       child: Scaffold(
         appBar: actions == null

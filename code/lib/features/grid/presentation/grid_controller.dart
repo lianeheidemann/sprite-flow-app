@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:spriteflow/core/imaging/pixels.dart';
 import 'package:spriteflow/features/grid/data/sheet_pixels_reader.dart';
 import 'package:spriteflow/features/grid/domain/grid_detector.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
@@ -96,7 +97,7 @@ class GridController extends AsyncNotifier<GridState> {
       spec: deteccao?.spec ?? GridState.inicial.spec,
       autoFit: deteccao != null,
       detection: deteccao,
-      transparent: pixels != null && hasTransparency(pixels),
+      transparent: pixels != null && hasTransparency(pixels.rgba),
     );
   }
 

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-
+import 'package:spriteflow/core/imaging/pixels.dart';
 import 'package:spriteflow/features/editor/domain/editor_frame.dart';
 
 /// Os formatos de saída, na ordem em que aparecem na tela.
@@ -17,9 +17,6 @@ enum ExportFormat {
   final String extension;
   final String mimeType;
 }
-
-/// Largura e altura, em pixels.
-typedef PixelSize = ({int width, int height});
 
 /// O que a pessoa escolhe na tela de exportar.
 @immutable

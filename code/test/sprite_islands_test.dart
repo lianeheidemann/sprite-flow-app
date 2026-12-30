@@ -3,8 +3,8 @@ import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:spriteflow/core/imaging/pixels.dart';
 import 'package:spriteflow/features/grid/domain/content_reader.dart';
-import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 import 'package:spriteflow/features/grid/domain/sprite_islands.dart';
 
 import 'helpers/test_sheets.dart';

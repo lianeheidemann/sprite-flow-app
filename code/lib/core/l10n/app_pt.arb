@@ -4,23 +4,8 @@
   "@appTitle": {
     "description": "Nome do app, exibido na AppBar"
   },
-  "navImport": "Importar",
-  "navGrid": "Grade",
-  "navEditor": "Editor",
-  "navExport": "Exportar",
-  "navSettings": "Configurações",
-  "a11ySettings": "Configurações",
-  "a11yLanguage": "Idioma",
-  "a11yDownload": "Baixar",
-  "a11yBack": "Voltar para a tela anterior",
-  "a11yForward": "Ir para a próxima tela",
-  "importAddImage": "Adicionar imagem",
-  "@importAddImage": {
-    "description": "Alvo da tela vazia de importação"
-  },
-  "importAddImageHint": "PNG ou JPG",
-  "importSheetLabel": "{name} · {width} × {height} px",
-  "@importSheetLabel": {
+  "commonFileLabel": "{name} · {width} × {height} px",
+  "@commonFileLabel": {
     "description": "Legenda do preview: nome do arquivo e dimensões",
     "placeholders": {
       "name": {
@@ -34,20 +19,9 @@
       }
     }
   },
-  "importChooseAnother": "Escolher outro arquivo",
-  "importContinue": "Continuar",
-  "importErrorNotAnImage": "Não foi possível ler essa imagem",
-  "importErrorUnreadable": "Não foi possível abrir o arquivo",
-  "importErrorUnknown": "Algo deu errado na importação",
-  "importRetry": "Tentar de novo",
-  "gridAutoFit": "Ajuste automático",
-  "@gridAutoFit": {
-    "description": "Toggle que deriva colunas e linhas da imagem"
-  },
-  "gridColumns": "Colunas",
-  "gridRows": "Linhas",
-  "gridFramesChip": "{count} quadros · {width} × {height} px cada",
-  "@gridFramesChip": {
+  "commonRetry": "Tentar de novo",
+  "commonFramesChip": "{count} quadros · {width} × {height} px cada",
+  "@commonFramesChip": {
     "description": "Chip com a contagem de quadros e o tamanho de cada um",
     "placeholders": {
       "count": {
@@ -61,49 +35,26 @@
       }
     }
   },
-  "gridAdjust": "Ajustar",
-  "gridMargin": "Margem",
-  "gridSpacing": "Espaçamento",
-  "gridRight": "Direita",
-  "gridLeft": "Esquerda",
-  "gridTop": "Superior",
-  "gridBottom": "Inferior",
-  "gridEditFrames": "Editar frames",
-  "gridNoSheet": "Importe uma sprite sheet primeiro",
-  "gridGoToImport": "Ir para a importação",
-  "gridDetecting": "Procurando a grade...",
-  "gridDetectionFailed": "Não foi possível detectar a grade. Ajuste colunas e linhas à mão.",
-  "gridDetectionLow": "Detecção incerta: confira a grade na prévia e ajuste se precisar.",
-  "gridSpriteCut": "Recorte por sprite",
-  "gridSpriteCutHint": "Cada quadro fica com o seu sprite inteiro, sem pedaços dos vizinhos.",
-  "editorMove": "Mover",
-  "editorAlign": "Alinhar",
-  "editorPositionX": "Posição X",
-  "editorPositionY": "Posição Y",
-  "editorFrame": "Quadro {number}",
-  "@editorFrame": {
+  "commonSpacing": "Espaçamento",
+  "commonRight": "Direita",
+  "commonLeft": "Esquerda",
+  "commonTop": "Superior",
+  "commonBottom": "Inferior",
+  "commonNoSheet": "Importe uma sprite sheet primeiro",
+  "commonGoToImport": "Ir para a importação",
+  "commonPercent": "{value}%",
+  "@commonPercent": {
     "placeholders": {
-      "number": {
+      "value": {
         "type": "int"
       }
     }
   },
-  "editorFrameOf": "Quadro {number} de {count}",
-  "@editorFrameOf": {
-    "placeholders": {
-      "number": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "editorAll": "Todos",
-  "editorFrameDeleted": "Quadro excluído",
-  "editorUndo": "Desfazer",
-  "editorNoFrames": "Defina a grade primeiro",
-  "editorGoToGrid": "Ir para a grade",
+  "a11ySettings": "Configurações",
+  "a11yLanguage": "Idioma",
+  "a11yDownload": "Baixar",
+  "a11yBack": "Voltar para a tela anterior",
+  "a11yForward": "Ir para a próxima tela",
   "a11yPlay": "Reproduzir",
   "a11yPause": "Pausar",
   "a11yPreviousFrame": "Quadro anterior",
@@ -134,6 +85,64 @@
   "a11yAlignTop": "Alinhar ao topo",
   "a11yAlignCenterY": "Centralizar na vertical",
   "a11yAlignBottom": "Alinhar à base",
+  "importAddImage": "Adicionar imagem",
+  "@importAddImage": {
+    "description": "Alvo da tela vazia de importação"
+  },
+  "importAddImageHint": "PNG ou JPG",
+  "importChooseAnother": "Escolher outro arquivo",
+  "importContinue": "Continuar",
+  "importErrorNotAnImage": "Não foi possível ler essa imagem",
+  "importErrorUnreadable": "Não foi possível abrir o arquivo",
+  "importErrorUnknown": "Algo deu errado na importação",
+  "gridAutoFit": "Ajuste automático",
+  "@gridAutoFit": {
+    "description": "Toggle que deriva colunas e linhas da imagem"
+  },
+  "gridColumns": "Colunas",
+  "gridRows": "Linhas",
+  "gridAdjust": "Ajustar",
+  "gridMargin": "Margem",
+  "gridEditFrames": "Editar frames",
+  "gridDetecting": "Procurando a grade...",
+  "gridDetectionFailed": "Não foi possível detectar a grade. Ajuste colunas e linhas à mão.",
+  "gridDetectionLow": "Detecção incerta: confira a grade na prévia e ajuste se precisar.",
+  "gridSpriteCut": "Recorte por sprite",
+  "gridSpriteCutHint": "Cada quadro fica com o seu sprite inteiro, sem pedaços dos vizinhos.",
+  "gridLinesWhite": "Linhas brancas",
+  "gridLinesBlack": "Linhas pretas",
+  "gridLinesRed": "Linhas vermelhas",
+  "gridBackgroundStandard": "Fundo padrão",
+  "gridBackgroundWhite": "Fundo branco",
+  "gridBackgroundBlack": "Fundo preto",
+  "editorMove": "Mover",
+  "editorAlign": "Alinhar",
+  "editorPositionX": "Posição X",
+  "editorPositionY": "Posição Y",
+  "editorFrame": "Quadro {number}",
+  "@editorFrame": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "editorFrameOf": "Quadro {number} de {count}",
+  "@editorFrameOf": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editorAll": "Todos",
+  "editorFrameDeleted": "Quadro excluído",
+  "editorUndo": "Desfazer",
+  "editorNoFrames": "Defina a grade primeiro",
+  "editorGoToGrid": "Ir para a grade",
   "exportCanvas": "Canvas",
   "exportAnimation": "Animação",
   "exportFrames": "Quadros",
@@ -182,14 +191,6 @@
   "exportFormatZip": "PNG (ZIP)",
   "exportFormatWebp": "WebP",
   "exportScale": "Escala de saída",
-  "percent": "{value}%",
-  "@percent": {
-    "placeholders": {
-      "value": {
-        "type": "int"
-      }
-    }
-  },
   "exportCustom": "Custom",
   "exportWidth": "Largura",
   "exportPx": "px",
@@ -214,11 +215,5 @@
   "previewApprove": "Aprovar pré-visualização",
   "previewFailed": "Não foi possível gerar o arquivo",
   "previewBack": "Voltar",
-  "settingsInterfaceSize": "Tamanho da interface",
-  "gridLinesWhite": "Linhas brancas",
-  "gridLinesBlack": "Linhas pretas",
-  "gridLinesRed": "Linhas vermelhas",
-  "gridBackgroundStandard": "Fundo padrão",
-  "gridBackgroundWhite": "Fundo branco",
-  "gridBackgroundBlack": "Fundo preto"
+  "settingsInterfaceSize": "Tamanho da interface"
 }

@@ -1,12 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-
+import 'package:spriteflow/core/imaging/pixels.dart';
 import 'package:spriteflow/features/grid/domain/content_reader.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 import 'package:spriteflow/features/grid/domain/sprite_islands.dart';
-
-export 'content_reader.dart' show SheetPixels, hasTransparency;
 
 /// Quanto a detecção confia na grade encontrada.
 enum DetectionConfidence {

@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
-import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/theme/app_dimens.dart';
 import 'package:spriteflow/core/theme/sf_colors.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
@@ -23,7 +22,7 @@ class ImportPage extends ConsumerWidget {
     return SfScaffold(
       // Sem folha não há o que levar para a grade.
       showForward: estado.value != null,
-      onForward: () => context.goNamed(AppRoute.grid.routeName),
+      onForward: () => context.goToRoute(AppRoute.grid),
       body: switch (estado) {
         AsyncValue(value: final SpriteSheet folha?) => _Preview(folha: folha),
         AsyncValue(:final error?) => _Erro(error: error),
@@ -102,7 +101,7 @@ class _Preview extends ConsumerWidget {
                       ),
                       const SizedBox(height: AppDimens.gapLg),
                       Text(
-                        l10n.importSheetLabel(
+                        l10n.commonFileLabel(
                           folha.name,
                           folha.width,
                           folha.height,
@@ -129,7 +128,7 @@ class _Preview extends ConsumerWidget {
                       label: l10n.importContinue,
                       trailingIcon: LucideIcons.arrowRight,
                       height: 51,
-                      onPressed: () => context.goNamed(AppRoute.grid.routeName),
+                      onPressed: () => context.goToRoute(AppRoute.grid),
                     ),
                   ],
                 ),
@@ -179,7 +178,7 @@ class _Erro extends ConsumerWidget {
             Text(mensagem, style: theme.textTheme.titleMedium),
             const SizedBox(height: AppDimens.gapLg),
             SfPrimaryButton(
-              label: l10n.importRetry,
+              label: l10n.commonRetry,
               onPressed: ref.read(importControllerProvider.notifier).pick,
             ),
           ],

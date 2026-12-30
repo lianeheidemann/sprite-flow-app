@@ -1,16 +1,6 @@
 import 'dart:typed_data';
 
-/// Pixels crus da folha, em RGBA, prontos para cruzar a fronteira do isolate.
-typedef SheetPixels = ({Uint8List rgba, int width, int height});
-
-/// Se algum ponto da folha deixa ver o que está atrás.
-bool hasTransparency(SheetPixels sheet) {
-  final rgba = sheet.rgba;
-  for (var i = 3; i < rgba.length; i += 4) {
-    if (rgba[i] < 255) return true;
-  }
-  return false;
-}
+import 'package:spriteflow/core/imaging/pixels.dart';
 
 /// Responde "este pixel é conteúdo?" direto no buffer da folha.
 ///
@@ -24,7 +14,7 @@ final class ContentReader {
     : _bytes = sheet.rgba,
       width = sheet.width,
       height = sheet.height,
-      usesAlpha = _hasTransparency(sheet.rgba);
+      usesAlpha = hasTransparency(sheet.rgba);
 
   static const _alphaThreshold = 16;
   static const _colorTolerance = 24;
@@ -69,12 +59,5 @@ final class ContentReader {
       if (content) mask[p] = 1;
     }
     return mask;
-  }
-
-  static bool _hasTransparency(Uint8List rgba) {
-    for (var i = 3; i < rgba.length; i += 4) {
-      if (rgba[i] < 255) return true;
-    }
-    return false;
   }
 }

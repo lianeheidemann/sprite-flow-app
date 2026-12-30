@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
-import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/import/presentation/import_controller.dart';
 
@@ -19,12 +18,12 @@ class NoFrames extends ConsumerWidget {
         ? SfEmptyState(
             message: l10n.editorNoFrames,
             action: l10n.editorGoToGrid,
-            onPressed: () => context.goNamed(AppRoute.grid.routeName),
+            onPressed: () => context.goToRoute(AppRoute.grid),
           )
         : SfEmptyState(
-            message: l10n.gridNoSheet,
-            action: l10n.gridGoToImport,
-            onPressed: () => context.goNamed(AppRoute.import.routeName),
+            message: l10n.commonNoSheet,
+            action: l10n.commonGoToImport,
+            onPressed: () => context.goToRoute(AppRoute.import),
           );
   }
 }

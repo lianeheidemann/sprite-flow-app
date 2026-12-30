@@ -3,11 +3,10 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'package:spriteflow/core/l10n/generated/app_localizations.dart';
-import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/theme/app_dimens.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/editor/domain/playback_clock.dart';
@@ -31,7 +30,7 @@ class EditorPage extends ConsumerWidget {
     return SfScaffold(
       actions: const [SfAppBarAction.settings, SfAppBarAction.download],
       showForward: hasFrames,
-      onForward: () => context.goNamed(AppRoute.export.routeName),
+      onForward: () => context.goToRoute(AppRoute.export),
       bottomDivider: !hasFrames,
       body: hasFrames ? const _Editor() : const NoFrames(),
     );
