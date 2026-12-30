@@ -19,39 +19,123 @@ Para instalar, baixe o APK mais recente em [Releases](https://github.com/lianehe
 
 Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04qLjZZJda3atwFol/SpriteFlow-%E2%80%94-UI-Edit%C3%A1vel)
 
-</div>
 
-## O que o app faz
-
-| Etapa | Estado |
-| --- | --- |
-| Importar PNG ou JPG | pronto |
-| Recortar, apagar e pintar a imagem original | pronto |
-| Dividir em quadros, com grade automática ou manual | pronto |
-| Editar: reproduzir, reordenar, mover e alinhar | pronto |
-| Exportar em GIF, APNG, WebP, sprite sheet ou PNG (ZIP) | pronto |
-| Pré-visualizar antes de salvar | pronto |
-| Configurações: tamanho da interface | pronto |
-
-## Interface
 
 <p align="center">
-  <img src="assets/interface/interface-animation-v1.webp" alt="Demonstração animada da interface do SpriteFlow">
+  <img width="400" src="assets/interface/interface-animation-v1.webp" alt="Demonstração animada da interface do SpriteFlow">
 </p>
 
-| Importar | Prévia da sprite sheet | Grade |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/import.png" width="240" alt="Tela Importar, com o botão Adicionar imagem"> | <img src="docs/screenshots/import_preview.png" width="240" alt="Tela Importar com a prévia da sprite sheet escolhida"> | <img src="docs/screenshots/grid.png" width="240" alt="Tela da grade, com a sprite sheet dividida em 12 quadros"> |
+</div>
 
-| Recortar | Borracha |
-| :---: | :---: |
-| <img src="docs/screenshots/crop.png" width="240" alt="Tela de recorte, com a área marcada sobre a sprite sheet"> | <img src="docs/screenshots/eraser.png" width="240" alt="Borracha, com um traço transparente e outro pintado"> |
+<h2 align="center">O que o app faz</h2>
 
-| Editor: mover | Editor: alinhar |
-| :---: | :---: |
-| <img src="docs/screenshots/editor_move.png" width="240" alt="Editor com a prévia, as miniaturas e o painel Mover"> | <img src="docs/screenshots/editor_align.png" width="240" alt="Editor com o painel Alinhar"> |
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Etapa</th>
+      <th align="center">Estado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center">Importar PNG ou JPG</td>
+      <td align="center">pronto</td>
+    </tr>
+    <tr>
+      <td align="center">Recortar, apagar e pintar a imagem original</td>
+      <td align="center">pronto</td>
+    </tr>
+    <tr>
+      <td align="center">Dividir em quadros, com grade automática ou manual</td>
+      <td align="center">pronto</td>
+    </tr>
+    <tr>
+      <td align="center">Editar: reproduzir, reordenar, mover e alinhar</td>
+      <td align="center">pronto</td>
+    </tr>
+    <tr>
+      <td align="center">Exportar em GIF, APNG, WebP, sprite sheet ou PNG (ZIP)</td>
+      <td align="center">pronto</td>
+    </tr>
+    <tr>
+      <td align="center">Pré-visualizar antes de salvar</td>
+      <td align="center">pronto</td>
+    </tr>
+    <tr>
+      <td align="center">Configurações: tamanho da interface</td>
+      <td align="center">pronto</td>
+    </tr>
+  </tbody>
+</table>
 
-| Exportar | Pré-visualizar | Configurações |
-| :---: | :---: | :---: |
-| <img src="docs/screenshots/export.png" width="240" alt="Tela Exportar, com formato, escala e nome do arquivo"> | <img src="docs/screenshots/preview.png" width="240" alt="Pré-visualização com os 12 quadros, antes de salvar"> | <img src="docs/screenshots/settings.png" width="240" alt="Configurações, com a barra do tamanho da interface"> |
+<h2 align="center">Interface</h2>
+
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Importar</th>
+      <th align="center">Prévia da sprite sheet</th>
+      <th align="center">Grade</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="docs/screenshots/import.png" width="240" alt="Tela Importar, com o botão Adicionar imagem"></td>
+      <td align="center"><img src="docs/screenshots/import_preview.png" width="240" alt="Tela Importar com a prévia da sprite sheet escolhida"></td>
+      <td align="center"><img src="docs/screenshots/grid.png" width="240" alt="Tela da grade, com a sprite sheet dividida em 12 quadros"></td>
+    </tr>
+  </tbody>
+</table>
+
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Recortar</th>
+      <th align="center">Borracha</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="docs/screenshots/crop.png" width="240" alt="Tela de recorte, com a área marcada sobre a sprite sheet"></td>
+      <td align="center"><img src="docs/screenshots/eraser.png" width="240" alt="Borracha, com um traço transparente e outro pintado"></td>
+    </tr>
+  </tbody>
+</table>
+
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Editor: mover</th>
+      <th align="center">Editor: alinhar</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="docs/screenshots/editor_move.png" width="240" alt="Editor com a prévia, as miniaturas e o painel Mover"></td>
+      <td align="center"><img src="docs/screenshots/editor_align.png" width="240" alt="Editor com o painel Alinhar"></td>
+    </tr>
+  </tbody>
+</table>
+
+<table align="center">
+  <thead>
+    <tr>
+      <th align="center">Exportar</th>
+      <th align="center">Pré-visualizar</th>
+      <th align="center">Configurações</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td align="center"><img src="docs/screenshots/export.png" width="240" alt="Tela Exportar, com formato, escala e nome do arquivo"></td>
+      <td align="center"><img src="docs/screenshots/preview.png" width="240" alt="Pré-visualização com os 12 quadros, antes de salvar"></td>
+      <td align="center"><img src="docs/screenshots/settings.png" width="240" alt="Configurações, com a barra do tamanho da interface"></td>
+    </tr>
+  </tbody>
+</table>
+
+
+#### Resultado:
+
+<img width="305" height="281" alt="Animação gerada a partir da sprite sheet" src="assets/sprites/sprite-1-result-svg-motion-gallery-v1.webp" />
 
