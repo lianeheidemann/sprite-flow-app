@@ -148,16 +148,6 @@ class AppL10nEn extends AppL10n {
       'Each frame keeps its whole sprite, without pieces of its neighbors.';
 
   @override
-  String a11yGridIncrease(String side) {
-    return 'Increase $side';
-  }
-
-  @override
-  String a11yGridDecrease(String side) {
-    return 'Decrease $side';
-  }
-
-  @override
   String get editorMove => 'Move';
 
   @override

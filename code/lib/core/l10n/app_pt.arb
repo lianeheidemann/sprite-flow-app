@@ -88,22 +88,6 @@
   "gridDetectionLow": "Detecção incerta: confira a grade na prévia e ajuste se precisar.",
   "gridSpriteCut": "Recorte por sprite",
   "gridSpriteCutHint": "Cada quadro fica com o seu sprite inteiro, sem pedaços dos vizinhos.",
-  "a11yGridIncrease": "Aumentar {side}",
-  "@a11yGridIncrease": {
-    "placeholders": {
-      "side": {
-        "type": "String"
-      }
-    }
-  },
-  "a11yGridDecrease": "Diminuir {side}",
-  "@a11yGridDecrease": {
-    "placeholders": {
-      "side": {
-        "type": "String"
-      }
-    }
-  },
   "editorMove": "Mover",
   "editorAlign": "Alinhar",
   "editorPositionX": "Posição X",

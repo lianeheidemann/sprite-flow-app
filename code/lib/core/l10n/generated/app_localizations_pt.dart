@@ -148,16 +148,6 @@ class AppL10nPt extends AppL10n {
       'Cada quadro fica com o seu sprite inteiro, sem pedaços dos vizinhos.';
 
   @override
-  String a11yGridIncrease(String side) {
-    return 'Aumentar $side';
-  }
-
-  @override
-  String a11yGridDecrease(String side) {
-    return 'Diminuir $side';
-  }
-
-  @override
   String get editorMove => 'Mover';
 
   @override

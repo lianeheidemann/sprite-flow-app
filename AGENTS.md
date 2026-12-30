@@ -10,6 +10,7 @@ As interfaces são **sempre minimalistas, modernas e intuitivas, com o mínimo d
 
 - Prefira um ícone conhecido a uma palavra, e uma palavra a uma frase. O nome completo vai no `tooltip`.
 - Não escreva instruções na tela. Se um controle precisa de explicação, simplifique o controle; se ainda precisar, ponha o texto em um `SfHelpIcon` ao lado do título.
+- Não repita a mesma opção em dois lugares da tela.
 - Mostre só o que funciona. Nada de botões ou abas para recursos que ainda não existem.
 - A v1 é referência de **funcionamento**, nunca de interface.
 
@@ -210,5 +211,4 @@ Diferenças conhecidas entre o app e as imagens. Remova da lista ao corrigir.
 
 - [ ] O chip da grade ocupa a linha inteira; deveria ter a largura do texto (≈ 170).
 - [ ] O chip usa `accentChip` sem borda e raio 6; nas imagens, usa as cores de item selecionado e pontas redondas.
-- [ ] Os botões + e − das bordas da grade ficam fora da prévia; deveriam ficar sobre a borda dela.
 - [ ] Faltam, abaixo da prévia da grade, os ícones de girar, fundo e recorte.

@@ -85,7 +85,6 @@ class _Conteudo extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppL10n.of(context);
-    final controller = ref.read(gridControllerProvider.notifier);
     final spec = grade.spec;
     final tamanho = spec.frameSizeIn(folha.width, folha.height);
 
@@ -100,29 +99,7 @@ class _Conteudo extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SfCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                GridPreview(
-                  sheet: folha,
-                  spec: spec,
-                  onEdgeChanged: (edge, delta) => switch (edge) {
-                    GridEdge.left => controller.setInsetLeft(
-                      spec.insetLeft + delta,
-                    ),
-                    GridEdge.right => controller.setInsetRight(
-                      spec.insetRight + delta,
-                    ),
-                    GridEdge.top => controller.setInsetTop(
-                      spec.insetTop + delta,
-                    ),
-                    GridEdge.bottom => controller.setInsetBottom(
-                      spec.insetBottom + delta,
-                    ),
-                  },
-                ),
-              ],
-            ),
+            child: GridPreview(sheet: folha, spec: spec),
           ),
           const SizedBox(height: AppDimens.gapMd),
           _CardDaGrade(folha: folha, grade: grade, tamanho: tamanho),

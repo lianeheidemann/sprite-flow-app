@@ -48,6 +48,25 @@ const _comInvasao = GridDetection(
   ],
 );
 
+Finder controleDe(String rotulo) => find.descendant(
+  of: find.ancestor(of: find.text(rotulo), matching: find.byType(SfSliderRow)),
+  matching: find.byType(Slider),
+);
+
+/// Arrasta o controle deslizante de [rotulo], a partir de onde ele está.
+Future<void> arrastar(WidgetTester tester, String rotulo, double dx) async {
+  final controle = controleDe(rotulo);
+  await tester.ensureVisible(controle);
+  await tester.pumpAndSettle();
+  // Aos poucos, como um dedo: a tela se redesenha entre um movimento e outro.
+  await tester.timedDrag(
+    controle,
+    Offset(dx, 0),
+    const Duration(milliseconds: 300),
+  );
+  await tester.pumpAndSettle();
+}
+
 class _FonteFixa implements SpriteSheetSource {
   const _FonteFixa(this.folha);
   final SpriteSheet? folha;
@@ -160,14 +179,13 @@ void main() {
     expect(find.text('8 quadros · 148 × 50 px cada'), findsOneWidget);
   });
 
-  testWidgets('os +/- da borda mexem só naquele lado', (tester) async {
+  testWidgets('cada borda mexe só naquele lado', (tester) async {
     final container = await pumpGrade(tester, folha: folhaExemplo);
 
-    await tester.tap(find.byTooltip('Aumentar Esquerda'));
-    await tester.pumpAndSettle();
+    await arrastar(tester, 'Esquerda', 40);
 
     final spec = container.read(gridControllerProvider).value!.spec;
-    expect(spec.insetLeft, 1);
+    expect(spec.insetLeft, greaterThan(0));
     expect(spec.insetRight, 0);
     expect(spec.insetTop, 0);
     expect(spec.insetBottom, 0);
@@ -176,8 +194,7 @@ void main() {
   testWidgets('a borda não desce abaixo de zero', (tester) async {
     final container = await pumpGrade(tester, folha: folhaExemplo);
 
-    await tester.tap(find.byTooltip('Diminuir Superior'));
-    await tester.pumpAndSettle();
+    await arrastar(tester, 'Superior', -1000);
 
     expect(container.read(gridControllerProvider).value!.spec.insetTop, 0);
   });
@@ -286,11 +303,12 @@ void main() {
     expect(sliders.map((s) => s.value), [0, 6, 90, 90, 0, 0]);
 
     // Um ajuste manual desliga; religar volta para a detectada.
-    await tester.tap(find.byTooltip('Aumentar Superior'));
-    await tester.pumpAndSettle();
+    await arrastar(tester, 'Superior', 40);
     expect(grade().autoFit, isFalse);
-    expect(grade().spec.insetTop, 1);
+    expect(grade().spec.insetTop, greaterThan(0));
 
+    await tester.ensureVisible(find.byType(SfToggle));
+    await tester.pumpAndSettle();
     await tester.tap(find.byType(SfToggle));
     await tester.pumpAndSettle();
     expect(grade().autoFit, isTrue);
@@ -299,20 +317,11 @@ void main() {
 
   testWidgets('o controle de espaçamento usa o trilho inteiro', (tester) async {
     final container = await pumpGrade(tester, folha: folhaExemplo);
-    final controle = find.descendant(
-      of: find.ancestor(
-        of: find.text('Espaçamento'),
-        matching: find.byType(SfSliderRow),
-      ),
-      matching: find.byType(Slider),
-    );
-    await tester.ensureVisible(controle);
-    await tester.pumpAndSettle();
+    final controle = controleDe('Espaçamento');
     final maximo = tester.widget<Slider>(controle).max;
 
     // Do começo ao fim, sem travar no meio.
-    await tester.drag(controle, const Offset(1000, 0));
-    await tester.pumpAndSettle();
+    await arrastar(tester, 'Espaçamento', 1000);
     final spec = container.read(gridControllerProvider).value!.spec;
     expect(spec.spacingX, maximo);
     expect(spec.spacingY, maximo);
@@ -329,8 +338,7 @@ void main() {
     );
 
     expect(find.textContaining('Detecção incerta'), findsOneWidget);
-    await tester.tap(find.byTooltip('Aumentar Superior'));
-    await tester.pumpAndSettle();
+    await arrastar(tester, 'Superior', 40);
     expect(find.textContaining('Detecção incerta'), findsNothing);
   });
 

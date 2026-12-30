@@ -355,18 +355,6 @@ abstract class AppL10n {
   /// **'Cada quadro fica com o seu sprite inteiro, sem pedaços dos vizinhos.'**
   String get gridSpriteCutHint;
 
-  /// No description provided for @a11yGridIncrease.
-  ///
-  /// In pt, this message translates to:
-  /// **'Aumentar {side}'**
-  String a11yGridIncrease(String side);
-
-  /// No description provided for @a11yGridDecrease.
-  ///
-  /// In pt, this message translates to:
-  /// **'Diminuir {side}'**
-  String a11yGridDecrease(String side);
-
   /// No description provided for @editorMove.
   ///
   /// In pt, this message translates to:
