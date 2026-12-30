@@ -23,6 +23,7 @@ As interfaces são **sempre minimalistas, modernas e intuitivas, com o mínimo d
 5. **Teste em larguras de 320, 360 e 425**, e em 320 com a interface a 120%. Nada pode ser cortado.
 6. **Nas capturas das telas**, use a folha `assets/sprites/sprite-1-svg-motion-gallery-v1 .png`. A ferramenta em `code/tool/screenshots/` já a usa.
 7. **Antes do commit**, siga "Antes de enviar" em [`code/README.md`](code/README.md#antes-de-enviar).
+8. **Trabalhe só na branch `develop`.** A `main` recebe as mudanças quando a responsável pelo projeto pedir.
 
 ## Referências visuais
 
