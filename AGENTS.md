@@ -149,6 +149,20 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 | Barra de abas | ≈ 42 de altura | fundo `divider`, presa ao rodapé |
 | Painel inferior | largura do card | cantos superiores com raio 12; alça de ≈ 52 × 2 em `#5B6986` |
 
+### Layout do editor
+
+A tela tem duas áreas, que **nunca se sobrepõem**:
+
+| Área | Conteúdo | Posição |
+| --- | --- | --- |
+| Superior | card de reprodução e card de miniaturas | alinhada ao topo, logo abaixo da barra superior |
+| Inferior | painel da aba escolhida e barra de abas | alinhada ao fundo, logo acima da área do sistema |
+
+- Trocar de aba muda só a altura do painel. A área superior não sai do lugar nem muda de tamanho.
+- O painel tem a altura do seu conteúdo, até encostar na área superior, com `gapSm` entre elas. O espaço que sobrar fica vazio, entre as duas.
+- Se o conteúdo não couber, ele **rola dentro do painel**. A barra de abas continua sempre visível.
+- Em telas baixas, a área da imagem diminui antes que o painel fique pequeno demais para usar.
+
 ## Navegação
 
 - **Fluxo:** importar → grade → editor → exportar.
