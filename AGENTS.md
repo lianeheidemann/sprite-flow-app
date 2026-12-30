@@ -20,7 +20,8 @@ As interfaces são **sempre minimalistas, modernas e intuitivas, com o mínimo d
 3. **Use os componentes `Sf*`** de `code/lib/core/widgets/`. Crie um novo só quando nenhum servir, na mesma pasta.
 4. **Todo texto visível** fica em `code/lib/core/l10n/`, em português e inglês. Botão só com ícone precisa de `tooltip`.
 5. **Teste em larguras de 320, 360 e 425**, nos temas escuro e claro. Nada pode ser cortado.
-6. **Antes do commit**, siga "Antes de enviar" em [`code/README.md`](code/README.md#antes-de-enviar).
+6. **Nas capturas das telas**, use a folha `assets/sprites/sprite-1-svg-motion-gallery-v1 .png`. A ferramenta em `code/tool/screenshots/` já a usa.
+7. **Antes do commit**, siga "Antes de enviar" em [`code/README.md`](code/README.md#antes-de-enviar).
 
 ## Referências visuais
 

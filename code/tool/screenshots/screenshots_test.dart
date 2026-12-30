@@ -5,6 +5,7 @@
 // Fica fora de `test/` de propósito: goldens variam entre máquinas (fontes,
 // antialiasing), então não entram no `flutter test` do CI.
 import 'dart:async';
+import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
@@ -25,7 +26,8 @@ import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
 import 'package:spriteflow/features/import/presentation/import_controller.dart';
 
-import 'sample_sprite.dart';
+/// A folha usada em todas as capturas. O espaço antes de `.png` é do arquivo.
+const _folhaDeTeste = '../assets/sprites/sprite-1-svg-motion-gallery-v1 .png';
 
 const _logo = 'assets/images/spriteflow_logo.png';
 
@@ -115,10 +117,10 @@ Future<void> _capturar(
   // do teste, que não espera o codec nem outro isolate.
   final (folha, pixels, grade, quadros, imagens) = (await tester.runAsync(
     () async {
-      final bytes = await buildSampleSpriteSheet();
+      final bytes = await File(_folhaDeTeste).readAsBytes();
       final pixels = await readSheetPixels(bytes);
       final folha = SpriteSheet(
-        name: 'morcego_voando.png',
+        name: 'sprite-1-svg-motion-gallery-v1.png',
         bytes: bytes,
         width: pixels.width,
         height: pixels.height,

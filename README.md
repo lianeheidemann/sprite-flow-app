@@ -20,7 +20,7 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 
 | Importar | Prévia da sprite sheet | Grade |
 | :---: | :---: | :---: |
-| <img src="docs/screenshots/import.png" width="240" alt="Tela Importar, com o botão Adicionar imagem"> | <img src="docs/screenshots/import_preview.png" width="240" alt="Tela Importar com a prévia da sprite sheet escolhida"> | <img src="docs/screenshots/grid.png" width="240" alt="Tela da grade, com a sprite sheet dividida em 8 quadros"> |
+| <img src="docs/screenshots/import.png" width="240" alt="Tela Importar, com o botão Adicionar imagem"> | <img src="docs/screenshots/import_preview.png" width="240" alt="Tela Importar com a prévia da sprite sheet escolhida"> | <img src="docs/screenshots/grid.png" width="240" alt="Tela da grade, com a sprite sheet dividida em 12 quadros"> |
 
 | Editor: mover | Editor: alinhar |
 | :---: | :---: |
@@ -32,6 +32,7 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 | --- | --- |
 | [`code/`](code/README.md) | projeto Flutter: como rodar, estrutura e funcionamento |
 | [`AGENTS.md`](AGENTS.md) | padrão visual das telas e regras para alterar o projeto |
+| `assets/sprites/` | sprite sheets para testar o app |
 | `docs/screenshots/` | capturas usadas neste README |
 | `.github/workflows/` | automações descritas abaixo |
 
