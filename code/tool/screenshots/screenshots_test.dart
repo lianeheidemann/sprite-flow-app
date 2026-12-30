@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:spriteflow/app/app.dart';
 import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
+import 'package:spriteflow/features/editor/presentation/controllers/editor_controller.dart';
 import 'package:spriteflow/features/editor/presentation/controllers/frame_images.dart';
 import 'package:spriteflow/features/export/presentation/export_controller.dart';
 import 'package:spriteflow/features/grid/data/image_sprite_slicer.dart';
@@ -165,6 +166,11 @@ Future<void> _capturar(
   }.contains(rota)) {
     await container.read(gridControllerProvider.future);
     await container.read(framesControllerProvider.notifier).slice();
+  }
+  // Com repetição, a animação da prévia nunca termina. Assim, ela para no
+  // último quadro.
+  if (rota == AppRoute.preview) {
+    container.read(editorControllerProvider.notifier).toggleLoop();
   }
   // Sempre o mesmo nome, em vez do sorteado.
   container

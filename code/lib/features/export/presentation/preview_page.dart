@@ -32,8 +32,6 @@ class PreviewPage extends ConsumerWidget {
   }
 }
 
-enum _Tab { sheet, player }
-
 class _Preview extends ConsumerStatefulWidget {
   const _Preview();
 
@@ -42,7 +40,6 @@ class _Preview extends ConsumerStatefulWidget {
 }
 
 class _PreviewState extends ConsumerState<_Preview> {
-  var _tab = _Tab.sheet;
   var _saving = false;
 
   Future<void> _save(Uint8List bytes) async {
@@ -99,14 +96,6 @@ class _PreviewState extends ConsumerState<_Preview> {
               spacing: AppDimens.gapMd,
               children: [
                 SfCard(
-                  padding: const EdgeInsets.all(AppDimens.gapSm),
-                  child: SfSegmentedTabs(
-                    labels: [l10n.previewSheet, l10n.previewPlayer],
-                    selectedIndex: _tab.index,
-                    onChanged: (i) => setState(() => _tab = _Tab.values[i]),
-                  ),
-                ),
-                SfCard(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -120,16 +109,10 @@ class _PreviewState extends ConsumerState<_Preview> {
                           child: SfCheckerboard(
                             dark: sf.checkerDark,
                             light: sf.checkerLight,
-                            child: switch (_tab) {
-                              _Tab.sheet => SheetView(
-                                frames: job.frames,
-                                images: images,
-                              ),
-                              _Tab.player => AnimationPlayer(
-                                job: job,
-                                images: images,
-                              ),
-                            },
+                            // Só o que vai para o arquivo.
+                            child: job.format.isAnimated
+                                ? AnimationPlayer(job: job, images: images)
+                                : SheetView(frames: job.frames, images: images),
                           ),
                         ),
                       ),

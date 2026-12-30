@@ -24,6 +24,9 @@ Future<ProviderContainer> _pump(
   WidgetTester tester, {
   AppRoute route = AppRoute.export,
   int frames = 16,
+  // Sem repetição, a animação da prévia termina e o teste não espera para
+  // sempre.
+  bool loop = false,
   Size size = const Size(425, 871),
   Future<Uint8List> Function(ExportJob)? exporter,
   FileSaver? saver,
@@ -43,6 +46,7 @@ Future<ProviderContainer> _pump(
   );
   addTearDown(container.dispose);
   await container.read(framesControllerProvider.future);
+  if (!loop) container.read(editorControllerProvider.notifier).toggleLoop();
   container.read(routerProvider).go(route.path);
   await tester.pumpWidget(
     UncontrolledProviderScope(
@@ -60,7 +64,7 @@ void main() {
   testWidgets('o resumo usa a velocidade e a repetição do editor', (
     tester,
   ) async {
-    final container = await _pump(tester);
+    final container = await _pump(tester, loop: true);
     expect(find.text('60 × 40 px'), findsOneWidget);
     expect(find.text('12 FPS · loop'), findsOneWidget);
     expect(find.text('16 · 1,33 s'), findsOneWidget);
@@ -222,16 +226,30 @@ void main() {
     expect(find.text('Aprovar pré-visualização'), findsOneWidget);
   });
 
-  testWidgets('Sheet mostra todos os quadros; Player anda por eles', (
-    tester,
-  ) async {
+  testWidgets('a prévia mostra o que o formato gera', (tester) async {
     final container = await _pump(tester, route: AppRoute.preview, frames: 4);
-    expect(find.byType(FrameView), findsNWidgets(4));
-    expect(find.text('4 quadros · 60 × 40 px cada'), findsOneWidget);
+    for (final (format, views) in [
+      (ExportFormat.gif, 1),
+      (ExportFormat.apng, 1),
+      (ExportFormat.webp, 1),
+      (ExportFormat.spriteSheet, 4),
+      (ExportFormat.pngZip, 4),
+    ]) {
+      container.read(exportControllerProvider.notifier).setFormat(format);
+      await tester.pumpAndSettle();
+      expect(find.byType(FrameView), findsNWidgets(views), reason: format.name);
+      expect(find.text('4 quadros · 60 × 40 px cada'), findsOneWidget);
+    }
+    expect(find.byType(SfSegmentedTabs), findsNothing);
+  });
+
+  testWidgets('a animação anda pelos quadros', (tester) async {
+    final container = await _pump(tester, frames: 4, loop: true);
+    container.read(routerProvider).go(AppRoute.preview.path);
+    await tester.pump();
+    await tester.pump();
 
     int shown() => tester.widget<FrameView>(find.byType(FrameView)).frame.id;
-    await tester.tap(find.text('Player'));
-    await tester.pump();
     final first = shown();
     // 4 quadros a 12 por segundo dão uma volta em 333 ms.
     await tester.pump(const Duration(milliseconds: 100));

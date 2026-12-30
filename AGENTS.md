@@ -204,6 +204,7 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 ### Exportar e pré-visualizar
 
 - O conteúdo fica alinhado ao topo; os botões, presos ao fundo e sempre visíveis.
+- A pré-visualização mostra **só o que o formato gera**, sem abas: a animação em GIF, APNG e WebP; os quadros em sprite sheet e PNG (ZIP).
 - As duas usam a velocidade e a repetição escolhidas no editor, sem repetir esses controles.
 - O arquivo só é salvo em "Aprovar pré-visualização".
 

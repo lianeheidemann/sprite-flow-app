@@ -326,12 +326,6 @@ class AppL10nEn extends AppL10n {
   String get exportSaveFailed => 'Couldn\'t save the file';
 
   @override
-  String get previewSheet => 'Sheet';
-
-  @override
-  String get previewPlayer => 'Player';
-
-  @override
   String get previewPreparing => 'Preparing…';
 
   @override

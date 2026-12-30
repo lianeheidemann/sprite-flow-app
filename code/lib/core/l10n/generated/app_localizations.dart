@@ -679,18 +679,6 @@ abstract class AppL10n {
   /// **'Não foi possível salvar'**
   String get exportSaveFailed;
 
-  /// No description provided for @previewSheet.
-  ///
-  /// In pt, this message translates to:
-  /// **'Sheet'**
-  String get previewSheet;
-
-  /// No description provided for @previewPlayer.
-  ///
-  /// In pt, this message translates to:
-  /// **'Player'**
-  String get previewPlayer;
-
   /// No description provided for @previewPreparing.
   ///
   /// In pt, this message translates to:

@@ -9,6 +9,7 @@ import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/preferences/saved_choice.dart';
 import 'package:spriteflow/core/theme/interface_scale.dart';
+import 'package:spriteflow/features/editor/presentation/controllers/editor_controller.dart';
 import 'package:spriteflow/features/export/presentation/export_controller.dart';
 import 'package:spriteflow/features/grid/presentation/controllers/frames_controller.dart';
 
@@ -137,6 +138,8 @@ void main() {
       testWidgets('nenhuma tela é cortada em $width a $scale', (tester) async {
         final container = await _pump(tester, size: Size(width, 700));
         container.read(interfaceScaleProvider.notifier).set(scale);
+        // Com repetição, a animação da prévia nunca termina.
+        container.read(editorControllerProvider.notifier).toggleLoop();
         for (final route in AppRoute.values) {
           container.read(routerProvider).go(route.path);
           await tester.pumpAndSettle();

@@ -97,8 +97,6 @@
   "exportSave": "Save",
   "exportSaved": "File saved",
   "exportSaveFailed": "Couldn't save the file",
-  "previewSheet": "Sheet",
-  "previewPlayer": "Player",
   "previewPreparing": "Preparing…",
   "previewApprove": "Approve preview",
   "previewFailed": "Couldn't create the file",

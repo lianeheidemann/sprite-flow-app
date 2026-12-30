@@ -326,12 +326,6 @@ class AppL10nPt extends AppL10n {
   String get exportSaveFailed => 'Não foi possível salvar';
 
   @override
-  String get previewSheet => 'Sheet';
-
-  @override
-  String get previewPlayer => 'Player';
-
-  @override
   String get previewPreparing => 'Preparando…';
 
   @override

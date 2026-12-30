@@ -209,8 +209,6 @@
   "exportSave": "Salvar",
   "exportSaved": "Arquivo salvo",
   "exportSaveFailed": "Não foi possível salvar",
-  "previewSheet": "Sheet",
-  "previewPlayer": "Player",
   "previewPreparing": "Preparando…",
   "previewApprove": "Aprovar pré-visualização",
   "previewFailed": "Não foi possível gerar o arquivo",

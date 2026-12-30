@@ -11,6 +11,7 @@ O que muda para quem usa o app, da versão mais nova para a mais antiga. O forma
 
 ### Alterado
 
+- A pré-visualização mostra só o que o formato gera: a animação em GIF, APNG e WebP; os quadros em sprite sheet e PNG (ZIP).
 - As opções de alinhar ficam centralizadas no painel.
 - O código foi reorganizado, sem mudar as telas nem as funções.
 

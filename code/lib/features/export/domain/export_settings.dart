@@ -16,6 +16,12 @@ enum ExportFormat {
 
   final String extension;
   final String mimeType;
+
+  /// Se o arquivo é uma animação. Os outros guardam os quadros parados.
+  bool get isAnimated => switch (this) {
+    gif || apng || webp => true,
+    spriteSheet || pngZip => false,
+  };
 }
 
 /// O que a pessoa escolhe na tela de exportar.
