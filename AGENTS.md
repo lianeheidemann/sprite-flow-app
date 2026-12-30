@@ -1,0 +1,175 @@
+# Guia do projeto
+
+Regras para quem altera este repositório, pessoa ou agente de IA. O foco é manter todas as telas com a mesma aparência.
+
+Como rodar e como o código funciona: [`code/README.md`](code/README.md).
+
+## Regras gerais
+
+1. **O pedido mais recente da responsável pelo projeto vale** sobre este guia, as imagens e o Figma. Quando ele mudar um padrão, atualize este arquivo no mesmo commit.
+2. **Use os tokens** de `code/lib/core/theme/`. Não escreva cor, tamanho de fonte, espaçamento ou raio direto na tela. Se faltar um valor, crie o token.
+3. **Use os componentes `Sf*`** de `code/lib/core/widgets/`. Crie um novo só quando nenhum servir, na mesma pasta.
+4. **Todo texto visível** fica em `code/lib/core/l10n/`, em português e inglês. Botão só com ícone precisa de `tooltip`.
+5. **Teste em larguras de 320, 360 e 425**, nos temas escuro e claro. Nada pode ser cortado.
+6. **Antes do commit**, siga "Antes de enviar" em [`code/README.md`](code/README.md#antes-de-enviar).
+
+## Referências visuais
+
+| Imagem | Mostra |
+| --- | --- |
+| [`grade.jpg`](docs/referencias/grade.jpg) | cards, contadores, controles deslizantes, chave e botão principal |
+| [`editor.jpg`](docs/referencias/editor.jpg) | reprodução, miniaturas, painel inferior e abas |
+
+As medidas abaixo são em pixels lógicos, para uma tela de **425 de largura**. Valores com **≈** foram medidos nas imagens e ainda não têm token.
+
+As imagens são anteriores a duas decisões, que valem sobre elas:
+
+- não existe ícone de compartilhar;
+- as setas de voltar e ir ficam no canto superior direito.
+
+## Fonte
+
+**Inter**, em todas as telas. Tokens em `app_typography.dart`; na tela, use o estilo do tema (`Theme.of(context).textTheme`).
+
+| Uso | Tamanho | Peso | Estilo do tema |
+| --- | --- | --- | --- |
+| Nome do app na barra superior | 17 | 500 | `titleLarge` |
+| Botão principal | 15 | 500 | `labelLarge` |
+| Título de card | 14 | 500 | `titleMedium` |
+| Legenda e rótulo de controle | 13 | 400 | `bodyMedium` |
+| Contador, aba e botão secundário | 12 | 500 | `labelMedium` |
+| Texto auxiliar ("Quadro 1 / 16") | 11 | 400 | `bodySmall` |
+| Chip | 10 | 500 | `labelSmall` |
+
+## Cores
+
+Tema escuro, o padrão. Tokens em `app_colors.dart`; na tela, use `colorScheme` ou `context.sf`.
+
+| Uso | Token | Cor |
+| --- | --- | --- |
+| Fundo da tela | `background` | `#0A1220` |
+| Fundo de card e painel | `surface` | `#111B30` |
+| Fundo de contador, miniatura e botão pequeno | `surfaceInput` | `#0F1930` |
+| Fundo de campo de texto | `surfaceField` | `#0E1830` |
+| Borda de card e de campo | `outline` | `#21406B` |
+| Divisória e fundo da barra de abas | `divider` | `#263552` |
+| Botão principal e borda de item selecionado | `primary` | `#4188F7` |
+| Botão secundário | `secondary` | `#214F97` |
+| Fundo de item selecionado | `selected` | `#173F7A` |
+| Fundo de chip informativo | `accentChip` | `#2A538F` |
+| Chave ligada | `toggleOn` | `#4C91FF` |
+| Texto e ícone principais | `onSurface` | `#E9F1FF` |
+| Texto e ícone secundários | `onSurfaceMuted` | `#758298` |
+| Controle deslizante: parte ativa e botão | `sliderActive` | `#FFFFFF` |
+| Controle deslizante: trilho | `sliderTrack` | `#4C4757` |
+| Linha do tempo: trilho e botão | `scrubTrack`, `scrubThumb` | `#303747`, `#777777` |
+| Fundo xadrez (transparência) | `checkerDark`, `checkerLight` | `#454545`, `#555555` |
+
+O tema claro é provisório: ainda não tem desenho próprio. Use sempre os tokens, para que ele funcione sem mexer nas telas.
+
+## Espaçamento
+
+Tokens em `app_dimens.dart`.
+
+| Token | Valor | Uso |
+| --- | --- | --- |
+| `gapXs` | 4 | ícone e texto no mesmo elemento |
+| `gapSm` | 8 | rótulo e controle, botões vizinhos |
+| `gapMd` | 14 | entre cards e entre grupos dentro do card |
+| `gapLg` | 22 | entre blocos diferentes da tela |
+| `gutter` | 14 | margem lateral da tela |
+| `cardPadding` | 14 | espaço interno do card |
+
+## Arredondamento e bordas
+
+| Token | Raio | Uso |
+| --- | --- | --- |
+| `radiusCard` | 12 | card e cantos superiores do painel |
+| `radiusButton` | 10 | botões principal e secundário |
+| `radiusControl` | 8 | contador, aba, miniatura, campo e área da imagem |
+| `radiusChip` | 6 | chip |
+
+Toda borda tem **1 px**. Não use sombra: a separação vem da cor de fundo e da borda.
+
+## Tamanhos
+
+| Elemento | Medida | Token |
+| --- | --- | --- |
+| Barra superior | 68 de altura | `appBarHeight` |
+| Logo | 36 × 34 | `logoWidth`, `logoHeight` |
+| Ícone da barra superior | 20,5, em área de 34 × 34 | `appBarIconSize`, `appBarActionSize` |
+| Botão principal | 34 de altura | `buttonHeight` |
+| Botão secundário | 30 de altura | `secondaryButtonHeight` |
+| Contador: botões − e + | 38 × 23 | `stepperButtonWidth`, `controlHeight` |
+| Contador: valor | 92 × 23, ou a largura disponível | `stepperValueWidth` |
+| Aba | 29 de altura | `tabHeight` |
+| Chip | 17 de altura | `chipHeight` |
+| Chave | 48 × 23 | em `SfToggle` |
+| Controle deslizante | trilho de 3, botão de 16 | em `SfSliderRow` |
+
+Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Continuar" tem 51.
+
+## Componentes
+
+| Peça | Componente | Padrão |
+| --- | --- | --- |
+| Estrutura da tela | `SfScaffold` | barra superior, conteúdo e divisória no rodapé |
+| Barra superior | `SfAppBar` | logo e nome à esquerda; ações e setas à direita |
+| Card | `SfCard` | título à esquerda; chave ou seta de recolher à direita |
+| Botão principal | `SfPrimaryButton` | largura toda; a ação que leva adiante |
+| Botão secundário | `SfSecondaryButton` | alternativa à ação principal |
+| Botão de ícone | `SfIconButton` | quadrado, sobre `surfaceInput` |
+| Contador | `SfStepper` | rótulo em cima; `−`, valor, `+` |
+| Controle deslizante | `SfSliderRow` | rótulo em cima; `−` e `+` nas pontas só no editor |
+| Chave | `SfToggle` | ligar e desligar uma opção |
+| Chip informativo | `SfCountChip` | resumo curto, sem toque |
+| Chip de escolha | `SfChoiceChip` | uma opção entre várias |
+| Abas | `SfSegmentedTabs` | seções da mesma tela |
+| Campo de texto | `SfTextField` | borda `outline`; `primary` ao digitar |
+
+Os ícones vêm do pacote `lucide_icons_flutter`.
+
+### Estados
+
+| Estado | Aparência |
+| --- | --- |
+| Normal | fundo `surfaceInput`, texto `onSurface` |
+| Selecionado | fundo `selected`, borda `primary`, texto `onSurface` |
+| Não selecionado, em abas | sem fundo, texto `onSurfaceMuted` |
+| Desabilitado | a mesma cor, com 50% de opacidade |
+
+### Peças do editor, ainda não construídas
+
+| Peça | Medida | Padrão |
+| --- | --- | --- |
+| Área da imagem | ≈ 369 × 165 | fundo xadrez, raio 8 |
+| Miniatura de quadro | ≈ 52 × 66, com 8 entre elas | número no alto; segue os estados acima |
+| Botão reproduzir | ≈ 42 × 28 | estado selecionado |
+| Botões anterior e próximo | ≈ 38 × 21 | estado normal |
+| Barra de abas | ≈ 42 de altura | fundo `divider`, presa ao rodapé |
+| Painel inferior | largura do card | cantos superiores com raio 12; alça de ≈ 52 × 2 em `#5B6986` |
+
+## Navegação
+
+- **Fluxo:** importar → grade → editor → exportar.
+- **Setas:** voltar (`‹`) e ir (`›`), nessa ordem, no canto superior direito, depois das ações.
+- **Quando não há para onde ir, a seta não aparece.** Se o destino existe, mas a ação está indisponível no momento, ela aparece desabilitada.
+- **Ir faz o mesmo que o botão principal** da tela.
+- O voltar do Android faz o mesmo que a seta de voltar.
+
+| Tela | Ações na barra |
+| --- | --- |
+| Importar e grade | configurações, idioma e tema |
+| Editor | configurações e baixar |
+| Exportar | configurações |
+| Configurações | idioma e tema |
+
+## A ajustar
+
+Diferenças conhecidas entre o app e as imagens. Remova da lista ao corrigir.
+
+- [ ] Contadores, botões pequenos e itens selecionados não têm a borda de 1 px.
+- [ ] O chip da grade ocupa a linha inteira; deveria ter a largura do texto (≈ 170).
+- [ ] O chip usa `accentChip` sem borda e raio 6; nas imagens, usa as cores de item selecionado e pontas redondas.
+- [ ] Os botões + e − das bordas da grade ficam fora da prévia; deveriam ficar sobre a borda dela.
+- [ ] Faltam, abaixo da prévia da grade, os ícones de girar, fundo e recorte.
