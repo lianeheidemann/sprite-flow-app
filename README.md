@@ -38,6 +38,7 @@ Design: [SpriteFlow UI Editável, no Figma](https://www.figma.com/design/d3fjN04
 | [`code/`](code/README.md) | projeto Flutter: como rodar, estrutura e funcionamento |
 | [`AGENTS.md`](AGENTS.md) | padrão visual das telas e regras para alterar o projeto |
 | `assets/sprites/` | sprite sheets para testar o app |
+| `assets/icon/` | ícones do aplicativo |
 | `docs/screenshots/` | capturas usadas neste README |
 | `.github/workflows/` | automações descritas abaixo |
 
