@@ -194,8 +194,30 @@ void main() {
     });
 
     test('as guias caem entre os quadros', () {
-      expect(spec.verticalGuides(296, 200), [74, 148, 222]);
-      expect(spec.horizontalGuides(296, 200), [50, 100, 150]);
+      List<int> cortes(List<({int start, int end})> vaos) => [
+        for (final v in vaos) ...{v.start, v.end},
+      ];
+      expect(cortes(spec.columnGaps(296, 200)), [74, 148, 222]);
+      expect(cortes(spec.rowGaps(296, 200)), [50, 100, 150]);
+    });
+
+    test('o espaçamento abre um vão entre os quadros', () {
+      const spec = SliceSpec(columns: 6, rows: 2, spacingX: 60, spacingY: 60);
+      final colunas = spec.columnGaps(2172, 724);
+      expect(colunas, hasLength(5));
+      expect(colunas.first, (start: 312, end: 372));
+      expect([for (final v in colunas) v.end - v.start], everyElement(60));
+      expect(spec.rowGaps(2172, 724), [(start: 332, end: 392)]);
+    });
+
+    test('o limite do espaçamento é o último valor que cabe', () {
+      const spec = SliceSpec(columns: 6, rows: 2);
+      final limite = spec.maxSpacingIn(2172, 724);
+      expect(limite, 433);
+      SliceSpec com(int v) => spec.copyWith(spacingX: v, spacingY: v);
+      expect(com(limite).fitsIn(2172, 724), isTrue);
+      expect(com(limite + 1).fitsIn(2172, 724), isFalse);
+      expect(const SliceSpec(columns: 1, rows: 1).maxSpacingIn(2172, 724), 0);
     });
   });
 }

@@ -119,6 +119,8 @@ class _Tela extends StatelessWidget {
                       sheetHeight: sheet.height,
                       escala: escala,
                       cor: Theme.of(context).colorScheme.onSurface,
+                      corDoVao: Theme.of(context).scaffoldBackgroundColor
+                          .withValues(alpha: 0.75),
                     ),
                   ),
                 ],
@@ -138,6 +140,7 @@ class _LinhasDaGrade extends CustomPainter {
     required this.sheetHeight,
     required this.escala,
     required this.cor,
+    required this.corDoVao,
   });
 
   final SliceSpec spec;
@@ -145,6 +148,7 @@ class _LinhasDaGrade extends CustomPainter {
   final int sheetHeight;
   final double escala;
   final Color cor;
+  final Color corDoVao;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -172,19 +176,37 @@ class _LinhasDaGrade extends CustomPainter {
       contorno,
     );
 
-    for (final x in spec.verticalGuides(sheetWidth, sheetHeight)) {
-      canvas.drawLine(
-        Offset(x * escala, area.top * escala),
-        Offset(x * escala, (area.top + area.height) * escala),
-        interna,
-      );
+    final topo = area.top * escala;
+    final base = (area.top + area.height) * escala;
+    final esquerda = area.left * escala;
+    final direita = (area.left + area.width) * escala;
+    final vaos = [
+      for (final v in spec.columnGaps(sheetWidth, sheetHeight))
+        Rect.fromLTRB(v.start * escala, topo, v.end * escala, base),
+    ];
+    final vaosDeLinha = [
+      for (final v in spec.rowGaps(sheetWidth, sheetHeight))
+        Rect.fromLTRB(esquerda, v.start * escala, direita, v.end * escala),
+    ];
+
+    // O que o espaçamento descarta fica escurecido. Um caminho só, para os
+    // cruzamentos não escurecerem duas vezes.
+    canvas.drawPath(
+      [
+        ...vaos,
+        ...vaosDeLinha,
+      ].fold(Path(), (caminho, vao) => caminho..addRect(vao)),
+      Paint()..color = corDoVao,
+    );
+    for (final v in vaos) {
+      canvas
+        ..drawLine(v.topLeft, v.bottomLeft, interna)
+        ..drawLine(v.topRight, v.bottomRight, interna);
     }
-    for (final y in spec.horizontalGuides(sheetWidth, sheetHeight)) {
-      canvas.drawLine(
-        Offset(area.left * escala, y * escala),
-        Offset((area.left + area.width) * escala, y * escala),
-        interna,
-      );
+    for (final v in vaosDeLinha) {
+      canvas
+        ..drawLine(v.topLeft, v.topRight, interna)
+        ..drawLine(v.bottomLeft, v.bottomRight, interna);
     }
   }
 
@@ -193,6 +215,7 @@ class _LinhasDaGrade extends CustomPainter {
       old.spec != spec ||
       old.escala != escala ||
       old.cor != cor ||
+      old.corDoVao != corDoVao ||
       old.sheetWidth != sheetWidth ||
       old.sheetHeight != sheetHeight;
 }

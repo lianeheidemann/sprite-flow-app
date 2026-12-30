@@ -295,6 +295,27 @@ void main() {
     expect(grade().spec, detectada);
   });
 
+  testWidgets('o controle de espaçamento usa o trilho inteiro', (tester) async {
+    final container = await pumpGrade(tester, folha: folhaExemplo);
+    final controle = find.descendant(
+      of: find.ancestor(
+        of: find.text('Espaçamento'),
+        matching: find.byType(SfSliderRow),
+      ),
+      matching: find.byType(Slider),
+    );
+    await tester.ensureVisible(controle);
+    await tester.pumpAndSettle();
+    final maximo = tester.widget<Slider>(controle).max;
+
+    // Do começo ao fim, sem travar no meio.
+    await tester.drag(controle, const Offset(1000, 0));
+    await tester.pumpAndSettle();
+    final spec = container.read(gridControllerProvider).value!.spec;
+    expect(spec.spacingX, maximo);
+    expect(spec.spacingY, maximo);
+  });
+
   testWidgets('detecção incerta avisa para conferir a grade', (tester) async {
     await pumpGrade(
       tester,

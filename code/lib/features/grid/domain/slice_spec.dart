@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/foundation.dart';
 
 /// Retângulo em pixels inteiros. Quadro de sprite não tem meio pixel.
@@ -98,24 +100,34 @@ class SliceSpec {
     );
   }
 
-  /// Posições das linhas verticais da grade, em pixels da folha. Serve para
-  /// desenhar o overlay do preview.
-  List<int> verticalGuides(int sheetWidth, int sheetHeight) {
-    final size = frameSizeIn(sheetWidth, sheetHeight);
-    final area = areaIn(sheetWidth, sheetHeight);
-    return [
-      for (var c = 1; c < columns; c++)
-        area.left + c * (size.width + spacingX) - (spacingX ~/ 2),
-    ];
-  }
+  /// Os vãos entre colunas vizinhas, em pixels da folha: de onde um quadro
+  /// termina até onde o próximo começa. Sem espaçamento, os dois coincidem.
+  List<({int start, int end})> columnGaps(int sheetWidth, int sheetHeight) => [
+    for (var c = 1; c < columns; c++)
+      (
+        start: frameRect(c - 1, sheetWidth, sheetHeight).right,
+        end: frameRect(c, sheetWidth, sheetHeight).left,
+      ),
+  ];
 
-  List<int> horizontalGuides(int sheetWidth, int sheetHeight) {
-    final size = frameSizeIn(sheetWidth, sheetHeight);
+  /// O mesmo que [columnGaps], entre linhas.
+  List<({int start, int end})> rowGaps(int sheetWidth, int sheetHeight) => [
+    for (var r = 1; r < rows; r++)
+      (
+        start: frameRect((r - 1) * columns, sheetWidth, sheetHeight).bottom,
+        end: frameRect(r * columns, sheetWidth, sheetHeight).top,
+      ),
+  ];
+
+  /// O maior espaçamento, igual nos dois eixos, em que todo quadro ainda tem
+  /// área. Zero quando há um quadro só.
+  int maxSpacingIn(int sheetWidth, int sheetHeight) {
     final area = areaIn(sheetWidth, sheetHeight);
-    return [
-      for (var r = 1; r < rows; r++)
-        area.top + r * (size.height + spacingY) - (spacingY ~/ 2),
+    final limits = [
+      if (columns > 1) (area.width - columns) ~/ (columns - 1),
+      if (rows > 1) (area.height - rows) ~/ (rows - 1),
     ];
+    return limits.isEmpty ? 0 : math.max(0, limits.reduce(math.min));
   }
 
   SliceSpec copyWith({

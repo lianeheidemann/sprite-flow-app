@@ -309,7 +309,7 @@ class _CardDeAjusteState extends ConsumerState<_CardDeAjuste> {
                 _slider(
                   l10n.gridSpacing,
                   math.max(spec.spacingX, spec.spacingY),
-                  math.max(widget.folha.width, widget.folha.height),
+                  spec.maxSpacingIn(widget.folha.width, widget.folha.height),
                   controller.setSpacing,
                 ),
                 _slider(
