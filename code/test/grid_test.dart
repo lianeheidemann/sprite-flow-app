@@ -143,6 +143,8 @@ void main() {
     expect(grade.spec.rows, 4);
     expect(grade.autoFit, isTrue);
     expect(find.text('16 quadros · 74 × 50 px cada'), findsOneWidget);
+    // O nome do arquivo não ocupa a tela.
+    expect(find.textContaining('.png'), findsNothing);
   });
 
   testWidgets('mexer no contador desliga o ajuste automático', (tester) async {
@@ -357,6 +359,13 @@ void main() {
       expect(tester.takeException(), isNull, reason: 'largura $largura');
     }
     expect(find.text('Recorte por sprite'), findsOneWidget);
+    // A explicação só aparece ao tocar na interrogação.
+    expect(find.textContaining('Cada quadro fica'), findsNothing);
+    await tester.tap(find.byType(SfHelpIcon));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Cada quadro fica'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpAndSettle(const Duration(seconds: 7));
     await quadros.slice();
     expect(slicer.ultimaFolga, 5);
 

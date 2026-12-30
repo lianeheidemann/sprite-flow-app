@@ -121,11 +121,6 @@ class _Conteudo extends ConsumerWidget {
                     ),
                   },
                 ),
-                const SizedBox(height: AppDimens.gapMd),
-                Text(
-                  l10n.importSheetLabel(folha.name, folha.width, folha.height),
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
               ],
             ),
           ),
@@ -239,25 +234,29 @@ class _RecortePorSprite extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textos = Theme.of(context).textTheme;
     final l10n = AppL10n.of(context);
-    return MergeSemantics(
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(l10n.gridSpriteCut, style: textos.titleMedium),
-                const SizedBox(height: AppDimens.gapXs),
-                Text(l10n.gridSpriteCutHint, style: textos.bodySmall),
-              ],
-            ),
+    return Row(
+      children: [
+        Expanded(
+          child: Row(
+            children: [
+              Flexible(
+                child: Text(
+                  l10n.gridSpriteCut,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              SfHelpIcon(message: l10n.gridSpriteCutHint),
+            ],
           ),
-          const SizedBox(width: AppDimens.gapSm),
-          SfToggle(value: ligado, onChanged: onChanged),
-        ],
-      ),
+        ),
+        MergeSemantics(
+          child: Semantics(
+            label: l10n.gridSpriteCut,
+            child: SfToggle(value: ligado, onChanged: onChanged),
+          ),
+        ),
+      ],
     );
   }
 }

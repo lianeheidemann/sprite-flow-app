@@ -64,6 +64,9 @@ abstract final class AppDimens {
   static const toggleWidth = 22.0;
   static const toggleHeight = 28.0;
   static const toggleIconSize = 15.0;
+
+  /// Área de toque da interrogação de ajuda.
+  static const helpButtonSize = 32.0;
   static const alignButtonSize = 40.0;
   static const alignIconSize = 22.0;
 

@@ -9,6 +9,7 @@ export 'sf_checkerboard.dart';
 export 'sf_chip.dart';
 export 'sf_empty_state.dart';
 export 'sf_glyphs.dart';
+export 'sf_help_icon.dart';
 export 'sf_scaffold.dart';
 export 'sf_scrub_bar.dart';
 export 'sf_segmented_tabs.dart';

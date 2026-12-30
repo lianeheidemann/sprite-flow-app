@@ -9,7 +9,7 @@ Como rodar e como o código funciona: [`code/README.md`](code/README.md).
 As interfaces são **sempre minimalistas, modernas e intuitivas, com o mínimo de texto possível**.
 
 - Prefira um ícone conhecido a uma palavra, e uma palavra a uma frase. O nome completo vai no `tooltip`.
-- Não escreva instruções na tela. Se um controle precisa de explicação, simplifique o controle.
+- Não escreva instruções na tela. Se um controle precisa de explicação, simplifique o controle; se ainda precisar, ponha o texto em um `SfHelpIcon` ao lado do título.
 - Mostre só o que funciona. Nada de botões ou abas para recursos que ainda não existem.
 - A v1 é referência de **funcionamento**, nunca de interface.
 
@@ -136,6 +136,7 @@ Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Contin
 | Contador | `SfStepper` | rótulo em cima; `−`, valor, `+` |
 | Controle deslizante | `SfSliderRow` | rótulo em cima; `−` e `+` nas pontas só no editor |
 | Chave | `SfToggle` | ligar e desligar uma opção |
+| Ajuda | `SfHelpIcon` | interrogação ao lado do título; o toque mostra o texto |
 | Chip informativo | `SfCountChip` | resumo curto, sem toque |
 | Pílula | `SfPill` | quais quadros serão alterados: "Todos" ou "Quadro 4" |
 | Chip de escolha | `SfChoiceChip` | uma opção entre várias |
