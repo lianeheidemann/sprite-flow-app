@@ -250,6 +250,17 @@ void main() {
     });
   }
 
+  testWidgets('o aviso fica acima dos botões do Android', (tester) async {
+    await pumpEditor(tester, frames: 3);
+    await showSystemBars(tester);
+    await tester.tap(find.byTooltip('Excluir quadro'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.getRect(find.text('Desfazer')).bottom,
+      lessThanOrEqualTo(phoneSize.height - navigationBar),
+    );
+  });
+
   testWidgets('o último quadro não pode ser excluído', (tester) async {
     final container = await pumpEditor(tester, frames: 1);
     await tester.tap(find.byTooltip('Excluir quadro'));

@@ -366,9 +366,15 @@ void main() {
         app.container.read(interfaceScaleProvider.notifier).set(1.2);
         await tester.pumpAndSettle();
       }
+      await showSystemBars(tester);
+      const bottom = 640 - navigationBar;
       await _open(tester);
       await _tapTip(tester, 'Pintar com uma cor');
       expect(tester.takeException(), isNull);
+      expect(
+        tester.getRect(find.byType(SfPrimaryButton)).bottom,
+        lessThanOrEqualTo(bottom),
+      );
       expect(find.text('Aplicar').hitTestable(), findsOneWidget);
       expect(find.byTooltip('Desfazer').hitTestable(), findsOneWidget);
       // A área aberta, porque a cor da folha não está na paleta.
@@ -378,10 +384,16 @@ void main() {
       for (final tip in ['#FFFFFF', 'Pegar cor da imagem']) {
         expect(find.byTooltip(tip).hitTestable(), findsOneWidget);
       }
+      // Nada fica embaixo dos botões do Android, com a área aberta ou não.
+      expect(
+        tester.getRect(find.byType(SfHueBar)).bottom,
+        lessThanOrEqualTo(bottom),
+      );
+      await _tapTip(tester, '#FFFFFF');
+      expect(tester.getRect(find.text('OK')).bottom, lessThan(bottom));
+      await _tapTip(tester, 'Outra cor');
       // Com o teclado, o campo e o OK continuam ao alcance.
-      tester.view.viewInsets = const FakeViewPadding(bottom: 280);
-      addTearDown(tester.view.resetViewInsets);
-      await tester.pumpAndSettle();
+      await showSystemBars(tester, keyboard: 280);
       await tester.ensureVisible(find.byType(SfHueBar));
       await tester.pumpAndSettle();
       expect(find.byType(SfHueBar).hitTestable(), findsOneWidget);

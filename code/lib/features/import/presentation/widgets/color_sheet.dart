@@ -121,8 +121,12 @@ class _ColorSheetState extends State<_ColorSheet> {
       ),
     ];
     return Padding(
-      // Acima do teclado.
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      // Acima do teclado e, sem ele, dos botões do Android.
+      padding: EdgeInsets.only(
+        bottom:
+            MediaQuery.viewInsetsOf(context).bottom +
+            MediaQuery.paddingOf(context).bottom,
+      ),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppDimens.gutter,

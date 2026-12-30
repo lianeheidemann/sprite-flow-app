@@ -36,6 +36,25 @@ Future<void> pumpApp(
   await tester.pumpAndSettle();
 }
 
+/// Altura dos botões de navegação do Android.
+const navigationBar = 48.0;
+
+/// Mostra os botões do Android no pé da tela e, com [keyboard], o teclado.
+/// Medidas da tela, sem o tamanho da interface.
+Future<void> showSystemBars(WidgetTester tester, {double keyboard = 0}) async {
+  final view = tester.view;
+  final ratio = view.devicePixelRatio;
+  const bar = navigationBar;
+  view
+    ..viewPadding = FakeViewPadding(bottom: bar * ratio)
+    ..padding = FakeViewPadding(bottom: keyboard > 0 ? 0 : bar * ratio)
+    ..viewInsets = FakeViewPadding(bottom: keyboard * ratio);
+  addTearDown(view.resetViewPadding);
+  addTearDown(view.resetPadding);
+  addTearDown(view.resetViewInsets);
+  await tester.pumpAndSettle();
+}
+
 /// O endereço da tela atual.
 String pathOf(ProviderContainer container) =>
     container.read(routerProvider).state.uri.path;

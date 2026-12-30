@@ -20,7 +20,7 @@ As interfaces são **sempre minimalistas, modernas e intuitivas, com o mínimo d
 2. **Use os tokens** de `code/lib/core/theme/`. Não escreva cor, tamanho de fonte, espaçamento ou raio direto na tela. Se faltar um valor, crie o token.
 3. **Use os componentes `Sf*`** de `code/lib/core/widgets/`. Crie um novo só quando nenhum servir, na mesma pasta.
 4. **Todo texto visível** fica em `code/lib/core/l10n/`, em português e inglês. Botão só com ícone precisa de `tooltip`.
-5. **Teste em larguras de 320, 360 e 425**, e em 320 com a interface a 120%. Nada pode ser cortado.
+5. **Teste em larguras de 320, 360 e 425**, e em 320 com a interface a 120%. Nada pode ser cortado nem ficar embaixo dos botões do Android (`showSystemBars`, nos testes).
 6. **Nas capturas das telas**, use a folha `assets/sprites/sprite-1-svg-motion-gallery-v1 .png`. A ferramenta em `code/tool/screenshots/` já a usa.
 7. **Respeite as dependências** entre as pastas, descritas em [`code/README.md`](code/README.md#dependências).
 8. **Antes do commit**, siga "Antes de enviar" em [`code/README.md`](code/README.md#antes-de-enviar).
