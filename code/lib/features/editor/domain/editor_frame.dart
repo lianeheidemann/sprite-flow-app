@@ -85,17 +85,9 @@ class EditorFrame {
 
   /// O deslocamento para no tamanho do quadro: mais que isso, o desenho já
   /// saiu inteiro da área.
-  EditorFrame movedTo({int? x, int? y}) => EditorFrame._(
-    id: id,
-    source: source,
+  EditorFrame movedTo({int? x, int? y}) => _copyWith(
     x: (x ?? this.x).clamp(-width, width),
     y: (y ?? this.y).clamp(-height, height),
-    spacing: spacing,
-    top: top,
-    bottom: bottom,
-    left: left,
-    right: right,
-    contentBounds: _contentBounds,
   );
 
   /// Muda um dos lados. O valor para antes de esconder o quadro inteiro.
@@ -106,54 +98,49 @@ class EditorFrame {
     int? left,
     int? right,
   }) {
-    int limit(int? value, int current, int room) =>
-        value == null ? current : value.clamp(0, math.max(0, room));
+    int? limit(int? value, int room) => value?.clamp(0, math.max(0, room));
 
     final free = visible;
-    final novo = EditorFrame._(
-      id: id,
-      source: source,
-      x: x,
-      y: y,
+    final next = _copyWith(
       spacing: limit(
         spacing,
-        this.spacing,
         this.spacing + (math.min(free.width, free.height) - 1) ~/ 2,
       ),
-      top: limit(top, this.top, this.top + free.height - 1),
-      bottom: limit(bottom, this.bottom, this.bottom + free.height - 1),
-      left: limit(left, this.left, this.left + free.width - 1),
-      right: limit(right, this.right, this.right + free.width - 1),
-      contentBounds: null,
+      top: limit(top, this.top + free.height - 1),
+      bottom: limit(bottom, this.bottom + free.height - 1),
+      left: limit(left, this.left + free.width - 1),
+      right: limit(right, this.right + free.width - 1),
     );
-    if (novo.visible == free) return this;
-    return novo._measured();
+    if (next.visible == free) return this;
+    return next._copyWith(
+      contentBounds: () => source.contentBoundsIn(next.visible),
+    );
   }
 
-  EditorFrame _measured() => EditorFrame._(
-    id: id,
-    source: source,
-    x: x,
-    y: y,
-    spacing: spacing,
-    top: top,
-    bottom: bottom,
-    left: left,
-    right: right,
-    contentBounds: source.contentBoundsIn(visible),
-  );
-
   /// Cópia com outro [id], para duplicar.
-  EditorFrame withId(int id) => EditorFrame._(
-    id: id,
+  EditorFrame withId(int id) => _copyWith(id: id);
+
+  EditorFrame _copyWith({
+    int? id,
+    int? x,
+    int? y,
+    int? spacing,
+    int? top,
+    int? bottom,
+    int? left,
+    int? right,
+    // Uma função, porque `null` é um valor possível: quadro sem nada visível.
+    PixelRect? Function()? contentBounds,
+  }) => EditorFrame._(
+    id: id ?? this.id,
     source: source,
-    x: x,
-    y: y,
-    spacing: spacing,
-    top: top,
-    bottom: bottom,
-    left: left,
-    right: right,
-    contentBounds: _contentBounds,
+    x: x ?? this.x,
+    y: y ?? this.y,
+    spacing: spacing ?? this.spacing,
+    top: top ?? this.top,
+    bottom: bottom ?? this.bottom,
+    left: left ?? this.left,
+    right: right ?? this.right,
+    contentBounds: contentBounds == null ? _contentBounds : contentBounds(),
   );
 }

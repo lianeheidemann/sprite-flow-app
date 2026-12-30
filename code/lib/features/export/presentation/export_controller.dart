@@ -4,7 +4,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:spriteflow/features/editor/domain/playback_clock.dart';
-import 'package:spriteflow/features/editor/presentation/editor_controller.dart';
+import 'package:spriteflow/features/editor/presentation/controllers/editor_controller.dart';
 import 'package:spriteflow/features/export/data/animation_exporter.dart';
 import 'package:spriteflow/features/export/domain/export_settings.dart';
 import 'package:spriteflow/features/import/import.dart';

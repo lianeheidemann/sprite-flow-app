@@ -15,7 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:spriteflow/app/app.dart';
 import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
-import 'package:spriteflow/features/editor/presentation/frame_images.dart';
+import 'package:spriteflow/features/editor/presentation/controllers/frame_images.dart';
 import 'package:spriteflow/features/export/presentation/export_controller.dart';
 import 'package:spriteflow/features/grid/data/image_sprite_slicer.dart';
 import 'package:spriteflow/features/grid/data/sheet_pixels_reader.dart';

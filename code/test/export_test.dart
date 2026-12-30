@@ -9,7 +9,7 @@ import 'package:spriteflow/app/app.dart';
 import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
-import 'package:spriteflow/features/editor/presentation/editor_controller.dart';
+import 'package:spriteflow/features/editor/presentation/controllers/editor_controller.dart';
 import 'package:spriteflow/features/editor/presentation/widgets/frame_view.dart';
 import 'package:spriteflow/features/export/data/animation_exporter.dart';
 import 'package:spriteflow/features/export/domain/export_settings.dart';
