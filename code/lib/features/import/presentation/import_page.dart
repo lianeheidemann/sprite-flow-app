@@ -21,6 +21,9 @@ class ImportPage extends ConsumerWidget {
     final estado = ref.watch(importControllerProvider);
 
     return SfScaffold(
+      // Sem folha não há o que levar para a grade.
+      showForward: estado.value != null,
+      onForward: () => context.goNamed(AppRoute.grid.routeName),
       body: switch (estado) {
         AsyncValue(value: final SpriteSheet folha?) => _Preview(folha: folha),
         AsyncValue(:final error?) => _Erro(error: error),

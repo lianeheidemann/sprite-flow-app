@@ -13,6 +13,7 @@
   "a11yThemeToLight": "Switch to light theme",
   "a11yThemeToDark": "Switch to dark theme",
   "a11yBack": "Back to previous screen",
+  "a11yForward": "Go to the next screen",
   "placeholderHeadline": "Under construction",
   "placeholderBody": "This screen arrives in STAGE {stage}.",
   "importAddImage": "Add image",

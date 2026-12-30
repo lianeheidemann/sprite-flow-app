@@ -49,6 +49,9 @@ class AppL10nPt extends AppL10n {
   String get a11yBack => 'Voltar para a tela anterior';
 
   @override
+  String get a11yForward => 'Ir para a próxima tela';
+
+  @override
   String get placeholderHeadline => 'Em construção';
 
   @override

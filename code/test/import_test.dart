@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:spriteflow/app.dart';
 import 'package:spriteflow/core/router/app_router.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
@@ -134,6 +135,24 @@ void main() {
     await tester.tap(find.text('Continuar'));
     // Só `pump`: a grade dispara a detecção num isolate, que o relógio falso
     // do `pumpAndSettle` não consegue aguardar.
+    await tester.pump();
+
+    expect(container.read(routerProvider).state.uri.path, AppRoute.grid.path);
+  });
+
+  testWidgets('a seta de avançar surge com a folha e leva para a grade', (
+    tester,
+  ) async {
+    final container = await pumpImport(
+      tester,
+      FonteFalsa(resultado: folhaExemplo),
+    );
+    expect(find.byIcon(LucideIcons.chevronRight), findsNothing);
+
+    await tester.tap(find.text('Adicionar imagem'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(LucideIcons.chevronRight));
+    // Só `pump`, pelo mesmo motivo do teste de "Continuar".
     await tester.pump();
 
     expect(container.read(routerProvider).state.uri.path, AppRoute.grid.path);

@@ -175,6 +175,12 @@ abstract class AppL10n {
   /// **'Voltar para a tela anterior'**
   String get a11yBack;
 
+  /// No description provided for @a11yForward.
+  ///
+  /// In pt, this message translates to:
+  /// **'Ir para a próxima tela'**
+  String get a11yForward;
+
   /// No description provided for @placeholderHeadline.
   ///
   /// In pt, this message translates to:

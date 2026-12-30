@@ -14,7 +14,10 @@ import '../theme/theme_controller.dart';
 /// pré-visualização mostram só configurações.
 enum SfAppBarAction { settings, language, share, theme, download }
 
-/// AppBar do SpriteFlow: logo + "SpriteFlow" à esquerda, ações à direita.
+/// AppBar do SpriteFlow: logo + "SpriteFlow" à esquerda; à direita, as ações e,
+/// no canto, as setas de voltar e avançar no fluxo.
+///
+/// Cada seta só aparece nas telas em que há para onde ir.
 class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
   const SfAppBar({
     super.key,
@@ -24,46 +27,45 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
       SfAppBarAction.share,
       SfAppBarAction.theme,
     ],
+    this.showForward = false,
+    this.onForward,
   });
 
   final List<SfAppBarAction> actions;
+
+  /// Mostra a seta de avançar.
+  final bool showForward;
+
+  /// Leva à próxima etapa. `null` deixa a seta visível, mas desabilitada.
+  final VoidCallback? onForward;
 
   @override
   Size get preferredSize => const Size.fromHeight(AppDimens.appBarHeight);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final showBack = canGoBack(context);
+    final l10n = AppL10n.of(context);
     return AppBar(
       automaticallyImplyLeading: false,
       titleSpacing: 0,
       title: Padding(
-        // Com a seta, ela ocupa o recuo da borda e o logo fica logo depois.
-        padding: EdgeInsets.only(left: showBack ? 4 : 18),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (showBack) ...[
-              IconButton(
-                onPressed: () => goBack(context),
-                tooltip: AppL10n.of(context).a11yBack,
-                icon: const Icon(
-                  LucideIcons.chevronLeft,
-                  size: AppDimens.appBarIconSize,
-                ),
-                style: _actionStyle,
+        padding: const EdgeInsets.only(left: 18),
+        // Em telas estreitas, o título encolhe para dar lugar às setas.
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Image.asset(
+                'assets/images/spriteflow_logo.png',
+                width: AppDimens.logoWidth,
+                height: AppDimens.logoHeight,
+                fit: BoxFit.contain,
               ),
-              const SizedBox(width: 2),
+              const SizedBox(width: 6),
+              Text(l10n.appTitle),
             ],
-            Image.asset(
-              'assets/images/spriteflow_logo.png',
-              width: AppDimens.logoWidth,
-              height: AppDimens.logoHeight,
-              fit: BoxFit.contain,
-            ),
-            const SizedBox(width: 6),
-            Text(AppL10n.of(context).appTitle),
-          ],
+          ),
         ),
       ),
       // As ações vão em um único widget: se forem itens separados de `actions`,
@@ -71,7 +73,7 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
       // Figma.
       actions: [
         Padding(
-          padding: const EdgeInsets.only(right: 18),
+          padding: const EdgeInsets.only(right: 8),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -79,6 +81,26 @@ class SfAppBar extends ConsumerWidget implements PreferredSizeWidget {
                 _SfAppBarButton(
                   action: action,
                   onPressed: () => _run(context, ref, action),
+                ),
+              if (canGoBack(context))
+                IconButton(
+                  onPressed: () => goBack(context),
+                  tooltip: l10n.a11yBack,
+                  icon: const Icon(
+                    LucideIcons.chevronLeft,
+                    size: AppDimens.appBarIconSize,
+                  ),
+                  style: _actionStyle,
+                ),
+              if (showForward)
+                IconButton(
+                  onPressed: onForward,
+                  tooltip: l10n.a11yForward,
+                  icon: const Icon(
+                    LucideIcons.chevronRight,
+                    size: AppDimens.appBarIconSize,
+                  ),
+                  style: _actionStyle,
                 ),
             ],
           ),

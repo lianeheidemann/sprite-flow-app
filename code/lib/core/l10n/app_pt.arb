@@ -16,6 +16,7 @@
   "a11yThemeToLight": "Mudar para o tema claro",
   "a11yThemeToDark": "Mudar para o tema escuro",
   "a11yBack": "Voltar para a tela anterior",
+  "a11yForward": "Ir para a próxima tela",
   "placeholderHeadline": "Em construção",
   "placeholderBody": "Esta tela chega na ETAPA {stage}.",
   "@placeholderBody": {

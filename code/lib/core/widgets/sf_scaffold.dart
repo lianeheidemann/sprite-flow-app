@@ -15,6 +15,8 @@ class SfScaffold extends StatelessWidget {
     super.key,
     required this.body,
     this.actions,
+    this.showForward = false,
+    this.onForward,
     this.bottomDivider = true,
   });
 
@@ -22,6 +24,10 @@ class SfScaffold extends StatelessWidget {
 
   /// Ações da AppBar. `null` usa o conjunto padrão de [SfAppBar].
   final List<SfAppBarAction>? actions;
+
+  /// Seta de avançar da AppBar; veja [SfAppBar.showForward].
+  final bool showForward;
+  final VoidCallback? onForward;
 
   final bool bottomDivider;
 
@@ -37,7 +43,13 @@ class SfScaffold extends StatelessWidget {
         if (!didPop) goBack(context);
       },
       child: Scaffold(
-        appBar: actions == null ? const SfAppBar() : SfAppBar(actions: actions),
+        appBar: actions == null
+            ? SfAppBar(showForward: showForward, onForward: onForward)
+            : SfAppBar(
+                actions: actions,
+                showForward: showForward,
+                onForward: onForward,
+              ),
         body: Column(
           children: [
             Expanded(child: body),

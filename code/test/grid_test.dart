@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:spriteflow/app.dart';
 import 'package:spriteflow/core/router/app_router.dart';
 import 'package:spriteflow/features/grid/domain/grid_detector.dart';
@@ -172,6 +173,45 @@ void main() {
     expect(slicer.ultimaSpec?.columns, 4);
     expect(container.read(framesControllerProvider).value, hasLength(16));
     expect(container.read(routerProvider).state.uri.path, AppRoute.editor.path);
+  });
+
+  testWidgets('a seta de avançar recorta e vai para o editor, como o botão', (
+    tester,
+  ) async {
+    final slicer = _SlicerFalso();
+    final container = await pumpGrade(
+      tester,
+      folha: folhaExemplo,
+      slicer: slicer,
+    );
+
+    await tester.tap(find.byIcon(LucideIcons.chevronRight));
+    await tester.pumpAndSettle();
+
+    expect(slicer.chamadas, 1);
+    expect(container.read(framesControllerProvider).value, hasLength(16));
+    expect(container.read(routerProvider).state.uri.path, AppRoute.editor.path);
+  });
+
+  testWidgets('as duas setas ficam no canto direito, mesmo em tela estreita', (
+    tester,
+  ) async {
+    await pumpGrade(tester, folha: folhaExemplo);
+
+    for (final largura in [425.0, 360.0, 320.0]) {
+      await tester.binding.setSurfaceSize(Size(largura, 871));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'largura $largura');
+
+      final tema = tester.getCenter(find.byIcon(LucideIcons.sun)).dx;
+      final voltar = tester.getCenter(find.byIcon(LucideIcons.chevronLeft)).dx;
+      final ir = tester.getCenter(find.byIcon(LucideIcons.chevronRight)).dx;
+      expect(tema < voltar && voltar < ir && ir < largura, isTrue);
+      expect(
+        tester.getTopRight(find.text('SpriteFlow')).dx,
+        lessThan(tester.getTopLeft(find.byIcon(LucideIcons.settings)).dx),
+      );
+    }
   });
 
   testWidgets('detecção que falha mantém a grade em 1 x 1', (tester) async {

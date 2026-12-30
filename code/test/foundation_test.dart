@@ -108,6 +108,46 @@ void main() {
     expect(find.byIcon(LucideIcons.chevronLeft), findsNothing);
   });
 
+  testWidgets('cada seta só aparece onde há para onde ir', (tester) async {
+    final container = await pumpApp(tester);
+    final router = container.read(routerProvider);
+
+    // (voltar, avançar), sem nenhuma folha importada.
+    const esperado = {
+      AppRoute.import: (false, false),
+      AppRoute.grid: (true, false),
+      AppRoute.editor: (true, true),
+      AppRoute.export: (true, false),
+      AppRoute.settings: (true, false),
+    };
+    for (final MapEntry(key: rota, value: (voltar, avancar))
+        in esperado.entries) {
+      router.go(rota.path);
+      await tester.pumpAndSettle();
+      expect(
+        find.byIcon(LucideIcons.chevronLeft),
+        voltar ? findsOneWidget : findsNothing,
+        reason: 'voltar em ${rota.name}',
+      );
+      expect(
+        find.byIcon(LucideIcons.chevronRight),
+        avancar ? findsOneWidget : findsNothing,
+        reason: 'avançar em ${rota.name}',
+      );
+    }
+  });
+
+  testWidgets('a seta de avançar leva do editor à exportação', (tester) async {
+    final container = await pumpApp(tester);
+    final router = container.read(routerProvider);
+    router.go(AppRoute.editor.path);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(LucideIcons.chevronRight));
+    await tester.pumpAndSettle();
+    expect(router.state.uri.path, AppRoute.export.path);
+  });
+
   testWidgets('a seta de voltar leva à etapa anterior do fluxo', (
     tester,
   ) async {

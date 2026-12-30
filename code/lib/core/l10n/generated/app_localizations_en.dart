@@ -49,6 +49,9 @@ class AppL10nEn extends AppL10n {
   String get a11yBack => 'Back to previous screen';
 
   @override
+  String get a11yForward => 'Go to the next screen';
+
+  @override
   String get placeholderHeadline => 'Under construction';
 
   @override

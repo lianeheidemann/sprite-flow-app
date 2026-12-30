@@ -25,6 +25,8 @@ class GridPage extends ConsumerWidget {
     final grade = ref.watch(gridControllerProvider);
 
     return SfScaffold(
+      showForward: folha != null,
+      onForward: _acaoEditarFrames(context, ref),
       body: switch ((folha, grade)) {
         (null, _) => const _SemFolha(),
         (_, AsyncValue(isLoading: true, hasValue: false)) => Center(
@@ -46,6 +48,25 @@ class GridPage extends ConsumerWidget {
       },
     );
   }
+}
+
+/// Recorta a folha e só então vai para o editor. É a mesma ação no botão
+/// "Editar frames" e na seta de avançar.
+///
+/// `null` quando não dá para recortar: grade que não cabe na folha, ou
+/// recorte já em andamento.
+VoidCallback? _acaoEditarFrames(BuildContext context, WidgetRef ref) {
+  final folha = ref.watch(importControllerProvider).value;
+  final grade = ref.watch(gridControllerProvider).value;
+  final recortando = ref.watch(framesControllerProvider).isLoading;
+  if (folha == null || grade == null || recortando) return null;
+  if (!grade.spec.fitsIn(folha.width, folha.height)) return null;
+
+  return () async {
+    final router = GoRouter.of(context);
+    final ok = await ref.read(framesControllerProvider.notifier).slice();
+    if (ok) router.goNamed(AppRoute.editor.routeName);
+  };
 }
 
 class _SemFolha extends StatelessWidget {
@@ -135,37 +156,12 @@ class _Conteudo extends ConsumerWidget {
           const SizedBox(height: AppDimens.gapMd),
           _CardDeAjuste(spec: spec),
           const SizedBox(height: AppDimens.gapMd),
-          _BotaoEditarFrames(
-            habilitado: spec.fitsIn(folha.width, folha.height),
+          SfPrimaryButton(
+            label: l10n.gridEditFrames,
+            onPressed: _acaoEditarFrames(context, ref),
           ),
         ],
       ),
-    );
-  }
-}
-
-/// Recorta a folha e só então vai para o editor.
-class _BotaoEditarFrames extends ConsumerWidget {
-  const _BotaoEditarFrames({required this.habilitado});
-
-  final bool habilitado;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppL10n.of(context);
-    final recortando = ref.watch(framesControllerProvider).isLoading;
-
-    return SfPrimaryButton(
-      label: l10n.gridEditFrames,
-      onPressed: !habilitado || recortando
-          ? null
-          : () async {
-              final router = GoRouter.of(context);
-              final ok = await ref
-                  .read(framesControllerProvider.notifier)
-                  .slice();
-              if (ok) router.goNamed(AppRoute.editor.routeName);
-            },
     );
   }
 }
