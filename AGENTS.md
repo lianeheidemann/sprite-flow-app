@@ -180,7 +180,7 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 ### O que cada aba altera
 
 - **Mover:** só o quadro selecionado, sempre.
-- **Alinhar:** todos os quadros ou só o selecionado. A pílula do card de reprodução alterna.
+- **Alinhar:** todos os quadros ou só o selecionado. A pílula do card de reprodução alterna. As opções ficam centralizadas no painel.
 - As abas Canvas, Cor e Fundo só aparecem quando forem construídas.
 
 ### Exportar e pré-visualizar

@@ -29,10 +29,10 @@ class AlignPanel extends StatelessWidget {
         );
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       spacing: AppDimens.gapSm,
       children: [
         Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           spacing: AppDimens.gapMd,
           children: [
             option(
@@ -53,6 +53,7 @@ class AlignPanel extends StatelessWidget {
           ],
         ),
         Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           spacing: AppDimens.gapMd,
           children: [
             option(
