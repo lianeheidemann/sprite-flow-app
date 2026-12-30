@@ -131,8 +131,7 @@
   "colorTitle": "Cor do pincel",
   "colorCode": "Código da cor",
   "colorHue": "Matiz",
-  "colorSaturation": "Saturação",
-  "colorBrightness": "Brilho",
+  "colorShade": "Tom",
   "colorCustom": "Outra cor",
   "gridAutoFit": "Ajuste automático",
   "@gridAutoFit": {

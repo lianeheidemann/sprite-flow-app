@@ -112,6 +112,12 @@ abstract final class AppDimens {
   static const swatchSize = 38.0;
   static const swatchSelectedBorder = 3.0;
 
+  /// Área que escolhe qualquer cor, e a faixa de matizes abaixo dela.
+  static const colorAreaHeight = 140.0;
+  static const colorCursorSize = 18.0;
+  static const hueBarHeight = 10.0;
+  static const hueThumbSize = 24.0;
+
   // Exportar
   static const exportThumbSize = 64.0;
   static const previewHeight = 230.0;

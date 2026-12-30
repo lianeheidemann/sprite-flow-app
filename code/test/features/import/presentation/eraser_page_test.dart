@@ -11,6 +11,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:spriteflow/app/app_router.dart';
 import 'package:spriteflow/core/navigation/app_route.dart';
 import 'package:spriteflow/core/theme/interface_scale.dart';
+import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/grid/domain/grid_detector.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 import 'package:spriteflow/features/grid/presentation/controllers/grid_controller.dart';
@@ -180,27 +181,58 @@ void main() {
     expect(_view(tester).strokes, hasLength(1));
   });
 
-  testWidgets('um toque na paleta ou uma barra já muda a cor', (tester) async {
+  testWidgets('um toque na paleta ou na área de cor já vale', (tester) async {
     await _pump(tester);
     await _open(tester);
     await _tapTip(tester, 'Pintar com uma cor');
     await _tapTip(tester, 'Cor do pincel');
-    final sliders = find.descendant(
-      of: find.byType(BottomSheet),
-      matching: find.byType(Slider),
-    );
-    // Uma cor da paleta esconde as barras; o círculo colorido as abre.
+    final area = find.byType(SfColorArea);
+    Future<void> touch(Finder target, double x, double y) async {
+      final rect = tester.getRect(target).deflate(0.01);
+      await tester.tapAt(
+        rect.topLeft + Offset(rect.width * x, rect.height * y),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    // Uma cor da paleta fecha a área; o círculo colorido a abre.
     await _tapTip(tester, '#FFD54F');
     expect(_view(tester).color, 0xFFD54F);
     expect(find.text('FFD54F'), findsOneWidget);
-    expect(sliders, findsNothing);
+    expect(area, findsNothing);
     await _tapTip(tester, 'Outra cor');
-    expect(sliders, findsNWidgets(3));
+    expect(area, findsOneWidget);
     expect(_view(tester).color, 0xFFD54F);
-    // Brilho em zero: preto.
-    await tester.tapAt(tester.getRect(sliders.last).centerLeft);
+
+    // Um código digitado aparece na área.
+    await tester.enterText(find.byType(TextField), '800000');
+    await tester.pumpAndSettle();
+    final shown = tester.widget<SfColorArea>(area).color;
+    expect((shown.hue, shown.saturation), (0, 1));
+    expect(shown.value, closeTo(0.5, 0.01));
+
+    // Os cantos: cor pura, branco e preto. A matiz não se perde.
+    await touch(find.byType(SfHueBar), 0.5, 0.5);
+    expect(tester.widget<SfColorArea>(area).color.hue, closeTo(180, 1));
+    await touch(area, 1, 0);
+    expect(_view(tester).color, 0x00FFFF);
+    expect(find.text('00FFFF'), findsOneWidget);
+    await touch(area, 0, 0);
+    expect(_view(tester).color, 0xFFFFFF);
+    await touch(area, 0.5, 1);
+    expect(_view(tester).color, 0);
+    await touch(area, 1, 0);
+    expect(_view(tester).color, 0x00FFFF);
+
+    // Arrastar para baixo escurece, sem fechar o painel.
+    final top = tester.getTopLeft(area);
+    await tester.dragFrom(
+      tester.getRect(area).topRight + const Offset(-1, 1),
+      const Offset(0, 400),
+    );
     await tester.pumpAndSettle();
     expect(_view(tester).color, 0);
+    expect(tester.getTopLeft(area), top);
 
     // Fechar tocando fora mantém a escolha, sem desenhar.
     await tester.tapAt(const Offset(5, 5));
@@ -339,7 +371,7 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('Aplicar').hitTestable(), findsOneWidget);
       expect(find.byTooltip('Desfazer').hitTestable(), findsOneWidget);
-      // As barras abertas, porque a cor da folha não está na paleta.
+      // A área aberta, porque a cor da folha não está na paleta.
       await _tapTip(tester, 'Cor do pincel');
       expect(tester.takeException(), isNull);
       expect(find.text('OK').hitTestable(), findsOneWidget);
@@ -350,6 +382,9 @@ void main() {
       tester.view.viewInsets = const FakeViewPadding(bottom: 280);
       addTearDown(tester.view.resetViewInsets);
       await tester.pumpAndSettle();
+      await tester.ensureVisible(find.byType(SfHueBar));
+      await tester.pumpAndSettle();
+      expect(find.byType(SfHueBar).hitTestable(), findsOneWidget);
       await tester.ensureVisible(find.text('OK'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

@@ -141,6 +141,7 @@ Toda borda tem **1 px**, menos a do círculo escolhido na paleta. Não use sombr
 | Chip de escolha | 34 de altura | `buttonHeight` |
 | Ícone que troca de cor | 18, em botão de 34 × 34 | `colorButtonIconSize`, `colorButtonSize` |
 | Círculo de paleta | 38; borda de 3 no escolhido | `swatchSize`, `swatchSelectedBorder` |
+| Área de cor: retângulo, faixa e seus botões | 140 e 10 de altura; 18 e 24 | `colorAreaHeight`, `hueBarHeight`, `colorCursorSize`, `hueThumbSize` |
 | Campo só com números | 92 de largura; 72 para `%` | `numberFieldWidth`, `percentFieldWidth` |
 | Miniatura do resumo, em Exportar | 64 × 64 | `exportThumbSize` |
 | Área da imagem, em Pré-visualizar | 230 de altura | `previewHeight` |
@@ -167,6 +168,7 @@ Exceção: na prévia da importação, "Escolher outro arquivo" tem 34 e "Contin
 | Conteúdo com botões no fundo | `SfPageBody` | os cards rolam; os botões ficam sempre visíveis |
 | Menu | `showSfMenu` | abre abaixo do elemento segurado; ícone e uma palavra por opção |
 | Círculo de paleta | `SfSwatch` | cor, degradê ou ícone; ✓ e borda `primary` no escolhido |
+| Área de cor | `SfColorArea`, `SfHueBar` | escolhe qualquer cor; o anel marca o ponto |
 | Janela | `SfDialog` | no meio da tela, com até 360 de largura; a ação principal à direita |
 | Aviso curto | `showSfMessage` | no pé da tela, no lugar do anterior; pode ter um botão, como "Desfazer" |
 | Chave | `SfToggle` | ligar e desligar uma opção |
@@ -231,8 +233,9 @@ Os ícones vêm do pacote `lucide_icons_flutter`.
 
 - Um dedo desenha; dois aproximam e movem a imagem. Aparece só a parte recortada.
 - Abaixo da imagem: borracha (transparente) ou pincel (cor), e desfazer à direita. A cor só aparece com o pincel.
-- A cor começa na do canto da imagem e é trocada em um painel que sobe do rodapé: dez cores prontas, o círculo colorido (abre três barras), o conta-gotas e o código com OK.
-- Um toque em uma cor, ou uma barra, vale na hora; o código digitado, só no OK. Fechar o painel mantém a cor.
+- A cor começa na do canto da imagem e é trocada em um painel que sobe do rodapé: dez cores prontas, o círculo colorido, o conta-gotas e o código com OK.
+- O círculo colorido abre, abaixo do código, a área de cor e a faixa de matizes. Uma cor pronta as fecha.
+- Escolher uma cor vale na hora; o código digitado, só no OK. Fechar o painel mantém a cor.
 - "Aplicar" salva e volta; a seta de voltar sai sem salvar. Os traços aplicados ainda podem ser desfeitos ao abrir de novo.
 - Apagar não muda a grade ajustada à mão, mas descarta os quadros já editados.
 

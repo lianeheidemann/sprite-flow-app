@@ -220,10 +220,7 @@ class AppL10nEn extends AppL10n {
   String get colorHue => 'Hue';
 
   @override
-  String get colorSaturation => 'Saturation';
-
-  @override
-  String get colorBrightness => 'Brightness';
+  String get colorShade => 'Shade';
 
   @override
   String get colorCustom => 'Other color';

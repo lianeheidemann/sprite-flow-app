@@ -493,17 +493,11 @@ abstract class AppL10n {
   /// **'Matiz'**
   String get colorHue;
 
-  /// No description provided for @colorSaturation.
+  /// No description provided for @colorShade.
   ///
   /// In pt, this message translates to:
-  /// **'Saturação'**
-  String get colorSaturation;
-
-  /// No description provided for @colorBrightness.
-  ///
-  /// In pt, this message translates to:
-  /// **'Brilho'**
-  String get colorBrightness;
+  /// **'Tom'**
+  String get colorShade;
 
   /// No description provided for @colorCustom.
   ///

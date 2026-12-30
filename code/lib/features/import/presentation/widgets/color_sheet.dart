@@ -7,8 +7,8 @@ import 'package:spriteflow/core/theme/app_dimens.dart';
 import 'package:spriteflow/core/theme/sf_colors.dart';
 import 'package:spriteflow/core/widgets/widgets.dart';
 
-/// Abre a paleta do pincel. Um toque em uma cor, ou uma barra, já vale:
-/// [onChanged] a recebe em `0xRRGGBB`. O código digitado vale no OK.
+/// Abre a paleta do pincel. Escolher uma cor já vale: [onChanged] a recebe em
+/// `0xRRGGBB`. O código digitado vale no OK.
 ///
 /// Devolve `true` se a pessoa quer pegar a cor da imagem.
 Future<bool> showColorSheet(
@@ -48,19 +48,14 @@ class _ColorSheetState extends State<_ColorSheet> {
   static const _codeLength = 6;
   static const _perRow = 6;
 
-  /// Todas as matizes, para o círculo que abre as barras.
-  static final _wheel = SweepGradient(
-    colors: [
-      for (var hue = 0; hue <= 360; hue += 60)
-        HSVColor.fromAHSV(1, hue.toDouble(), 1, 1).toColor(),
-    ],
-  );
+  /// O círculo que abre a área de cor.
+  static final _wheel = SweepGradient(colors: SfHueBar.hues);
 
   /// A cor mostrada: a em uso ou a que está sendo digitada.
   late HSVColor _color = _fromRgb(widget.initial);
   late final _code = TextEditingController(text: _codeOf(widget.initial));
 
-  /// As barras abertas, para uma cor fora da paleta.
+  /// A área de cor aberta, para uma cor fora da paleta.
   late bool _custom = !AppColors.brushPalette.contains(_rgb);
 
   int get _rgb => _color.toColor().toARGB32() & 0xFFFFFF;
@@ -104,7 +99,6 @@ class _ColorSheetState extends State<_ColorSheet> {
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
     final theme = Theme.of(context);
-    String percent(double value) => l10n.commonPercent((value * 100).round());
     final swatches = [
       for (final rgb in AppColors.brushPalette)
         SfSwatch(
@@ -114,7 +108,8 @@ class _ColorSheetState extends State<_ColorSheet> {
           onPressed: () => _choose(_fromRgb(rgb), custom: false),
         ),
       SfSwatch(
-        gradient: _wheel,
+        gradient: _custom ? null : _wheel,
+        color: _color.toColor(),
         selected: _custom,
         tooltip: l10n.colorCustom,
         onPressed: () => setState(() => _custom = true),
@@ -152,28 +147,6 @@ class _ColorSheetState extends State<_ColorSheet> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: swatches.sublist(i, i + _perRow),
               ),
-            if (_custom) ...[
-              SfSliderRow(
-                label: l10n.colorHue,
-                valueLabel: '${_color.hue.round()}°',
-                value: _color.hue,
-                max: 360,
-                onChanged: (v) => _choose(_color.withHue(v), custom: true),
-              ),
-              SfSliderRow(
-                label: l10n.colorSaturation,
-                valueLabel: percent(_color.saturation),
-                value: _color.saturation,
-                onChanged: (v) =>
-                    _choose(_color.withSaturation(v), custom: true),
-              ),
-              SfSliderRow(
-                label: l10n.colorBrightness,
-                valueLabel: percent(_color.value),
-                value: _color.value,
-                onChanged: (v) => _choose(_color.withValue(v), custom: true),
-              ),
-            ],
             Row(
               spacing: AppDimens.gapSm,
               children: [
@@ -209,6 +182,18 @@ class _ColorSheetState extends State<_ColorSheet> {
                 ),
               ],
             ),
+            if (_custom) ...[
+              SfColorArea(
+                color: _color,
+                label: l10n.colorShade,
+                onChanged: (color) => _choose(color, custom: true),
+              ),
+              SfHueBar(
+                color: _color,
+                label: l10n.colorHue,
+                onChanged: (color) => _choose(color, custom: true),
+              ),
+            ],
           ],
         ),
       ),

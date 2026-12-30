@@ -220,10 +220,7 @@ class AppL10nPt extends AppL10n {
   String get colorHue => 'Matiz';
 
   @override
-  String get colorSaturation => 'Saturação';
-
-  @override
-  String get colorBrightness => 'Brilho';
+  String get colorShade => 'Tom';
 
   @override
   String get colorCustom => 'Outra cor';
