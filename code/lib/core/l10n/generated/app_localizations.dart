@@ -331,6 +331,30 @@ abstract class AppL10n {
   /// **'Procurando a grade...'**
   String get gridDetecting;
 
+  /// No description provided for @gridDetectionFailed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível detectar a grade. Ajuste colunas e linhas à mão.'**
+  String get gridDetectionFailed;
+
+  /// No description provided for @gridDetectionLow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Detecção incerta: confira a grade na prévia e ajuste se precisar.'**
+  String get gridDetectionLow;
+
+  /// No description provided for @gridSpriteCut.
+  ///
+  /// In pt, this message translates to:
+  /// **'Recorte por sprite'**
+  String get gridSpriteCut;
+
+  /// No description provided for @gridSpriteCutHint.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cada quadro fica com o seu sprite inteiro, sem pedaços dos vizinhos.'**
+  String get gridSpriteCutHint;
+
   /// No description provided for @a11yGridIncrease.
   ///
   /// In pt, this message translates to:

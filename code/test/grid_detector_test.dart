@@ -56,8 +56,8 @@ void main() {
       );
 
       expect(chute, isNotNull);
-      expect(chute!.columns, 4);
-      expect(chute.rows, 4);
+      expect(chute!.spec.columns, 4);
+      expect(chute.spec.rows, 4);
     });
 
     test('acha 4 x 4 numa folha de fundo transparente', () {
@@ -71,8 +71,8 @@ void main() {
         ),
       );
 
-      expect(chute?.columns, 4);
-      expect(chute?.rows, 4);
+      expect(chute?.spec.columns, 4);
+      expect(chute?.spec.rows, 4);
     });
 
     test('o chute leva a quadros de 74 x 50, como o chip do Figma anuncia', () {
@@ -86,7 +86,7 @@ void main() {
         ),
       )!;
 
-      final spec = SliceSpec(columns: chute.columns, rows: chute.rows);
+      final spec = chute.spec;
       final tamanho = spec.frameSizeIn(296, 200);
 
       expect(spec.frameCount, 16);
@@ -94,21 +94,22 @@ void main() {
       expect(tamanho.height, 50);
     });
 
-    test('desiste quando os cantos discordam da cor de fundo', () {
+    test('um fundo opaco com ruído leve continua sendo fundo', () {
       final sheet = folha(
-        width: 100,
-        height: 100,
-        columns: 2,
-        rows: 2,
+        width: 296,
+        height: 200,
+        columns: 4,
+        rows: 4,
         fundo: (128, 128, 128, 255),
       );
-      // Pinta um canto de outra cor: não dá mais para chutar o fundo.
-      final i = ((99 * 100) + 99) * 4;
-      sheet.rgba[i] = 10;
-      sheet.rgba[i + 1] = 200;
-      sheet.rgba[i + 2] = 10;
+      for (var i = 0; i < 296 * 200; i += 7) {
+        if (sheet.rgba[i * 4] == 128) sheet.rgba[i * 4] = 148;
+      }
 
-      expect(detectGridSync(sheet), isNull);
+      final chute = detectGridSync(sheet);
+
+      expect(chute?.spec, const SliceSpec(columns: 4, rows: 4));
+      expect(chute?.confidence, DetectionConfidence.high);
     });
 
     test('desiste quando a folha é toda fundo', () {
@@ -131,8 +132,8 @@ void main() {
         ),
       );
 
-      expect(chute?.columns, 1);
-      expect(chute?.rows, 1);
+      expect(chute?.spec.columns, 1);
+      expect(chute?.spec.rows, 1);
     });
   });
 
@@ -166,7 +167,13 @@ void main() {
     });
 
     test('margem e espaçamento encolhem o quadro', () {
-      const comAjuste = SliceSpec(columns: 4, rows: 4, margin: 2, spacing: 4);
+      const comAjuste = SliceSpec(
+        columns: 4,
+        rows: 4,
+        margin: 2,
+        spacingX: 4,
+        spacingY: 4,
+      );
       // 296 - 2*2 = 292 de área; menos 3 calhas de 4 = 280; / 4 = 70.
       expect(comAjuste.frameSizeIn(296, 200).width, 70);
       expect(comAjuste.frameRect(0, 296, 200).left, 2);

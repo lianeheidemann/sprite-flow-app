@@ -6,12 +6,13 @@ import '../../import/presentation/import_controller.dart';
 import '../data/sheet_pixels_reader.dart';
 import '../domain/grid_detector.dart';
 import '../domain/slice_spec.dart';
+import '../domain/sprite_cut.dart';
 
 /// Lê os pixels de uma folha. Trocável nos testes.
 typedef SheetPixelsReader = Future<SheetPixels> Function(Uint8List pngBytes);
 
-/// Chuta colunas e linhas a partir dos pixels. Trocável nos testes.
-typedef GridDetectorFn = Future<GridGuess?> Function(SheetPixels pixels);
+/// Descobre a grade a partir dos pixels. Trocável nos testes.
+typedef GridDetectorFn = Future<GridDetection?> Function(SheetPixels pixels);
 
 final sheetPixelsReaderProvider = Provider<SheetPixelsReader>(
   (ref) => readSheetPixels,
@@ -22,29 +23,59 @@ final gridDetectorProvider = Provider<GridDetectorFn>((ref) => detectGrid);
 /// Estado da tela da grade.
 @immutable
 class GridState {
-  const GridState({required this.spec, required this.autoFit});
+  const GridState({
+    required this.spec,
+    required this.autoFit,
+    this.detection,
+    this.spriteCut = true,
+  });
 
   static const inicial = GridState(
     spec: SliceSpec(columns: 1, rows: 1),
-    autoFit: true,
+    autoFit: false,
   );
 
   final SliceSpec spec;
 
-  /// Quando ligado, colunas e linhas vêm da detecção; mexer nos contadores
-  /// desliga.
+  /// Quando ligado, a grade é a detectada; qualquer ajuste manual desliga.
   final bool autoFit;
 
-  GridState copyWith({SliceSpec? spec, bool? autoFit}) =>
-      GridState(spec: spec ?? this.spec, autoFit: autoFit ?? this.autoFit);
+  /// O que a leitura da folha descobriu. `null` quando não deu para detectar:
+  /// aí a grade é toda manual.
+  final GridDetection? detection;
+
+  /// Se o usuário quer o recorte por sprite. Só tem efeito quando algum
+  /// sprite passa da sua célula; veja [cutPadding].
+  final bool spriteCut;
+
+  /// Folga que o recorte por sprite precisa nesta grade. Zero quando todos os
+  /// sprites cabem nas suas células.
+  int cutPadding(int sheetWidth, int sheetHeight) => spriteCutPadding(
+    spec,
+    detection?.islands ?? const [],
+    sheetWidth: sheetWidth,
+    sheetHeight: sheetHeight,
+  );
+
+  GridState copyWith({SliceSpec? spec, bool? autoFit, bool? spriteCut}) =>
+      GridState(
+        spec: spec ?? this.spec,
+        autoFit: autoFit ?? this.autoFit,
+        detection: detection,
+        spriteCut: spriteCut ?? this.spriteCut,
+      );
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is GridState && other.spec == spec && other.autoFit == autoFit;
+      other is GridState &&
+          other.spec == spec &&
+          other.autoFit == autoFit &&
+          other.detection == detection &&
+          other.spriteCut == spriteCut;
 
   @override
-  int get hashCode => Object.hash(spec, autoFit);
+  int get hashCode => Object.hash(spec, autoFit, detection, spriteCut);
 }
 
 /// Controla a grade: detecta ao receber a folha e aplica os ajustes manuais.
@@ -53,49 +84,55 @@ class GridController extends AsyncNotifier<GridState> {
   Future<GridState> build() async {
     final folha = ref.watch(importControllerProvider).value;
     if (folha == null) return GridState.inicial;
-    return GridState.inicial.copyWith(
-      spec: await _detectar(folha, GridState.inicial.spec),
+    final deteccao = await _detectar(folha);
+    return GridState(
+      spec: deteccao?.spec ?? GridState.inicial.spec,
+      autoFit: deteccao != null,
+      detection: deteccao,
     );
   }
 
-  SpriteSheet? get _folha => ref.read(importControllerProvider).value;
-
-  Future<SliceSpec> _detectar(SpriteSheet folha, SliceSpec base) async {
-    final pixels = await ref.read(sheetPixelsReaderProvider)(folha.bytes);
-    final chute = await ref.read(gridDetectorProvider)(pixels);
-    if (chute == null) return base;
-    final candidato = base.copyWith(columns: chute.columns, rows: chute.rows);
-    // Uma detecção que não cabe na folha é pior que nenhuma.
-    return candidato.fitsIn(folha.width, folha.height) ? candidato : base;
+  /// Uma falha aqui nunca impede de continuar: o usuário ajusta à mão.
+  Future<GridDetection?> _detectar(SpriteSheet folha) async {
+    try {
+      final pixels = await ref.read(sheetPixelsReaderProvider)(folha.bytes);
+      final deteccao = await ref.read(gridDetectorProvider)(pixels);
+      if (deteccao == null) return null;
+      return deteccao.spec.fitsIn(folha.width, folha.height) ? deteccao : null;
+    } on Object {
+      return null;
+    }
   }
 
-  void _atualizar(SliceSpec Function(SliceSpec) mudar, {bool? autoFit}) {
+  void _atualizar(SliceSpec Function(SliceSpec) mudar) {
     final atual = state.value;
     if (atual == null) return;
-    final folha = _folha;
+    final folha = ref.read(importControllerProvider).value;
     final novo = mudar(atual.spec);
+    if (novo == atual.spec) return;
     // Rejeita o ajuste que zeraria algum quadro, em vez de entrar num estado
     // impossível de desfazer pelos controles.
     if (folha != null && !novo.fitsIn(folha.width, folha.height)) return;
-    state = AsyncValue.data(
-      atual.copyWith(spec: novo, autoFit: autoFit ?? atual.autoFit),
-    );
+    state = AsyncValue.data(atual.copyWith(spec: novo, autoFit: false));
   }
 
   void setColumns(int columns) {
     if (columns < 1) return;
-    _atualizar((s) => s.copyWith(columns: columns), autoFit: false);
+    _atualizar((s) => s.copyWith(columns: columns));
   }
 
   void setRows(int rows) {
     if (rows < 1) return;
-    _atualizar((s) => s.copyWith(rows: rows), autoFit: false);
+    _atualizar((s) => s.copyWith(rows: rows));
   }
 
   void setMargin(int value) =>
       _atualizar((s) => s.copyWith(margin: _nn(value)));
+
+  /// A tela tem um controle só para os dois eixos.
   void setSpacing(int value) =>
-      _atualizar((s) => s.copyWith(spacing: _nn(value)));
+      _atualizar((s) => s.copyWith(spacingX: _nn(value), spacingY: _nn(value)));
+
   void setInsetLeft(int v) => _atualizar((s) => s.copyWith(insetLeft: _nn(v)));
   void setInsetRight(int v) =>
       _atualizar((s) => s.copyWith(insetRight: _nn(v)));
@@ -105,24 +142,22 @@ class GridController extends AsyncNotifier<GridState> {
 
   static int _nn(int v) => v < 0 ? 0 : v;
 
-  /// Liga ou desliga o "Ajuste automático". Ligar dispara nova detecção.
-  Future<void> setAutoFit(bool ligado) async {
+  /// Liga ou desliga o "Ajuste automático". Ligar volta para a grade
+  /// detectada; sem detecção, não há para onde voltar.
+  void setAutoFit(bool ligado) {
     final atual = state.value;
     if (atual == null) return;
-    if (!ligado) {
-      state = AsyncValue.data(atual.copyWith(autoFit: false));
-      return;
-    }
-    final folha = _folha;
-    if (folha == null) {
-      state = AsyncValue.data(atual.copyWith(autoFit: true));
-      return;
-    }
-    state = const AsyncValue<GridState>.loading();
-    state = await AsyncValue.guard(() async {
-      final spec = await _detectar(folha, atual.spec);
-      return atual.copyWith(spec: spec, autoFit: true);
-    });
+    final detectada = atual.detection?.spec;
+    if (ligado && detectada == null) return;
+    state = AsyncValue.data(
+      atual.copyWith(spec: ligado ? detectada : null, autoFit: ligado),
+    );
+  }
+
+  void setSpriteCut(bool ligado) {
+    final atual = state.value;
+    if (atual == null) return;
+    state = AsyncValue.data(atual.copyWith(spriteCut: ligado));
   }
 }
 

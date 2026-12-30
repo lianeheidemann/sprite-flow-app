@@ -4,6 +4,8 @@ import 'package:image/image.dart' as img;
 import 'package:spriteflow/features/grid/data/image_sprite_slicer.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 
+import 'helpers/test_sheets.dart';
+
 const _slicer = ImageSpriteSlicer();
 
 /// Folha em que cada pixel guarda a própria posição: vermelho é a coluna,
@@ -51,7 +53,8 @@ void main() {
       columns: 2,
       rows: 2,
       margin: 1,
-      spacing: 2,
+      spacingX: 2,
+      spacingY: 1,
       insetLeft: 3,
       insetTop: 1,
       insetRight: 1,
@@ -63,6 +66,27 @@ void main() {
       final r = spec.frameRect(q.index, 20, 15);
       expect((q.width, q.height), (r.width, r.height));
       _confere(q.pngBytes, left: r.left, top: r.top);
+    }
+  });
+
+  test('com folga, cada quadro leva o sprite inteiro e só ele', () async {
+    final quadros = await _slicer.slice(
+      img.encodePng(buildOverlappingSheet()),
+      const SliceSpec(columns: 4, rows: 2),
+      cutPadding: 6,
+    );
+
+    expect(quadros, hasLength(8));
+    for (final q in quadros) {
+      expect((q.width, q.height), (72, 92));
+      final png = img.decodePng(q.pngBytes)!;
+      // Corpo 30 x 20 e duas asas de 21 x 5. Nas colunas das pontas, a folha
+      // já corta 6 x 5 de uma das asas.
+      final naPonta = q.index % 4 == 0 || q.index % 4 == 3;
+      expect(
+        png.where((p) => p.a > 0),
+        hasLength(30 * 20 + 2 * 21 * 5 - (naPonta ? 6 * 5 : 0)),
+      );
     }
   });
 

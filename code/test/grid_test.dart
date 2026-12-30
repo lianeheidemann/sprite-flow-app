@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:spriteflow/app.dart';
 import 'package:spriteflow/core/router/app_router.dart';
+import 'package:spriteflow/core/widgets/widgets.dart';
 import 'package:spriteflow/features/grid/domain/grid_detector.dart';
 import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 import 'package:spriteflow/features/grid/domain/sprite_slicer.dart';
@@ -28,6 +29,25 @@ final folhaExemplo = SpriteSheet(
   height: 200,
 );
 
+const _grade4x4 = GridDetection(
+  spec: SliceSpec(columns: 4, rows: 4),
+  confidence: DetectionConfidence.high,
+);
+
+/// Um sprite na primeira célula (74 x 50) que passa 5 px para a direita.
+const _comInvasao = GridDetection(
+  spec: SliceSpec(columns: 4, rows: 4),
+  confidence: DetectionConfidence.high,
+  islands: [
+    (
+      bounds: (left: 10, top: 5, width: 69, height: 40),
+      centerX: 40,
+      centerY: 25,
+      mass: 900,
+    ),
+  ],
+);
+
 class _FonteFixa implements SpriteSheetSource {
   const _FonteFixa(this.folha);
   final SpriteSheet? folha;
@@ -41,10 +61,16 @@ class _FonteFixa implements SpriteSheetSource {
 class _SlicerFalso implements SpriteSlicer {
   int chamadas = 0;
   SliceSpec? ultimaSpec;
+  int? ultimaFolga;
 
   @override
-  Future<List<SpriteFrame>> slice(Uint8List bytes, SliceSpec spec) async {
+  Future<List<SpriteFrame>> slice(
+    Uint8List bytes,
+    SliceSpec spec, {
+    int cutPadding = 0,
+  }) async {
     chamadas++;
+    ultimaFolga = cutPadding;
     ultimaSpec = spec;
     final t = spec.frameSizeIn(folhaExemplo.width, folhaExemplo.height);
     return [
@@ -62,7 +88,7 @@ class _SlicerFalso implements SpriteSlicer {
 Future<ProviderContainer> pumpGrade(
   WidgetTester tester, {
   SpriteSheet? folha,
-  GridGuess? chute = (columns: 4, rows: 4),
+  GridDetection? chute = _grade4x4,
   SpriteSlicer? slicer,
 }) async {
   final container = ProviderContainer(
@@ -221,6 +247,104 @@ void main() {
     expect(spec.columns, 1);
     expect(spec.rows, 1);
     expect(find.text('1 quadros · 296 × 200 px cada'), findsOneWidget);
+    expect(find.textContaining('Não foi possível detectar'), findsOneWidget);
+    // Sem grade detectada, a chave não tem o que ligar.
+    await tester.tap(find.byType(SfToggle));
+    await tester.pumpAndSettle();
+    expect(container.read(gridControllerProvider).value!.autoFit, isFalse);
+  });
+
+  testWidgets('margens e espaçamentos detectados vão para a grade', (
+    tester,
+  ) async {
+    const detectada = SliceSpec(
+      columns: 2,
+      rows: 1,
+      insetLeft: 90,
+      insetRight: 90,
+      spacingX: 6,
+      spacingY: 2,
+    );
+    final container = await pumpGrade(
+      tester,
+      folha: folhaExemplo,
+      chute: const GridDetection(
+        spec: detectada,
+        confidence: DetectionConfidence.high,
+      ),
+    );
+    GridState grade() => container.read(gridControllerProvider).value!;
+
+    expect(grade().spec, detectada);
+    expect(find.text('2 quadros · 55 × 200 px cada'), findsOneWidget);
+    // Uma borda maior que 64 cabe no controle dela.
+    final sliders = tester.widgetList<Slider>(
+      find.byType(Slider, skipOffstage: false),
+    );
+    expect(sliders.map((s) => s.value), [0, 6, 90, 90, 0, 0]);
+
+    // Um ajuste manual desliga; religar volta para a detectada.
+    await tester.tap(find.byTooltip('Aumentar Superior'));
+    await tester.pumpAndSettle();
+    expect(grade().autoFit, isFalse);
+    expect(grade().spec.insetTop, 1);
+
+    await tester.tap(find.byType(SfToggle));
+    await tester.pumpAndSettle();
+    expect(grade().autoFit, isTrue);
+    expect(grade().spec, detectada);
+  });
+
+  testWidgets('detecção incerta avisa para conferir a grade', (tester) async {
+    await pumpGrade(
+      tester,
+      folha: folhaExemplo,
+      chute: const GridDetection(
+        spec: SliceSpec(columns: 4, rows: 4),
+        confidence: DetectionConfidence.low,
+      ),
+    );
+
+    expect(find.textContaining('Detecção incerta'), findsOneWidget);
+    await tester.tap(find.byTooltip('Aumentar Superior'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Detecção incerta'), findsNothing);
+  });
+
+  testWidgets('a chave de recorte por sprite só aparece quando faz diferença', (
+    tester,
+  ) async {
+    await pumpGrade(tester, folha: folhaExemplo);
+    expect(find.text('Recorte por sprite'), findsNothing);
+  });
+
+  testWidgets('o recorte por sprite vem ligado e a chave desliga', (
+    tester,
+  ) async {
+    final slicer = _SlicerFalso();
+    final container = await pumpGrade(
+      tester,
+      folha: folhaExemplo,
+      chute: _comInvasao,
+      slicer: slicer,
+    );
+    final quadros = container.read(framesControllerProvider.notifier);
+
+    for (final largura in [425.0, 320.0]) {
+      await tester.binding.setSurfaceSize(Size(largura, 871));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'largura $largura');
+    }
+    expect(find.text('Recorte por sprite'), findsOneWidget);
+    await quadros.slice();
+    expect(slicer.ultimaFolga, 5);
+
+    await tester.tap(find.byType(SfToggle).last);
+    await tester.pumpAndSettle();
+    await quadros.slice();
+    expect(slicer.ultimaFolga, 0);
+    // Não mexe na grade, então o ajuste automático continua ligado.
+    expect(container.read(gridControllerProvider).value!.autoFit, isTrue);
   });
 
   testWidgets('trocar de folha descarta os quadros recortados', (tester) async {

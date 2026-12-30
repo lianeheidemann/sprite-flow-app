@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -10,6 +12,7 @@ import '../../../core/theme/sf_colors.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../import/domain/sprite_sheet.dart';
 import '../../import/presentation/import_controller.dart';
+import '../domain/grid_detector.dart';
 import '../domain/slice_spec.dart';
 import 'frames_controller.dart';
 import 'grid_controller.dart';
@@ -154,7 +157,7 @@ class _Conteudo extends ConsumerWidget {
           const SizedBox(height: AppDimens.gapMd),
           _CardDaGrade(folha: folha, grade: grade, tamanho: tamanho),
           const SizedBox(height: AppDimens.gapMd),
-          _CardDeAjuste(spec: spec),
+          _CardDeAjuste(folha: folha, spec: spec),
           const SizedBox(height: AppDimens.gapMd),
           SfPrimaryButton(
             label: l10n.gridEditFrames,
@@ -183,12 +186,19 @@ class _CardDaGrade extends ConsumerWidget {
     final l10n = AppL10n.of(context);
     final controller = ref.read(gridControllerProvider.notifier);
     final spec = grade.spec;
+    final deteccao = grade.detection;
+    final aviso = switch (deteccao?.confidence) {
+      null => l10n.gridDetectionFailed,
+      DetectionConfidence.low when grade.autoFit => l10n.gridDetectionLow,
+      _ => null,
+    };
 
     return SfCard(
       title: l10n.gridAutoFit,
       trailing: SfToggle(
         value: grade.autoFit,
-        onChanged: controller.setAutoFit,
+        // Sem detecção, não há grade automática para ligar.
+        onChanged: deteccao == null ? null : controller.setAutoFit,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -227,6 +237,50 @@ class _CardDaGrade extends ConsumerWidget {
               ),
             ),
           ),
+          if (aviso != null) ...[
+            const SizedBox(height: AppDimens.gapSm),
+            Text(aviso, style: Theme.of(context).textTheme.bodySmall),
+          ],
+          if (grade.cutPadding(folha.width, folha.height) > 0) ...[
+            const SizedBox(height: AppDimens.gapMd),
+            _RecortePorSprite(
+              ligado: grade.spriteCut,
+              onChanged: controller.setSpriteCut,
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Chave do recorte por sprite. Só aparece quando algum sprite passa da sua
+/// célula.
+class _RecortePorSprite extends StatelessWidget {
+  const _RecortePorSprite({required this.ligado, required this.onChanged});
+
+  final bool ligado;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final textos = Theme.of(context).textTheme;
+    final l10n = AppL10n.of(context);
+    return MergeSemantics(
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l10n.gridSpriteCut, style: textos.titleMedium),
+                const SizedBox(height: AppDimens.gapXs),
+                Text(l10n.gridSpriteCutHint, style: textos.bodySmall),
+              ],
+            ),
+          ),
+          const SizedBox(width: AppDimens.gapSm),
+          SfToggle(value: ligado, onChanged: onChanged),
         ],
       ),
     );
@@ -235,8 +289,9 @@ class _CardDaGrade extends ConsumerWidget {
 
 /// Seção "Ajustar", recolhível, com os seis sliders.
 class _CardDeAjuste extends ConsumerStatefulWidget {
-  const _CardDeAjuste({required this.spec});
+  const _CardDeAjuste({required this.folha, required this.spec});
 
+  final SpriteSheet folha;
   final SliceSpec spec;
 
   @override
@@ -246,14 +301,15 @@ class _CardDeAjuste extends ConsumerStatefulWidget {
 class _CardDeAjusteState extends ConsumerState<_CardDeAjuste> {
   bool _aberto = true;
 
-  /// Limite dos sliders. Mais que isso e a grade não cabe em folha nenhuma.
-  static const _maximo = 64.0;
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppL10n.of(context);
     final controller = ref.read(gridControllerProvider.notifier);
     final spec = widget.spec;
+    // Metade da folha: o maior valor que a detecção pode dar a uma borda.
+    final meiaLargura = widget.folha.width ~/ 2;
+    final meiaAltura = widget.folha.height ~/ 2;
+    final menorMetade = math.min(meiaLargura, meiaAltura);
 
     return SfCard(
       title: l10n.gridAdjust,
@@ -269,18 +325,40 @@ class _CardDeAjusteState extends ConsumerState<_CardDeAjuste> {
           ? const SizedBox.shrink()
           : Column(
               children: [
-                _slider(l10n.gridMargin, spec.margin, controller.setMargin),
-                _slider(l10n.gridSpacing, spec.spacing, controller.setSpacing),
+                _slider(
+                  l10n.gridMargin,
+                  spec.margin,
+                  menorMetade,
+                  controller.setMargin,
+                ),
+                _slider(
+                  l10n.gridSpacing,
+                  math.max(spec.spacingX, spec.spacingY),
+                  math.max(widget.folha.width, widget.folha.height),
+                  controller.setSpacing,
+                ),
                 _slider(
                   l10n.gridRight,
                   spec.insetRight,
+                  meiaLargura,
                   controller.setInsetRight,
                 ),
-                _slider(l10n.gridLeft, spec.insetLeft, controller.setInsetLeft),
-                _slider(l10n.gridTop, spec.insetTop, controller.setInsetTop),
+                _slider(
+                  l10n.gridLeft,
+                  spec.insetLeft,
+                  meiaLargura,
+                  controller.setInsetLeft,
+                ),
+                _slider(
+                  l10n.gridTop,
+                  spec.insetTop,
+                  meiaAltura,
+                  controller.setInsetTop,
+                ),
                 _slider(
                   l10n.gridBottom,
                   spec.insetBottom,
+                  meiaAltura,
                   controller.setInsetBottom,
                 ),
               ],
@@ -288,13 +366,18 @@ class _CardDeAjusteState extends ConsumerState<_CardDeAjuste> {
     );
   }
 
-  Widget _slider(String rotulo, int valor, void Function(int) aplicar) {
+  Widget _slider(
+    String rotulo,
+    int valor,
+    int maximo,
+    void Function(int) aplicar,
+  ) {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppDimens.gapMd),
       child: SfSliderRow(
         label: rotulo,
         value: valor.toDouble(),
-        max: _maximo,
+        max: math.max(1, maximo).toDouble(),
         onChanged: (v) => aplicar(v.round()),
       ),
     );

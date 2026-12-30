@@ -39,6 +39,10 @@
   "gridNoSheet": "Import a sprite sheet first",
   "gridGoToImport": "Go to import",
   "gridDetecting": "Looking for the grid...",
+  "gridDetectionFailed": "The grid could not be detected. Adjust columns and rows by hand.",
+  "gridDetectionLow": "Uncertain detection: check the grid in the preview and adjust if needed.",
+  "gridSpriteCut": "Clean cut per sprite",
+  "gridSpriteCutHint": "Each frame keeps its whole sprite, without pieces of its neighbors.",
   "a11yGridIncrease": "Increase {side}",
   "a11yGridDecrease": "Decrease {side}"
 }

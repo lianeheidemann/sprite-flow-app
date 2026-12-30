@@ -35,7 +35,15 @@ class FramesController extends AsyncNotifier<List<SpriteFrame>> {
 
     state = const AsyncValue<List<SpriteFrame>>.loading();
     state = await AsyncValue.guard(
-      () => ref.read(spriteSlicerProvider).slice(folha.bytes, grade.spec),
+      () => ref
+          .read(spriteSlicerProvider)
+          .slice(
+            folha.bytes,
+            grade.spec,
+            cutPadding: grade.spriteCut
+                ? grade.cutPadding(folha.width, folha.height)
+                : 0,
+          ),
     );
     return state.hasValue && state.value!.isNotEmpty;
   }

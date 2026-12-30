@@ -133,6 +133,21 @@ class AppL10nPt extends AppL10n {
   String get gridDetecting => 'Procurando a grade...';
 
   @override
+  String get gridDetectionFailed =>
+      'Não foi possível detectar a grade. Ajuste colunas e linhas à mão.';
+
+  @override
+  String get gridDetectionLow =>
+      'Detecção incerta: confira a grade na prévia e ajuste se precisar.';
+
+  @override
+  String get gridSpriteCut => 'Recorte por sprite';
+
+  @override
+  String get gridSpriteCutHint =>
+      'Cada quadro fica com o seu sprite inteiro, sem pedaços dos vizinhos.';
+
+  @override
   String a11yGridIncrease(String side) {
     return 'Aumentar $side';
   }

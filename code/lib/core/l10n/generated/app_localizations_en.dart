@@ -133,6 +133,21 @@ class AppL10nEn extends AppL10n {
   String get gridDetecting => 'Looking for the grid...';
 
   @override
+  String get gridDetectionFailed =>
+      'The grid could not be detected. Adjust columns and rows by hand.';
+
+  @override
+  String get gridDetectionLow =>
+      'Uncertain detection: check the grid in the preview and adjust if needed.';
+
+  @override
+  String get gridSpriteCut => 'Clean cut per sprite';
+
+  @override
+  String get gridSpriteCutHint =>
+      'Each frame keeps its whole sprite, without pieces of its neighbors.';
+
+  @override
   String a11yGridIncrease(String side) {
     return 'Increase $side';
   }

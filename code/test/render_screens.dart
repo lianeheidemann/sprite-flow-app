@@ -16,6 +16,8 @@ import 'package:spriteflow/core/router/app_router.dart';
 import 'package:spriteflow/features/import/data/file_picker_sprite_sheet_source.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet.dart';
 import 'package:spriteflow/features/import/domain/sprite_sheet_source.dart';
+import 'package:spriteflow/features/grid/domain/grid_detector.dart';
+import 'package:spriteflow/features/grid/domain/slice_spec.dart';
 import 'package:spriteflow/features/grid/presentation/grid_controller.dart';
 import 'package:spriteflow/features/import/presentation/import_controller.dart';
 
@@ -150,7 +152,10 @@ void main() {
           (_) async => (rgba: Uint8List(4), width: 1, height: 1),
         ),
         gridDetectorProvider.overrideWithValue(
-          (_) async => (columns: 4, rows: 4),
+          (_) async => const GridDetection(
+            spec: SliceSpec(columns: 4, rows: 4),
+            confidence: DetectionConfidence.high,
+          ),
         ),
       ],
     );

@@ -84,6 +84,10 @@
   "gridNoSheet": "Importe uma sprite sheet primeiro",
   "gridGoToImport": "Ir para a importação",
   "gridDetecting": "Procurando a grade...",
+  "gridDetectionFailed": "Não foi possível detectar a grade. Ajuste colunas e linhas à mão.",
+  "gridDetectionLow": "Detecção incerta: confira a grade na prévia e ajuste se precisar.",
+  "gridSpriteCut": "Recorte por sprite",
+  "gridSpriteCutHint": "Cada quadro fica com o seu sprite inteiro, sem pedaços dos vizinhos.",
   "a11yGridIncrease": "Aumentar {side}",
   "@a11yGridIncrease": {
     "placeholders": {

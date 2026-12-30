@@ -3,17 +3,27 @@ import 'package:flutter/foundation.dart';
 /// Retângulo em pixels inteiros. Quadro de sprite não tem meio pixel.
 typedef PixelRect = ({int left, int top, int width, int height});
 
+extension PixelRectEdges on PixelRect {
+  /// Primeira coluna depois do retângulo.
+  int get right => left + width;
+
+  /// Primeira linha depois do retângulo.
+  int get bottom => top + height;
+}
+
 /// Como a folha é recortada em quadros.
 ///
 /// A área útil é a folha menos [margin] em volta, menos o ajuste de cada lado;
-/// ela é dividida em [columns] x [rows] células com [spacing] entre elas.
+/// ela é dividida em [columns] x [rows] células com [spacingX] e [spacingY]
+/// entre elas.
 @immutable
 class SliceSpec {
   const SliceSpec({
     required this.columns,
     required this.rows,
     this.margin = 0,
-    this.spacing = 0,
+    this.spacingX = 0,
+    this.spacingY = 0,
     this.insetLeft = 0,
     this.insetRight = 0,
     this.insetTop = 0,
@@ -26,8 +36,11 @@ class SliceSpec {
   /// Margem uniforme nas quatro bordas, em pixels.
   final int margin;
 
-  /// Espaço entre quadros vizinhos, em pixels.
-  final int spacing;
+  /// Espaço entre colunas vizinhas, em pixels.
+  final int spacingX;
+
+  /// Espaço entre linhas vizinhas, em pixels.
+  final int spacingY;
 
   /// Ajustes por lado, somados à [margin]. São os sliders "Direita",
   /// "Esquerda", "Superior" e "Inferior", e também os pares +/- das bordas do
@@ -55,8 +68,8 @@ class SliceSpec {
   /// embaixo — melhor perder uma coluna de pixels do que distorcer o quadro.
   ({int width, int height}) frameSizeIn(int sheetWidth, int sheetHeight) {
     final area = areaIn(sheetWidth, sheetHeight);
-    final width = (area.width - spacing * (columns - 1)) ~/ columns;
-    final height = (area.height - spacing * (rows - 1)) ~/ rows;
+    final width = (area.width - spacingX * (columns - 1)) ~/ columns;
+    final height = (area.height - spacingY * (rows - 1)) ~/ rows;
     return (
       width: width.clamp(0, sheetWidth),
       height: height.clamp(0, sheetHeight),
@@ -78,8 +91,8 @@ class SliceSpec {
     final column = index % columns;
     final row = index ~/ columns;
     return (
-      left: area.left + column * (size.width + spacing),
-      top: area.top + row * (size.height + spacing),
+      left: area.left + column * (size.width + spacingX),
+      top: area.top + row * (size.height + spacingY),
       width: size.width,
       height: size.height,
     );
@@ -92,7 +105,7 @@ class SliceSpec {
     final area = areaIn(sheetWidth, sheetHeight);
     return [
       for (var c = 1; c < columns; c++)
-        area.left + c * (size.width + spacing) - (spacing ~/ 2),
+        area.left + c * (size.width + spacingX) - (spacingX ~/ 2),
     ];
   }
 
@@ -101,7 +114,7 @@ class SliceSpec {
     final area = areaIn(sheetWidth, sheetHeight);
     return [
       for (var r = 1; r < rows; r++)
-        area.top + r * (size.height + spacing) - (spacing ~/ 2),
+        area.top + r * (size.height + spacingY) - (spacingY ~/ 2),
     ];
   }
 
@@ -109,7 +122,8 @@ class SliceSpec {
     int? columns,
     int? rows,
     int? margin,
-    int? spacing,
+    int? spacingX,
+    int? spacingY,
     int? insetLeft,
     int? insetRight,
     int? insetTop,
@@ -119,7 +133,8 @@ class SliceSpec {
       columns: columns ?? this.columns,
       rows: rows ?? this.rows,
       margin: margin ?? this.margin,
-      spacing: spacing ?? this.spacing,
+      spacingX: spacingX ?? this.spacingX,
+      spacingY: spacingY ?? this.spacingY,
       insetLeft: insetLeft ?? this.insetLeft,
       insetRight: insetRight ?? this.insetRight,
       insetTop: insetTop ?? this.insetTop,
@@ -134,7 +149,8 @@ class SliceSpec {
           other.columns == columns &&
           other.rows == rows &&
           other.margin == margin &&
-          other.spacing == spacing &&
+          other.spacingX == spacingX &&
+          other.spacingY == spacingY &&
           other.insetLeft == insetLeft &&
           other.insetRight == insetRight &&
           other.insetTop == insetTop &&
@@ -145,7 +161,8 @@ class SliceSpec {
     columns,
     rows,
     margin,
-    spacing,
+    spacingX,
+    spacingY,
     insetLeft,
     insetRight,
     insetTop,
@@ -154,6 +171,6 @@ class SliceSpec {
 
   @override
   String toString() =>
-      'SliceSpec(${columns}x$rows, margem $margin, espaçamento $spacing, '
+      'SliceSpec(${columns}x$rows, margem $margin, espaçamento $spacingX/$spacingY, '
       'bordas $insetLeft/$insetRight/$insetTop/$insetBottom)';
 }

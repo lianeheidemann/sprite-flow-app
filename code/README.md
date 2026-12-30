@@ -21,8 +21,8 @@ flutter run
 ## Como funciona
 
 1. **Importar:** o usuário escolhe um PNG, guardado sem alterações.
-2. **Grade:** o app detecta colunas e linhas pelos espaços vazios entre os quadros. O usuário pode ajustar tudo à mão.
-3. **Recorte:** ao tocar em "Editar frames", cada quadro vira um PNG com a transparência preservada.
+2. **Grade:** o app detecta colunas, linhas, margens e espaçamentos pelos vãos entre os sprites. Quando eles se invadem, usa o formato de cada um. O usuário pode ajustar tudo à mão.
+3. **Recorte:** ao tocar em "Editar frames", cada quadro vira um PNG com a transparência preservada. Se algum sprite passa da sua célula, o quadro ganha uma folga e leva só o sprite dela, sem pedaços dos vizinhos.
 4. **Editar, exportar e configurações:** por enquanto, as telas têm só a moldura.
 
 ## Estrutura
@@ -38,7 +38,7 @@ Cada tela é separada em até três camadas:
 
 | Camada | Responsabilidade | Exemplo em `grid` |
 | --- | --- | --- |
-| `domain` | regras, sem depender da interface | `slice_spec.dart` calcula a posição de cada quadro |
+| `domain` | regras, sem depender da interface | `grid_detector.dart` detecta a grade; `sprite_cut.dart` separa cada sprite |
 | `data` | arquivos e imagens | `image_sprite_slicer.dart` recorta a folha |
 | `presentation` | telas e estado | `grid_controller.dart` guarda os ajustes da grade |
 
