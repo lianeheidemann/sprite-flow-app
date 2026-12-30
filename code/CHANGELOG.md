@@ -2,13 +2,19 @@
 
 O que muda para quem usa o app, da versão mais nova para a mais antiga. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e os números, o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
-## [2.1.0] - Não publicada
+## [2.2.0] - 2026-12-30
 
 ### Alterado
 
+- O nome embaixo do ícone do app é SpriteFlow, com maiúsculas.
 - Ao salvar, uma janela pergunta o nome, e o arquivo vai direto para a galeria (`Pictures/SpriteFlow`) ou, no caso do ZIP, para `Download/SpriteFlow`. Antes do Android 10, a página de arquivos continua aparecendo depois do nome.
 - O ícone de velocidade abre uma barra, de 25% a 200%, em vez de trocar a cada toque.
 - No editor, os ícones de fundo, contorno, repetição e velocidade ficam abaixo da reprodução, à direita, e a pílula com o quadro, à esquerda.
+
+## [2.1.0] - 2026-12-30
+
+### Alterado
+
 - A pré-visualização mostra só o que o formato gera: a animação em GIF, APNG e WebP; os quadros em sprite sheet e PNG (ZIP).
 - O código foi reorganizado, sem mudar as outras telas nem as funções.
 
@@ -82,7 +88,8 @@ O que muda para quem usa o app, da versão mais nova para a mais antiga. O forma
 
 - Primeira versão: importar a sprite sheet, detectar a grade e recortar os quadros.
 
-[2.1.0]: https://github.com/lianeheidemann/sprite-flow-app/compare/v2.0.2...develop
+[2.2.0]: https://github.com/lianeheidemann/sprite-flow-app/releases/tag/v2.2.0
+[2.1.0]: https://github.com/lianeheidemann/sprite-flow-app/releases/tag/v2.1.0
 [2.0.2]: https://github.com/lianeheidemann/sprite-flow-app/releases/tag/v2.0.2
 [2.0.0]: https://github.com/lianeheidemann/sprite-flow-app/releases/tag/v2.0.0
 [0.1.9]: https://github.com/lianeheidemann/sprite-flow-app/releases/tag/v0.1.9
