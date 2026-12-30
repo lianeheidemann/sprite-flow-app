@@ -8,7 +8,7 @@
 
 # SpriteFlow (Versão Beta)
 
-[![Release](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/release.yml/badge.svg)](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/release.yml)
+[![Release (develop)](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/release.yml/badge.svg?branch=develop)](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/release.yml?query=branch%3Adevelop)
 [![CI](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/ci.yml/badge.svg)](https://github.com/lianeheidemann/sprite-flow-app/actions/workflows/ci.yml)
 
 <img width="300" alt="1000486232" src="https://github.com/user-attachments/assets/98afeb3a-2e6d-4851-89dc-ed4554b02a8b" />
