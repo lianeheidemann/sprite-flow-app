@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../import/presentation/import_controller.dart';
-import '../data/opencv_sprite_slicer.dart';
+import '../data/image_sprite_slicer.dart';
 import '../domain/sprite_slicer.dart';
 import 'grid_controller.dart';
 
-/// Quem recorta a folha. Os testes trocam por um dublê, para não depender da
-/// biblioteca nativa.
+/// Quem recorta a folha. Os testes de tela trocam por um dublê, para não
+/// depender de uma imagem real.
 final spriteSlicerProvider = Provider<SpriteSlicer>(
-  (ref) => const OpenCvSpriteSlicer(),
+  (ref) => const ImageSpriteSlicer(),
 );
 
 /// Os quadros recortados, que a ETAPA 3 vai editar.

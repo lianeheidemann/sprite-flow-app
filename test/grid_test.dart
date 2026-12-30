@@ -35,7 +35,7 @@ class _FonteFixa implements SpriteSheetSource {
   Future<SpriteSheet?> pick() async => folha;
 }
 
-/// Recorta sem OpenCV: devolve um quadro por célula, com o tamanho que a
+/// Dublê do recorte: devolve um quadro por célula, com o tamanho que a
 /// [SliceSpec] calcula.
 class _SlicerFalso implements SpriteSlicer {
   int chamadas = 0;

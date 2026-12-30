@@ -24,8 +24,8 @@ class SpriteFrame {
 
 /// Recorta uma sprite sheet em quadros.
 ///
-/// A tela depende desta interface, não do OpenCV — assim os testes de widget
-/// rodam sem a biblioteca nativa, que é pesada de construir.
+/// A tela depende desta interface, não de quem recorta — assim os testes de
+/// widget rodam com um dublê, sem processar imagem.
 abstract interface class SpriteSlicer {
   Future<List<SpriteFrame>> slice(Uint8List sheetPngBytes, SliceSpec spec);
 }
